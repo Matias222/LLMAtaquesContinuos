@@ -1,0 +1,148 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - link "ACL Rolling Review home" [ref=f2e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f2e6]:
+          - strong [ref=f2e7]: ACL Rolling Review
+          - generic [ref=f2e8]: A reviewing service of the ACL community
+      - navigation "Primary navigation" [ref=f2e9]:
+        - generic [ref=f2e10]:
+          - link "Call for papers" [ref=f2e11] [cursor=pointer]:
+            - /url: /cfp
+          - link "Dates" [ref=f2e12] [cursor=pointer]:
+            - /url: /dates
+          - group [ref=f2e13]:
+            - generic "Guidelines" [ref=f2e14] [cursor=pointer]
+          - link "Blogs" [ref=f2e15] [cursor=pointer]:
+            - /url: /blog/
+          - link "ARR Team" [ref=f2e16] [cursor=pointer]:
+            - /url: /organization
+          - group [ref=f2e17]:
+            - generic "Reports" [ref=f2e18] [cursor=pointer]
+          - link "Search the ARR website" [ref=f2e19] [cursor=pointer]:
+            - /url: /search/
+            - generic [ref=f2e23]: Search
+          - link "OpenReview" [ref=f2e24] [cursor=pointer]:
+            - /url: https://openreview.net/group?id=aclweb.org/ACL/ARR
+            - text: OpenReview ↗
+  - main [ref=f2e25]:
+    - article [ref=f2e26]:
+      - generic [ref=f2e27]:
+        - paragraph [ref=f2e28]: Blog post
+        - heading "ACL sustainable reviewing policy" [level=1] [ref=f2e29]
+        - paragraph [ref=f2e30]:
+          - time [ref=f2e31]: September 11, 2026
+      - generic [ref=f2e32]:
+        - generic [ref=f2e33]:
+          - paragraph [ref=f2e34]: Work in progress!
+          - paragraph [ref=f2e36]: ⚠️ This policy is new, and ARR is still working out the implementation details. We also receive a lot of questions. We will be posting any relevant clarifications and FAQ here and in the qualifications page (https://aclrollingreview.org/qualifications).
+        - paragraph [ref=f2e37]: In light of challenges with unsustainable rate of submissions at EMNLP’26, ACL Peer Review Standing Committee has developed a proposal for a sustainable reviewing policy. It has now been approved by ACL exec team, and it will apply for submissions to ACL Rolling Review (ARR) starting from October 2026.
+        - paragraph [ref=f2e38]: "TLDR: ARR faces a reviewing crisis: submissions are growing far faster than reviewer capacity. 38% of the ~17K May 2026 submissions came from authors with no available publication record, and there are cases of outright spam, for which we so far had no established protocols."
+        - paragraph [ref=f2e39]:
+          - strong [ref=f2e40]: "The proposal:"
+          - text: cap reviewed submissions to available reviewer capacity. Each submission must “pay” for itself by providing a qualified service contributor (reviewer or chair). Submissions without service capacity go into a lottery for whatever spare capacity remains. Service from qualified contributors counts towards the venue capacity, and a mentorship system will be built up for those not qualified yet. If a qualified service contributor is not available among the authors, non-author designated contributors can be nominated, but must vouch for the work (arXiv-endorsement style). Measures for system abuse will be implemented. For example, accounts that systematically submit or endorse low-quality work, and accounts that misuse the system in other ways, will be penalized or even banned. Additionally, per-author quotas are introduced, where authors are capped at 20 total submissions and 5 first-author (including shared first-author) submissions per cycle.
+        - paragraph [ref=f2e41]:
+          - strong [ref=f2e42]: "Offsetting measures:"
+          - text: to keep things as inclusive as possible, reviewer qualification criteria are being broadened (already implemented in Aug 2026), with further proposals for a manual application path for those with equivalent experience, a mentor-matching program for newcomers, and a certification path to let experienced secondary reviewers become fully qualified.
+        - paragraph [ref=f2e43]:
+          - text: Please see the
+          - link "full policy proposal" [ref=f2e44] [cursor=pointer]:
+            - /url: https://www.aclweb.org/portal/sites/default/files/ACL%20sustainable%20reviewing%20policy_2026.pdf
+          - text: for more details.
+        - paragraph [ref=f2e45]: The new reviewer qualifications, capping of reviewing to available capacity, AND requirements for all authors to have completed OpenReview profiles including ORCiD come into effect immediately, and will apply to submissions to NAACL and COLING 2026 (ARR submission deadline - October 12).
+        - paragraph [ref=f2e46]: "We advise the following steps for those who are planning to make a submission for NAACL/COLING:"
+        - list [ref=f2e47]:
+          - listitem [ref=f2e48]:
+            - strong [ref=f2e49]: Make sure that ALL co-authors have OpenReview profiles including ORCiD - and, if available, DBLP/ACL Anthology links
+            - text: . It was previously possible for some co-authors to only be registered by email, but this will no longer be possible. Since it may take a while to coordinate with all authors, we recommend everyone to do this as soon as possible. The OpenReview profiles can be registered and updated before the official submission form opens.
+          - listitem [ref=f2e50]:
+            - text: Check the new reviewer qualifications, and decide who will serve as the designated service contributor.
+            - strong [ref=f2e51]: One qualified individual can serve on maximum two submissions
+            - text: (per ARR cycle, regardless of the commitment venue). Further make sure that this person has a full OpenReview profile with all publications, is qualified to review, and will not be named on more than two submissions. Any submissions with over-committed service contributors will be subset to max capacity randomly. The submissions that do not provide service capacity will enter a lottery, and may be assigned to reviewers or desk rejected based on available capacity. The same applies to the cases where the named service contributor fails to submit the registration form 48h after submission deadline at the latest.
+          - listitem [ref=f2e52]:
+            - text: The designated service contributor will need to vouch that
+            - strong [ref=f2e53]: "the submission is at the expected quality level: ready for consideration for acceptance at a top-tier conference."
+          - listitem [ref=f2e54]: Those who are not yet qualified in terms of past publications, but have a stellar record of reviewing or secondary reviewing at ARR, will be able apply for manual verification. Early applications are highly encouraged, close-to-deadline requests for manual verification may not get processed on time.
+          - listitem [ref=f2e55]: "Check the new service obligations: if a designated service contributor has any emergencies, the responsibility to notify about that and to provide a suitable and willing replacement is now on them. Otherwise any submissions they are serving for, and any they co-author, will be desk rejected."
+          - listitem [ref=f2e56]: Make sure that you are not planning more than 20 submissions, and not more than 5 as a first or joing-first author.
+        - paragraph [ref=f2e57]:
+          - text: See
+          - link "this page" [ref=f2e58] [cursor=pointer]:
+            - /url: https://aclrollingreview.org/qualifications
+          - text: for the most current ARR service qualifications criteria and instructions for how to check the qualifications.
+        - paragraph [ref=f2e59]: ACL Peer Review Standing Committee https://www.aclweb.org/portal/content/acl-peer-review-standing-committee
+        - heading "Frequently Asked Questions" [level=1] [ref=f2e60]
+        - heading "Could you include <venue X> in the qualifications checker?" [level=2] [ref=f2e61]
+        - paragraph [ref=f2e62]:
+          - text: See
+          - link "here" [ref=f2e63] [cursor=pointer]:
+            - /url: https://aclrollingreview.org/qualifications
+        - heading "How many papers can a designated contributor support?" [level=2] [ref=f2e64]
+        - paragraph [ref=f2e65]:
+          - text: As described in the
+          - link "proposal" [ref=f2e66] [cursor=pointer]:
+            - /url: https://www.aclweb.org/portal/sites/default/files/ACL%20sustainable%20reviewing%20policy_2026.pdf
+          - text: ", the maximum number of submissions per one contributor is 2. This entails max 10 reviews per person, which is already a relatively high service load. However, it is possible for non-authors to be nominated. The authors who need to submit more can leverage their networks to bring in more service contributors, decentralizing the recruitment process."
+        - heading "What if my designated service contributor is unavailable for filling the form 48h after deadline?" [level=2] [ref=f2e67]
+        - paragraph [ref=f2e68]: The contributor form becomes available in OpenReview console of the contributor, once a submission naming that contributor is made. This happens even if the submission is not yet final. The submission site normally opens 2 weeks before the deadline. So, you can make a submission with partial details, and have your designated contributor fill in the form at any time before the form deadline (48h after submission deadline).
+        - heading "Can’t you allow one ‘free’ submission for the new members of the community?" [level=2] [ref=f2e69]
+        - paragraph [ref=f2e70]: Unfortunately, the data suggests that we cannot. In 38% submissions in EMNLP 2026 that did not contribute service, most authors were submitting only one paper. But this already created a huge overload on others in the service pool, and the community response was very critical. However, lottery does allow us to review as many unsupported submissions as we can do sustainably. If the community steps forward with more volunteer service to support the new members, we will automatically be able to accept more papers for review.
+        - heading "Does this apply to demo or industry tracks?" [level=2] [ref=f2e71]
+        - paragraph [ref=f2e72]: No, this is only for the ‘main’ ARR review cycles. Demo and industry tracks are run separately, and may choose their own approaches.
+        - heading "Do the service contributors have to be in the same track as the submission?" [level=2] [ref=f2e73]
+        - paragraph [ref=f2e74]: No. E.g. it is possible to have a designated contributor qualified for IR track, even if the submission for which they serve is in another track.
+        - heading "Do resubmissions still need to bring in a service contributor?" [level=2] [ref=f2e75]
+        - paragraph [ref=f2e76]: Yes. Resubmissions still have to be considered by as many people as first-time submissions, and so they still need to bring in a service contributor, or be subject to lottery.
+        - heading "I am not qualified, but can I sign up as a secondary reviewer?" [level=2] [ref=f2e77]
+        - paragraph [ref=f2e78]:
+          - text: Currently you cannot sign up in that role, but you can serve as a secondary reviewer, given that a qualified primary reviwer mentors you upon a personal agreement. For example, a qualified author or non-author contributor can mentor a non-qualifed author of the submission they are supporting. This means that the primary reviewer has to vouch for the qualify of the secondary reviewer’s reviews, and enter them in the system personally, indicating the contribution of the secondary reviewer. Secondary reviewers now also have read-only access of the submission forum in the author response period, enabling them to monitor whether there were any misunderstandings and let the primary reviewer know when the review should be updated. Instructions for primary reviewers for how to use secondary reviewers are
+          - link "here" [ref=f2e79] [cursor=pointer]:
+            - /url: https://aclrollingreview.org/reviewerguidelines#secondary-reviewer
+          - text: .
+        - heading "Do you have any programs to assist the new authors who could not find a designated contributor?" [level=2] [ref=f2e80]
+        - paragraph [ref=f2e81]: At present, no. This policy is new and we are still working on implementing the basics right.
+      - generic [ref=f2e82]:
+        - generic [ref=f2e83]: Share this post
+        - link "X / Twitter" [ref=f2e84] [cursor=pointer]:
+          - /url: https://twitter.com/share?text=ACL sustainable reviewing policy&url=https://aclrollingreview.org/sustainable-reviewing-2026
+        - link "Facebook" [ref=f2e85] [cursor=pointer]:
+          - /url: https://www.facebook.com/sharer.php?u=https://aclrollingreview.org/sustainable-reviewing-2026
+        - link "Bluesky" [ref=f2e86] [cursor=pointer]:
+          - /url: https://bsky.app/intent/compose?text=ACL sustainable reviewing policy https://aclrollingreview.org/sustainable-reviewing-2026
+  - contentinfo [ref=f2e87]:
+    - generic [ref=f2e88]:
+      - generic [ref=f2e89]:
+        - link [ref=f2e90] [cursor=pointer]:
+          - /url: /
+          - strong [ref=f2e92]: ACL Rolling Review
+        - paragraph [ref=f2e93]: A peer review platform for the Association for Computational Linguistics.
+      - generic [ref=f2e94]:
+        - heading "For contributors" [level=2] [ref=f2e95]
+        - link "Authors" [ref=f2e96] [cursor=pointer]:
+          - /url: /authors
+        - link "Reviewers" [ref=f2e97] [cursor=pointer]:
+          - /url: /reviewerguidelines
+        - link "Area Chairs" [ref=f2e98] [cursor=pointer]:
+          - /url: /acguidelines
+      - generic [ref=f2e99]:
+        - heading "Resources" [level=2] [ref=f2e100]
+        - link "Dates & venues" [ref=f2e101] [cursor=pointer]:
+          - /url: /dates
+        - link "Call for papers" [ref=f2e102] [cursor=pointer]:
+          - /url: /cfp
+        - link "ARR Team" [ref=f2e103] [cursor=pointer]:
+          - /url: /organization
+      - generic [ref=f2e104]:
+        - heading "Contact" [level=2] [ref=f2e105]
+        - link "support@aclrollingreview.org" [ref=f2e106] [cursor=pointer]:
+          - /url: mailto:support@aclrollingreview.org
+        - link "Bluesky" [ref=f2e107] [cursor=pointer]:
+          - /url: https://bsky.app/profile/aclrollingreview.bsky.social
+        - link "Twitter" [ref=f2e108] [cursor=pointer]:
+          - /url: https://twitter.com/ReviewAcl
+    - generic [ref=f2e109]:
+      - generic [ref=f2e110]: © 2026 ACL Rolling Review
+      - generic [ref=f2e111]: Serving the international computational linguistics community

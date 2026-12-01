@@ -1,0 +1,172 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e10]:
+        - heading "Menu" [level=2] [ref=e11]
+        - list [ref=e14]:
+          - listitem [ref=e15]:
+            - generic [ref=e16]: About the ACL
+          - listitem [ref=e17]:
+            - generic [ref=e18]: News
+          - listitem [ref=e19]:
+            - generic [ref=e20]: Journals
+          - listitem [ref=e21]:
+            - generic [ref=e22]: Conferences
+          - listitem [ref=e23]:
+            - generic [ref=e24]: Events
+          - listitem [ref=e25]:
+            - link "ACL Fellows" [ref=e26] [cursor=pointer]:
+              - /url: /portal/acl-fellows
+          - listitem [ref=e27]:
+            - link "SIGs" [ref=e28] [cursor=pointer]:
+              - /url: /portal/sigs
+          - listitem [ref=e29]:
+            - generic [ref=e30]: Anthology
+          - listitem [ref=e31]:
+            - link "Wiki" [ref=e32] [cursor=pointer]:
+              - /url: https://www.aclweb.org/aclwiki/
+          - listitem [ref=e33]:
+            - generic [ref=e34]: Education
+          - listitem [ref=e35]:
+            - generic [ref=e36]: Policies
+          - listitem [ref=e37]:
+            - generic [ref=e38]: Archives
+      - generic [ref=e39]:
+        - generic [ref=e41]:
+          - link "ACL Home" [ref=e42] [cursor=pointer]:
+            - /url: /portal/
+          - link "Association for Computational Linguistics" [ref=e44] [cursor=pointer]:
+            - /url: /portal/
+        - separator [ref=e46]
+        - generic [ref=e47]:
+          - generic [ref=e48]:
+            - 'heading "ACL 2027: First Call for Papers" [level=1] [ref=e49]'
+            - article [ref=e53]:
+              - generic [ref=e54]: October 06, 2026 | BY hitomiyanaka
+              - generic [ref=e55]:
+                - generic [ref=e56]: "Abbreviated Title:"
+                - generic [ref=e58]:
+                  - generic [ref=e59]: "ACL-Sponsored Event:"
+                  - generic [ref=e60]: This is an ACL Sponsored Event
+                - generic [ref=e62]:
+                  - generic [ref=e63]: "Event Notification Type:"
+                  - generic [ref=e64]: Call for Papers
+                - generic [ref=e66]:
+                  - generic [ref=e67]: "Website:"
+                  - link "https://2027.aclweb.org/calls/main/" [ref=e70] [cursor=pointer]:
+                    - /url: https://2027.aclweb.org/calls/main/
+                - generic [ref=e71]:
+                  - generic [ref=e72]: "Location:"
+                  - generic [ref=e73]: Kyoto, Japan
+                - generic [ref=e75]:
+                  - generic [ref=e76]: "Submission Deadline:"
+                  - generic [ref=e77]: Monday, 4 January 2027
+                - generic [ref=e79]: "Contact:"
+                - generic [ref=e81]:
+                  - generic [ref=e82]: "Contact Email:"
+                  - generic [ref=e83]:
+                    - link "editors@aclrollingreview.org" [ref=e85] [cursor=pointer]:
+                      - /url: mailto:editors@aclrollingreview.org
+                    - link "acl27-pcs@googlegroups.com" [ref=e87] [cursor=pointer]:
+                      - /url: mailto:acl27-pcs@googlegroups.com
+                - generic [ref=e88]:
+                  - generic [ref=e89]: "City:"
+                  - generic [ref=e90]: Kyoto
+                - generic [ref=e92]: "State:"
+                - generic [ref=e94]:
+                  - generic [ref=e95]: "Country:"
+                  - generic [ref=e96]: Japan
+                - generic [ref=e98]:
+                  - generic [ref=e99]: "Description/Details:"
+                  - generic [ref=e101]:
+                    - paragraph [ref=e102]: First Call for Main Conference Papers
+                    - paragraph [ref=e103]: "ACL 2027: The 65th Annual Meeting of the Association for Computational Linguistics"
+                    - paragraph [ref=e104]: August 17-22, 2027, Kyoto, Japan
+                    - paragraph [ref=e105]: "ARR submission deadline: Jan 4, 2027 ACL commitment deadline: TBD"
+                    - paragraph [ref=e106]:
+                      - text: "Details:"
+                      - link "https://2027.aclweb.org/calls/main/" [ref=e107] [cursor=pointer]:
+                        - /url: https://2027.aclweb.org/calls/main/
+                    - paragraph [ref=e108]: "*Overview* The 65th Annual Meeting of the Association for Computational Linguistics (ACL 2027) invites the submission of long and short papers on substantial, original, and unpublished research on Natural Language Processing and Computational Linguistics. ACL 2027 will take place in Kyoto, Japan, from August 17 to 22, 2027."
+                    - paragraph [ref=e109]: "*Special Theme: Homogenization and Knowledge Collapse in LLMs* ACL 2027 features a special theme track on \"Homogenization and Knowledge Collapse in LLMs\". Large language models are now central to how people access information and create content, yet a growing body of work suggests that they tend to produce low-diversity, stereotyped outputs, raising the concern of a \"generative monoculture\" in which training and alignment practices unintentionally narrow the range of human expression. The theme track welcomes empirical, theoretical, survey, and position papers on this phenomenon, including (but not limited to): metrics and frameworks for measuring homogenization and cultural flattening; the mechanisms that reduce diversity (training data, alignment, decoding and sampling methods, loss functions) and ways to mitigate them; whether models explore the space of possible responses or converge on high-likelihood answers, and the trade-offs between coherence, safety, and diversity; comparisons of variability between human- and model-generated content; whether cross-linguistic querying yields more uniform responses than human communication would; and the role of LLMs in homogenizing or polarizing discourse and in compressing or privileging particular kinds of knowledge."
+                    - paragraph [ref=e110]:
+                      - text: "*Submission information* Paper submission and commitment will be handled via the ACL Rolling Review (ARR) system ("
+                      - link "https://aclrollingreview.org/cfp" [ref=e111] [cursor=pointer]:
+                        - /url: https://aclrollingreview.org/cfp
+                      - text: ).
+                    - paragraph [ref=e112]: ARR works on a two-monthly review cycle. The "paper submission deadline" is the latest date that new papers can be submitted to ARR and be reviewed in time to be considered by ACL 2027. Papers submitted in previous ARR rounds can also be considered. The "paper commitment deadline" is the date by which authors must choose, based on the reviews so far, whether to "commit" their ARR papers to be considered by ACL 2027. Please note that the author list cannot be modified (no addition or deletion of authors) during the commitment phase.
+                    - paragraph [ref=e113]:
+                      - text: The authors should contact ARR with any questions about the review process at
+                      - link "editors@aclrollingreview.org" [ref=e114] [cursor=pointer]:
+                        - /url: mailto:editors@aclrollingreview.org
+                      - text: . Questions about commitment and the post-review process should be sent to the program chairs at
+                      - link "acl27-pcs@googlegroups.com" [ref=e115] [cursor=pointer]:
+                        - /url: mailto:acl27-pcs@googlegroups.com
+                      - text: .
+                    - paragraph [ref=e116]: As in recent years, some of the presentations at the conference will be for papers accepted by the Transactions of the ACL (TACL) and Computational Linguistics (CL) journals.
+                    - paragraph [ref=e117]: "*Important Dates* * ARR submission deadline: 4 January 2027 * ACL commitment deadline: TBD * Notification of acceptance: TBD * Tutorials: 17 August 2027 * Workshops: 18-19 August 2027 * Main conference: 20-22 August 2027"
+                    - paragraph [ref=e118]: All deadlines are 11:59 PM UTC-12:00 ("anywhere on Earth").
+                    - paragraph [ref=e119]: "*Topics of Interest* ACL 2027 has the goal of a broad technical program. Relevant topics for the conference include, but are not limited to, the following areas (in alphabetical order):"
+                    - paragraph [ref=e120]: "* Special Theme: Homogenization and Knowledge Collapse in LLMs * Clinical and Biomedical Applications * Computational Social Science and Cultural Analytics * Dialogue and Interactive Systems * Discourse and Pragmatics * Efficient Methods for NLP * Ethics, Bias, and Fairness * Human-Centered NLP and Human-AI Interaction * Information Extraction * Information Retrieval and Text Mining * Interpretability and Analysis of Models for NLP * Language Diversity and NLP for Low-resourced Languages * Language Modeling * LLM Agents for NLP * Linguistic Theories, Cognitive Modeling, and Psycholinguistics * Machine Learning for NLP * Machine Translation * Multilingualism and Cross-Lingual NLP * Multimodality and Language Grounding to Vision, Robotics and Beyond * NLP and Code Models * NLP and Symbolic Reasoning * NLP Applications * Phonology, Morphology, and Word Segmentation * Question Answering * Semantics: Lexical and Sentence-Level * Sentiment Analysis, Stylistic Analysis, and Argument Mining * Speech Recognition, Text-to-Speech and Spoken Language Understanding * Summarization * Syntax: Tagging, Chunking and Parsing"
+                    - paragraph [ref=e121]: "*Long Papers* Long paper submissions must describe substantial, original, completed and unpublished work. Wherever appropriate, concrete evaluation and analysis should be included. Long papers may consist of up to 8 pages of content, plus unlimited pages for references and appendices. Upon acceptance, long papers will be given one additional page of content (i.e. up to 9 pages) in the proceedings so that reviewers' comments can be taken into account."
+                    - paragraph [ref=e122]: "*Short Papers* Short paper submissions must describe original and unpublished work. Please note that a short paper is not a shortened long paper. Instead, short papers should have a point that can be made in a few pages. Short papers may consist of up to 4 pages of content, plus unlimited references and appendices. Upon acceptance, short papers will be given one additional page of content (i.e. up to 5 pages) in the proceedings so that reviewers' comments can be taken into account."
+                    - paragraph [ref=e123]: "*Findings of the ACL* Papers submitted to ACL 2027, but not selected for the main conference, will also automatically be considered for publication in the Findings of the Association of Computational Linguistics. Acceptance notifications for the main track and Findings will come out simultaneously."
+                    - paragraph [ref=e124]: "*Presentation Mode* Long and short papers will be presented orally or as posters, as determined by the programme committee based on the nature rather than the quality of the work. While short papers will be distinguished from long papers in the proceedings, there will be no distinction in the proceedings between papers presented orally and as posters. Papers accepted to the Findings of the ACL may present a poster."
+                    - paragraph [ref=e125]: "*Presentation Requirements* All accepted papers must be presented at the conference—either online or in-person—in order to appear in the proceedings. Authors of papers accepted for presentation at ACL 2027 must notify the program chairs by the withdrawal deadline if they wish to withdraw the paper. At least one author of each accepted paper must register for ACL 2027 by the early registration deadline; papers without a registered presenting author may be rejected."
+                    - paragraph [ref=e126]:
+                      - text: "*Paper Submission and Anonymity* Following standard ACL and ARR policy, submitted papers must be prepared for two-way anonymized review, and no deanonymized preprint may be posted in the month prior to submission. Please see the ARR CfP for more detail ("
+                      - link "https://aclrollingreview.org/cfp" [ref=e127] [cursor=pointer]:
+                        - /url: https://aclrollingreview.org/cfp
+                      - text: ).
+                    - paragraph [ref=e128]:
+                      - text: "*Policies on Authorship, Citation and Ethics* ACL 2027 follows the ARR policies on authorship, citation and comparison, and ethics, including the Responsible NLP Research checklist, as well as the ACL Publication Ethics Policy and the ACL Disclosure Policy - please see the ARR CfP ("
+                      - link "https://aclrollingreview.org/cfp" [ref=e129] [cursor=pointer]:
+                        - /url: https://aclrollingreview.org/cfp
+                      - text: ).
+                    - paragraph [ref=e130]:
+                      - text: "*Multiple Submission Policy* ACL 2027 follows the ARR policy on multiple submission: we will not consider any paper that is under review in a journal or another conference at the time of submission, and submitted papers must not be submitted elsewhere during the review period. See the ARR CfP for more detail ("
+                      - link "https://aclrollingreview.org/cfp" [ref=e131] [cursor=pointer]:
+                        - /url: https://aclrollingreview.org/cfp
+                      - text: ).
+                    - paragraph [ref=e132]: "*Mandatory Discussion of Limitations* We believe that it is also important to discuss the limitations of your work, in addition to its strengths. Following recent ACL conferences, ACL 2027 requires all papers to have a clear discussion of limitations, in a dedicated section titled \"Limitations\". This section will appear at the end of the paper, after the discussion/conclusions section and before the references, and will not count towards the page limit. Papers without a limitations section will be automatically rejected without review. Papers resubmitted from previous ARR review rounds that did not include a limitations section must ensure that such a section is included in the ACL 2027 version."
+                    - paragraph [ref=e133]: While we are open to different types of limitations, just mentioning that a set of results have been shown for English only probably does not reflect what we expect. Mentioning that the method works mostly for languages with limited morphology, like English, is a much better alternative. In addition, limitations such as low scalability to long text, the requirement of large GPU resources, or other things that inspire further investigation are welcome.
+                    - paragraph [ref=e134]: "*Contact Information*"
+                    - paragraph [ref=e135]: "General Chair: * Yusuke Miyao, The University of Tokyo"
+                    - paragraph [ref=e136]: "Program Chairs: * David Adelani, McGill University * Arianna Bisazza, University of Groningen * Jan Buys, University of Cape Town * Ximena Gutierrez-Vasques, National Autonomous University of Mexico * David Schlangen, University of Potsdam"
+                    - paragraph [ref=e137]:
+                      - text: "Contact:"
+                      - link "acl27-pcs@googlegroups.com" [ref=e138] [cursor=pointer]:
+                        - /url: mailto:acl27-pcs@googlegroups.com
+          - generic [ref=e140]:
+            - generic [ref=e141]:
+              - heading "User Login" [level=2] [ref=e142]
+              - generic [ref=e145]:
+                - generic [ref=e146]:
+                  - generic [ref=e147]: Username *
+                  - textbox "Username *" [ref=e148]
+                - generic [ref=e149]:
+                  - generic [ref=e150]: Password *
+                  - textbox "Password *" [ref=e151]
+                - list [ref=e153]:
+                  - listitem [ref=e154]:
+                    - link "Create New Member Account" [ref=e155] [cursor=pointer]:
+                      - /url: /portal/user/register
+                  - listitem [ref=e156]:
+                    - link "Request New Password" [ref=e157] [cursor=pointer]:
+                      - /url: /portal/user/password
+                  - listitem [ref=e158]:
+                    - link "Request Username Reminder" [ref=e159] [cursor=pointer]:
+                      - /url: /portal/user/username
+                - button "Log in" [ref=e161] [cursor=pointer]
+            - generic [ref=e162]:
+              - heading "Latest Events" [level=2] [ref=e163]
+              - generic [ref=e166]:
+                - 'link "SemEval-2027 Task 3: Semantic Change Across Multiple Time Periods – 2nd Call for participation" [ref=e170] [cursor=pointer]':
+                  - /url: /portal/content/semeval-2027-task-3-semantic-change-across-multiple-time-periods-2nd-call-participation
+                - link "SIGHUM 2027 Workshop (former LaTeCH-CLfL)" [ref=e174] [cursor=pointer]:
+                  - /url: /portal/content/sighum-2027-workshop-former-latech-clfl
+                - 'link "Call for Abstracts: DACH-CSS 2027 Conference" [ref=e178] [cursor=pointer]':
+                  - /url: /portal/content/call-abstracts-dach-css-2027-conference
+    - paragraph [ref=e180]: "The Association for Computational Linguistics317 Sidney Baker Street S., Suite 400-134, Kerrville, TX 78028, USA acl@org.aclweb (unscramble me), Phone: (855) 225-1962"

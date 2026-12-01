@@ -1,0 +1,619 @@
+- generic [ref=f25e2]:
+  - banner [ref=f25e3]:
+    - button [ref=f25e4] [cursor=pointer]
+    - link "Página principal" [ref=f25e6] [cursor=pointer]:
+      - /url: /schhp?hl=es
+    - button "Buscar" [ref=f25e8] [cursor=pointer]
+    - link "Iniciar sesión" [ref=f25e11] [cursor=pointer]:
+      - /url: https://accounts.google.com/Login?hl=es&continue=https://scholar.google.com/schhp%3Fhl%3Des
+  - main [ref=f25e13]:
+    - generic [ref=f25e14]:
+      - navigation [ref=f25e15]:
+        - link "Crear mi propio perfil" [ref=f25e16] [cursor=pointer]:
+          - /url: /citations?hl=es
+        - region "Citado por" [ref=f25e17]:
+          - heading [level=3] [ref=f25e18]:
+            - text: Citado por
+            - button "Ver todo" [ref=f25e19] [cursor=pointer]
+          - table [ref=f25e22]:
+            - rowgroup [ref=f25e23]:
+              - row [ref=f25e24]:
+                - columnheader [ref=f25e25]
+                - columnheader "Total" [ref=f25e26]
+                - columnheader "Desde 2021" [ref=f25e27]
+            - rowgroup [ref=f25e28]:
+              - row [ref=f25e29]:
+                - cell [ref=f25e30]:
+                  - link "Citas" [ref=f25e31] [cursor=pointer]:
+                    - /url: javascript:void(0)
+                - cell "493" [ref=f25e32]
+                - cell "372" [ref=f25e33]
+              - row [ref=f25e34]:
+                - cell [ref=f25e35]:
+                  - link "Índice h" [ref=f25e36] [cursor=pointer]:
+                    - /url: javascript:void(0)
+                - cell "12" [ref=f25e37]
+                - cell "11" [ref=f25e38]
+              - row [ref=f25e39]:
+                - cell [ref=f25e40]:
+                  - link "Índice i10" [ref=f25e41] [cursor=pointer]:
+                    - /url: javascript:void(0)
+                - cell "13" [ref=f25e42]
+                - cell "13" [ref=f25e43]
+          - generic [ref=f25e44]:
+            - generic:
+              - generic [ref=f25e48]: "0"
+              - generic [ref=f25e49]: "80"
+              - generic [ref=f25e50]: "40"
+            - generic [ref=f25e52]:
+              - generic [ref=f25e53]: "2015"
+              - generic [ref=f25e54]: "2016"
+              - generic [ref=f25e55]: "2017"
+              - generic [ref=f25e56]: "2018"
+              - generic [ref=f25e57]: "2019"
+              - generic [ref=f25e58]: "2020"
+              - generic [ref=f25e59]: "2021"
+              - generic [ref=f25e60]: "2022"
+              - generic [ref=f25e61]: "2023"
+              - generic [ref=f25e62]: "2024"
+              - generic [ref=f25e63]: "2025"
+              - generic [ref=f25e64]: "2026"
+              - link [ref=f25e65] [cursor=pointer]:
+                - /url: javascript:void(0)
+              - link [ref=f25e66] [cursor=pointer]:
+                - /url: javascript:void(0)
+              - link [ref=f25e67] [cursor=pointer]:
+                - /url: javascript:void(0)
+              - link [ref=f25e68] [cursor=pointer]:
+                - /url: javascript:void(0)
+              - link [ref=f25e69] [cursor=pointer]:
+                - /url: javascript:void(0)
+              - link [ref=f25e70] [cursor=pointer]:
+                - /url: javascript:void(0)
+              - link [ref=f25e71] [cursor=pointer]:
+                - /url: javascript:void(0)
+              - link [ref=f25e72] [cursor=pointer]:
+                - /url: javascript:void(0)
+              - link [ref=f25e73] [cursor=pointer]:
+                - /url: javascript:void(0)
+              - link [ref=f25e74] [cursor=pointer]:
+                - /url: javascript:void(0)
+              - link [ref=f25e75] [cursor=pointer]:
+                - /url: javascript:void(0)
+              - link [ref=f25e76] [cursor=pointer]:
+                - /url: javascript:void(0)
+        - region "Acceso público" [ref=f25e77]:
+          - generic [ref=f25e78]:
+            - generic [ref=f25e79]: Acceso público
+            - link "Ver todo" [ref=f25e80] [cursor=pointer]:
+              - /url: /citations?view_op=list_mandates&hl=es&user=KZLsTmQAAAAJ
+          - generic [ref=f25e81]:
+            - generic [ref=f25e82]: 6 artículos
+            - generic [ref=f25e83]: 0 artículos
+            - generic [ref=f25e86]: disponibles
+            - generic [ref=f25e87]: no disponibles
+            - generic [ref=f25e88]: Basado en requisitos de financiación
+        - region "Coautores" [ref=f25e89]:
+          - heading [level=3] [ref=f25e90]:
+            - text: Coautores
+            - button "Ver todos" [ref=f25e91] [cursor=pointer]
+          - list [ref=f25e94]:
+            - listitem [ref=f25e95]:
+              - generic [ref=f25e96] [cursor=pointer]:
+                - img "Talia Konkle" [ref=f25e98]
+                - generic [ref=f25e99]:
+                  - link "Talia Konkle" [ref=f25e100]:
+                    - /url: /citations?user=QxV9vroAAAAJ&hl=es
+                  - generic [ref=f25e101]: Professor, Harvard University
+            - listitem [ref=f25e105]:
+              - generic [ref=f25e106] [cursor=pointer]:
+                - img "Miguel Eckstein" [ref=f25e108]
+                - generic [ref=f25e109]:
+                  - link "Miguel Eckstein" [ref=f25e110]:
+                    - /url: /citations?user=G5dQztgAAAAJ&hl=es
+                  - generic [ref=f25e111]: Professor of Psychological and Brain Sciences, University of California, Santa Barbara
+            - listitem [ref=f25e115]:
+              - generic [ref=f25e116] [cursor=pointer]:
+                - img "TOMASO POGGIO" [ref=f25e118]
+                - generic [ref=f25e119]:
+                  - link "TOMASO POGGIO" [ref=f25e120]:
+                    - /url: /citations?user=WgAGy7wAAAAJ&hl=es
+                  - generic [ref=f25e121]: McDermott Professor in Brain Sciences, MIT
+            - listitem [ref=f25e125]:
+              - generic [ref=f25e126] [cursor=pointer]:
+                - img "Andrzej Banburski - Fahey" [ref=f25e128]
+                - generic [ref=f25e129]:
+                  - link "Andrzej Banburski - Fahey" [ref=f25e130]:
+                    - /url: /citations?user=HWn_yBgAAAAJ&hl=es
+                  - generic [ref=f25e131]: Principal Researcher, Microsoft Research
+            - listitem [ref=f25e135]:
+              - generic [ref=f25e136] [cursor=pointer]:
+                - img "Devi Parikh" [ref=f25e138]
+                - generic [ref=f25e139]:
+                  - link "Devi Parikh" [ref=f25e140]:
+                    - /url: /citations?user=ijpYJQwAAAAJ&hl=es
+                  - generic [ref=f25e141]: "Previously: FAIR and GenAI @ Meta. Georgia Tech"
+            - listitem [ref=f25e145]:
+              - generic [ref=f25e146] [cursor=pointer]:
+                - img "Aditya Jonnalagadda" [ref=f25e148]
+                - generic [ref=f25e149]:
+                  - link "Aditya Jonnalagadda" [ref=f25e150]:
+                    - /url: /citations?user=WN8AMecAAAAJ&hl=es
+                  - generic [ref=f25e151]: Staff Fellow, Food and Drug Administration
+            - listitem [ref=f25e155]:
+              - generic [ref=f25e156] [cursor=pointer]:
+                - img "Yi-Chia Chen" [ref=f25e158]
+                - generic [ref=f25e159]:
+                  - link "Yi-Chia Chen" [ref=f25e160]:
+                    - /url: /citations?user=8DzbEt8AAAAJ&hl=es
+                  - generic [ref=f25e161]: Google
+            - listitem [ref=f25e165]:
+              - generic [ref=f25e166] [cursor=pointer]:
+                - img "Amit Surana" [ref=f25e168]
+                - generic [ref=f25e169]:
+                  - link "Amit Surana" [ref=f25e170]:
+                    - /url: /citations?user=Q9s2Z_AAAAAJ&hl=es
+                  - generic [ref=f25e171]: United Technolgies Research Center
+            - listitem [ref=f25e175]:
+              - generic [ref=f25e176] [cursor=pointer]:
+                - img "Grant Taylor" [ref=f25e178]
+                - generic [ref=f25e179]:
+                  - link "Grant Taylor" [ref=f25e180]:
+                    - /url: /citations?user=E1nWFBwAAAAJ&hl=es
+                  - generic [ref=f25e181]: University of Central Florida
+            - listitem [ref=f25e185]:
+              - generic [ref=f25e186] [cursor=pointer]:
+                - img "Qianli Liao" [ref=f25e188]
+                - generic [ref=f25e189]:
+                  - link "Qianli Liao" [ref=f25e190]:
+                    - /url: /citations?user=oSZZ7ncAAAAJ&hl=es
+                  - generic [ref=f25e191]: MIT
+            - listitem [ref=f25e195]:
+              - generic [ref=f25e196] [cursor=pointer]:
+                - img "Anne Harrington" [ref=f25e198]
+                - generic [ref=f25e199]:
+                  - link "Anne Harrington" [ref=f25e200]:
+                    - /url: /citations?user=7M9eSFMAAAAJ&hl=es
+                  - generic [ref=f25e201]: UC Berkeley
+            - listitem [ref=f25e205]:
+              - generic [ref=f25e206] [cursor=pointer]:
+                - img "Daniel Janini" [ref=f25e208]
+                - generic [ref=f25e209]:
+                  - link "Daniel Janini" [ref=f25e210]:
+                    - /url: /citations?user=-RY0vW8AAAAJ&hl=es
+                  - generic [ref=f25e211]: Postdoctoral Fellow, Freie Universität Berlin
+            - listitem [ref=f25e215]:
+              - generic [ref=f25e216] [cursor=pointer]:
+                - img "Christopher Hamblin" [ref=f25e218]
+                - generic [ref=f25e219]:
+                  - link "Christopher Hamblin" [ref=f25e220]:
+                    - /url: /citations?user=rCJ0dG8AAAAJ&hl=es
+                  - generic [ref=f25e221]: Graduate Student, Harvard University
+            - listitem [ref=f25e225]:
+              - generic [ref=f25e226] [cursor=pointer]:
+                - img "Colin Conwell" [ref=f25e228]
+                - generic [ref=f25e229]:
+                  - link "Colin Conwell" [ref=f25e230]:
+                    - /url: /citations?user=6tCow3oAAAAJ&hl=es
+                  - generic [ref=f25e231]: MIT | After Thought
+            - listitem [ref=f25e235]:
+              - generic [ref=f25e236] [cursor=pointer]:
+                - img "Binxu Wang" [ref=f25e238]
+                - generic [ref=f25e239]:
+                  - link "Binxu Wang" [ref=f25e240]:
+                    - /url: /citations?user=8-njUc8AAAAJ&hl=es
+                  - generic [ref=f25e241]: Kempner Institute, Harvard Medical School
+            - listitem [ref=f25e245]:
+              - generic [ref=f25e246] [cursor=pointer]:
+                - img "Andrei Barbu" [ref=f25e248]
+                - generic [ref=f25e249]:
+                  - link "Andrei Barbu" [ref=f25e250]:
+                    - /url: /citations?user=t1rjgHgAAAAJ&hl=es
+                  - generic [ref=f25e251]: MIT, CSAIL
+            - listitem [ref=f25e255]:
+              - generic [ref=f25e256] [cursor=pointer]:
+                - img "David Mayo" [ref=f25e258]
+                - generic [ref=f25e259]:
+                  - link "David Mayo" [ref=f25e260]:
+                    - /url: /citations?user=QjVd0f8AAAAJ&hl=es
+                  - generic [ref=f25e261]: MIT, Google DeepMind
+            - listitem [ref=f25e265]:
+              - generic [ref=f25e266] [cursor=pointer]:
+                - img "Jeffrey R. Peters" [ref=f25e268]
+                - generic [ref=f25e269]:
+                  - link "Jeffrey R. Peters" [ref=f25e270]:
+                    - /url: /citations?user=Px2LLlYAAAAJ&hl=es
+                  - generic [ref=f25e271]: United Technologies Research Center
+            - listitem [ref=f25e275]:
+              - generic [ref=f25e276] [cursor=pointer]:
+                - img "Bria Long" [ref=f25e278]
+                - generic [ref=f25e279]:
+                  - link "Bria Long" [ref=f25e280]:
+                    - /url: /citations?user=HXUagwoAAAAJ&hl=es
+                  - generic [ref=f25e281]: Assistant Professor, UC San Diego
+            - listitem [ref=f25e285]:
+              - generic [ref=f25e286] [cursor=pointer]:
+                - img "William Berrios" [ref=f25e288]
+                - generic [ref=f25e289]:
+                  - link "William Berrios" [ref=f25e290]:
+                    - /url: /citations?user=EQhSvuAAAAAJ&hl=es
+                  - generic [ref=f25e291]: Google DeepMind
+      - main [ref=f25e295]:
+        - generic [ref=f25e296]:
+          - button "Seguir" [ref=f25e297] [cursor=pointer]
+          - img "Arturo Deza" [ref=f25e302]
+          - generic [ref=f25e303]:
+            - generic [ref=f25e304]: Arturo Deza
+            - generic [ref=f25e306]: Co-Founder & CEO of Artificio
+            - generic [ref=f25e307]:
+              - text: Dirección de correo verificada de artificio.org -
+              - link "Página principal" [ref=f25e308] [cursor=pointer]:
+                - /url: https://arturodeza.wikidot.com/
+            - generic [ref=f25e309]:
+              - link "Hybrid Perceptual Systems" [ref=f25e310] [cursor=pointer]:
+                - /url: /citations?view_op=search_authors&hl=es&mauthors=label:hybrid_perceptual_systems
+              - link "Vision" [ref=f25e311] [cursor=pointer]:
+                - /url: /citations?view_op=search_authors&hl=es&mauthors=label:vision
+              - link "Psychophysics" [ref=f25e312] [cursor=pointer]:
+                - /url: /citations?view_op=search_authors&hl=es&mauthors=label:psychophysics
+              - link "Representation Learning" [ref=f25e313] [cursor=pointer]:
+                - /url: /citations?view_op=search_authors&hl=es&mauthors=label:representation_learning
+              - link "Robotics" [ref=f25e314] [cursor=pointer]:
+                - /url: /citations?view_op=search_authors&hl=es&mauthors=label:robotics
+      - navigation
+      - region "Artículos" [ref=f25e315]:
+        - generic [ref=f25e316]:
+          - table [ref=f25e318]:
+            - rowgroup [ref=f25e319]:
+              - row [ref=f25e320]:
+                - columnheader [ref=f25e321]:
+                  - link "Título" [ref=f25e323] [cursor=pointer]:
+                    - /url: /citations?hl=es&user=KZLsTmQAAAAJ&pagesize=100&view_op=list_works&sortby=title
+                - columnheader "Citado por" [ref=f25e324]
+                - columnheader [ref=f25e327]:
+                  - link "Año" [ref=f25e329] [cursor=pointer]:
+                    - /url: /citations?hl=es&user=KZLsTmQAAAAJ&pagesize=100&view_op=list_works&sortby=pubdate
+            - rowgroup [ref=f25e330]:
+              - row [ref=f25e331]:
+                - cell "Understanding image virality A Deza, D Parikh Proceedings of the IEEE conference on computer vision and pattern …" [ref=f25e332]:
+                  - link "Understanding image virality" [ref=f25e333] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:u-x6o8ySG0sC
+                  - generic [ref=f25e334]: A Deza, D Parikh
+                  - generic [ref=f25e335]: Proceedings of the IEEE conference on computer vision and pattern …
+                - cell [ref=f25e336]:
+                  - link "150" [ref=f25e337] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=17569963692979775583
+                - cell "2015" [ref=f25e338]
+              - row [ref=f25e340]:
+                - cell "Emergent Properties of Foveated Perceptual Systems A Deza, T Konkle ArXiv" [ref=f25e341]:
+                  - link "Emergent Properties of Foveated Perceptual Systems" [ref=f25e342] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:TQgYirikUcIC
+                  - generic [ref=f25e343]: A Deza, T Konkle
+                  - generic [ref=f25e344]: ArXiv
+                - cell [ref=f25e345]:
+                  - link "68" [ref=f25e346] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=7829917199110081247
+                - cell "2020" [ref=f25e347]
+              - row [ref=f25e349]:
+                - cell "Towards Metamerism via Foveated Style Transfer A Deza, A Jonnalagadda, M Eckstein International Conference on Learning Representations (ICLR)" [ref=f25e350]:
+                  - link "Towards Metamerism via Foveated Style Transfer" [ref=f25e351] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:IWHjjKOFINEC
+                  - generic [ref=f25e352]: A Deza, A Jonnalagadda, M Eckstein
+                  - generic [ref=f25e353]: International Conference on Learning Representations (ICLR)
+                - cell [ref=f25e354]:
+                  - link "43" [ref=f25e355] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=17935865817929282522
+                - cell "2019" [ref=f25e356]
+              - row [ref=f25e358]:
+                - cell "How big should this object be? Perceptual influences on viewing-size preferences YC Chen, A Deza, T Konkle Cognition 225, 105114" [ref=f25e359]:
+                  - link "How big should this object be? Perceptual influences on viewing-size preferences" [ref=f25e360] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:KxtntwgDAa4C
+                  - generic [ref=f25e361]: YC Chen, A Deza, T Konkle
+                  - generic [ref=f25e362]: Cognition 225, 105114
+                - cell [ref=f25e363]:
+                  - link "27" [ref=f25e364] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=824102747309199164
+                - cell "2022" [ref=f25e365]
+              - row [ref=f25e367]:
+                - cell "Can Peripheral Representations Improve Clutter Metrics on Complex Scenes? A Deza, MP Eckstein Advances in Neural Information Processing Systems, 2016, 2847--2855" [ref=f25e368]:
+                  - link "Can Peripheral Representations Improve Clutter Metrics on Complex Scenes?" [ref=f25e369] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:9ZlFYXVOiuMC
+                  - generic [ref=f25e370]: A Deza, MP Eckstein
+                  - generic [ref=f25e371]: Advances in Neural Information Processing Systems, 2016, 2847--2855
+                - cell [ref=f25e372]:
+                  - link "26" [ref=f25e373] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=14916089705785350698
+                - cell "2016" [ref=f25e374]
+              - row [ref=f25e376]:
+                - cell "Finding Biological Plausibility for Adversarially Robust Features via Metameric Tasks A Harrington, A Deza International Conference on Learning Representations (ICLR)" [ref=f25e377]:
+                  - link "Finding Biological Plausibility for Adversarially Robust Features via Metameric Tasks" [ref=f25e378] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:nb7KW1ujOQ8C
+                  - generic [ref=f25e379]: A Harrington, A Deza
+                  - generic [ref=f25e380]: International Conference on Learning Representations (ICLR)
+                - cell [ref=f25e381]:
+                  - link "25" [ref=f25e382] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=16970067038193259370
+                - cell "2022" [ref=f25e383]
+              - row [ref=f25e385]:
+                - cell "General object-based features account for letter perception D Janini, C Hamblin, A Deza, T Konkle PLoS computational biology 18 (9), e1010522" [ref=f25e386]:
+                  - link "General object-based features account for letter perception" [ref=f25e387] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:isC4tDSrTZIC
+                  - generic [ref=f25e388]: D Janini, C Hamblin, A Deza, T Konkle
+                  - generic [ref=f25e389]: PLoS computational biology 18 (9), e1010522
+                - cell [ref=f25e390]:
+                  - link "23" [ref=f25e391] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=3373903729728993530
+                - cell "2022" [ref=f25e392]
+              - row [ref=f25e394]:
+                - cell "On the use of Cortical Magnification and Saccades as Biological Proxies for Data Augmentation B Wang, D Mayo, A Deza, A Barbu, C Conwell SVRHM 2021 Workshop @ NeurIPS" [ref=f25e395]:
+                  - link "On the use of Cortical Magnification and Saccades as Biological Proxies for Data Augmentation" [ref=f25e396] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:b0M2c_1WBrUC
+                  - generic [ref=f25e397]: B Wang, D Mayo, A Deza, A Barbu, C Conwell
+                  - generic [ref=f25e398]: SVRHM 2021 Workshop @ NeurIPS
+                - cell [ref=f25e399]:
+                  - link "22" [ref=f25e400] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=11720857153294965397
+                - cell "2021" [ref=f25e401]
+              - row [ref=f25e403]:
+                - cell "Attention Allocation Aid for Visual Search A Deza, JR Peters, GS Taylor, A Surana, MP Eckstein CHI Conference on Human Factors in Computing Systems" [ref=f25e404]:
+                  - link "Attention Allocation Aid for Visual Search" [ref=f25e405] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:7PzlFSSx8tAC
+                  - generic [ref=f25e406]: A Deza, JR Peters, GS Taylor, A Surana, MP Eckstein
+                  - generic [ref=f25e407]: CHI Conference on Human Factors in Computing Systems
+                - cell [ref=f25e408]:
+                  - link "18" [ref=f25e409] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=11539126353908968841
+                - cell "2017" [ref=f25e410]
+              - row [ref=f25e412]:
+                - 'cell "Accelerated Texforms: Alternative Methods for Generating Unrecognizable ObjectImages with Preserved Mid-Level Features A Deza, YC Chen, B Long, T Konkle Cognitive Computational Neuroscience (CCN)" [ref=f25e413]':
+                  - 'link "Accelerated Texforms: Alternative Methods for Generating Unrecognizable ObjectImages with Preserved Mid-Level Features" [ref=f25e414] [cursor=pointer]':
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:mB3voiENLucC
+                  - generic [ref=f25e415]: A Deza, YC Chen, B Long, T Konkle
+                  - generic [ref=f25e416]: Cognitive Computational Neuroscience (CCN)
+                - cell [ref=f25e417]:
+                  - link "15" [ref=f25e418] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=16404906573170088482
+                - cell "2019" [ref=f25e419]
+              - row [ref=f25e421]:
+                - cell "Joint rotational invariance and adversarial training of a dual-stream Transformer yields state of the art Brain-Score for Area V4 W Berrios, A Deza BrainScore Workshop at COSYNE" [ref=f25e422]:
+                  - link "Joint rotational invariance and adversarial training of a dual-stream Transformer yields state of the art Brain-Score for Area V4" [ref=f25e423] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:P5F9QuxV20EC
+                  - generic [ref=f25e424]: W Berrios, A Deza
+                  - generic [ref=f25e425]: BrainScore Workshop at COSYNE
+                - cell [ref=f25e426]:
+                  - link "13" [ref=f25e427] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=5977331304258901736
+                - cell "2022" [ref=f25e428]
+              - row [ref=f25e430]:
+                - cell "Hierarchically compositional tasks and deep convolutional networks A Deza, Q Liao, A Banburski, T Poggio arXiv preprint arXiv:2006.13915" [ref=f25e431]:
+                  - link "Hierarchically compositional tasks and deep convolutional networks" [ref=f25e432] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:k_IJM867U9cC
+                  - generic [ref=f25e433]: A Deza, Q Liao, A Banburski, T Poggio
+                  - generic [ref=f25e434]: arXiv preprint arXiv:2006.13915
+                - cell [ref=f25e435]:
+                  - link "12" [ref=f25e436] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=1963783219944874618
+                - cell "2020" [ref=f25e437]
+              - row [ref=f25e439]:
+                - cell "Evaluating the adversarial robustness of a foveated texture transform module in a cnn JM Gant, A Banburski, A Deza SVRHM 2021 Workshop@ NeurIPS" [ref=f25e440]:
+                  - link "Evaluating the adversarial robustness of a foveated texture transform module in a cnn" [ref=f25e441] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:f2IySw72cVMC
+                  - generic [ref=f25e442]: JM Gant, A Banburski, A Deza
+                  - generic [ref=f25e443]: SVRHM 2021 Workshop@ NeurIPS
+                - cell [ref=f25e444]:
+                  - link "11" [ref=f25e445] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=12489129370752973874
+                - cell "2021" [ref=f25e446]
+              - row [ref=f25e448]:
+                - cell "CUDA-Optimized real-time rendering of a Foveated Visual System E Malkin, A Deza, T Poggio SVRHM 2020 Workshop@ NeurIPS" [ref=f25e449]:
+                  - link "CUDA-Optimized real-time rendering of a Foveated Visual System" [ref=f25e450] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:j3f4tGmQtD8C
+                  - generic [ref=f25e451]: E Malkin, A Deza, T Poggio
+                  - generic [ref=f25e452]: SVRHM 2020 Workshop@ NeurIPS
+                - cell [ref=f25e453]:
+                  - link "9" [ref=f25e454] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=15332985490112106709
+                - cell "2020" [ref=f25e455]
+              - row [ref=f25e457]:
+                - cell "Assessment of Faster R-CNN in Man-Machine collaborative search A Deza, A Surana, M Eckstein IEEE Conference on Computer Vision and Pattern Recognition (CVPR)" [ref=f25e458]:
+                  - link "Assessment of Faster R-CNN in Man-Machine collaborative search" [ref=f25e459] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:hFOr9nPyWt4C
+                  - generic [ref=f25e460]: A Deza, A Surana, M Eckstein
+                  - generic [ref=f25e461]: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+                - cell [ref=f25e462]:
+                  - link "9" [ref=f25e463] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=17542153141182996699
+                - cell "2019" [ref=f25e464]
+              - row [ref=f25e466]:
+                - 'cell "Robusto-1 dataset: Comparing humans and vlms on real out-of-distribution autonomous driving vqa from peru D Cusipuma, D Ortega, V Flores-Benites, A Deza 2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition …" [ref=f25e467]':
+                  - 'link "Robusto-1 dataset: Comparing humans and vlms on real out-of-distribution autonomous driving vqa from peru" [ref=f25e468] [cursor=pointer]':
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:sSrBHYA8nusC
+                  - generic [ref=f25e469]: D Cusipuma, D Ortega, V Flores-Benites, A Deza
+                  - generic [ref=f25e470]: 2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition …
+                - cell [ref=f25e471]:
+                  - link "3" [ref=f25e472] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=1423445581824474367
+                - cell "2025" [ref=f25e473]
+              - row [ref=f25e475]:
+                - cell "Quantifying Adversarial Sensitivity of a Model as a Function of the Image Distribution O Kunhardt, A Deza, T Poggio Journal of Vision 21 (9), 2841-2841" [ref=f25e476]:
+                  - link "Quantifying Adversarial Sensitivity of a Model as a Function of the Image Distribution" [ref=f25e477] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:lSLTfruPkqcC
+                  - generic [ref=f25e478]: O Kunhardt, A Deza, T Poggio
+                  - generic [ref=f25e479]: Journal of Vision 21 (9), 2841-2841
+                - cell [ref=f25e480]:
+                  - link "3" [ref=f25e481] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=9103018337290744786,5312606003443236476,2287204036575589729
+                  - link "*" [ref=f25e482] [cursor=pointer]:
+                    - /url: javascript:void(0)
+                - cell "2021" [ref=f25e483]
+              - row [ref=f25e485]:
+                - cell "What matters in branch specialization? using a toy task to make predictions C Li, A Deza SVRHM 2021 Workshop@ NeurIPS" [ref=f25e486]:
+                  - link "What matters in branch specialization? using a toy task to make predictions" [ref=f25e487] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:bFI3QPDXJZMC
+                  - generic [ref=f25e488]: C Li, A Deza
+                  - generic [ref=f25e489]: SVRHM 2021 Workshop@ NeurIPS
+                - cell [ref=f25e490]:
+                  - link "3" [ref=f25e491] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=14601142044183837536
+                - cell "2021" [ref=f25e492]
+              - row [ref=f25e494]:
+                - cell "Foveation induces robustness to scene occlusion in deep neural networks A Deza, T Konkle Journal of Vision 20 (11), 442-442" [ref=f25e495]:
+                  - link "Foveation induces robustness to scene occlusion in deep neural networks" [ref=f25e496] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:4JMBOYKVnBMC
+                  - generic [ref=f25e497]: A Deza, T Konkle
+                  - generic [ref=f25e498]: Journal of Vision 20 (11), 442-442
+                - cell [ref=f25e499]:
+                  - link "3" [ref=f25e500] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=16131798155363419142
+                - cell "2020" [ref=f25e501]
+              - row [ref=f25e503]:
+                - cell "Hierarchically local tasks and deep convolutional networks A Deza, Q Liao, A Banburski, T Poggio Center for Brains, Minds and Machines (CBMM)" [ref=f25e504]:
+                  - link "Hierarchically local tasks and deep convolutional networks" [ref=f25e505] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:4fKUyHm3Qg0C
+                  - generic [ref=f25e506]: A Deza, Q Liao, A Banburski, T Poggio
+                  - generic [ref=f25e507]: Center for Brains, Minds and Machines (CBMM)
+                - cell [ref=f25e508]:
+                  - link "3" [ref=f25e509] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=4130109337384814864
+                - cell "2020" [ref=f25e510]
+              - row [ref=f25e512]:
+                - cell "Achieving adversarial robustness in deep learning-based overhead imaging D Braun, M Reisman, L Dewell, A Banburski-Fahey, A Deza, T Poggio 2022 IEEE Applied Imagery Pattern Recognition Workshop (AIPR), 1-7" [ref=f25e513]:
+                  - link "Achieving adversarial robustness in deep learning-based overhead imaging" [ref=f25e514] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:08ZZubdj9fEC
+                  - generic [ref=f25e515]: D Braun, M Reisman, L Dewell, A Banburski-Fahey, A Deza, T Poggio
+                  - generic [ref=f25e516]: 2022 IEEE Applied Imagery Pattern Recognition Workshop (AIPR), 1-7
+                - cell [ref=f25e517]:
+                  - link "2" [ref=f25e518] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=4151536292898522329
+                - cell "2022" [ref=f25e519]
+              - row [ref=f25e521]:
+                - 'cell "Piranhas Toolkit: Peripheral Architectures for Natural, Hybrid and Artificial Systems A Deza, E Akbas, MP Eckstein GitHub" [ref=f25e522]':
+                  - 'link "Piranhas Toolkit: Peripheral Architectures for Natural, Hybrid and Artificial Systems" [ref=f25e523] [cursor=pointer]':
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:QIV2ME_5wuYC
+                  - generic [ref=f25e524]: A Deza, E Akbas, MP Eckstein
+                  - generic [ref=f25e525]: GitHub
+                - cell [ref=f25e526]:
+                  - link "2" [ref=f25e527] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=4546620613417661362
+                - cell "2016" [ref=f25e528]
+              - row [ref=f25e530]:
+                - cell "How big should this object be? Perceptual influences on viewing-size preferences YC Chen, A Deza, T Konkle Journal of Vision 20 (11), 428-428" [ref=f25e531]:
+                  - link "How big should this object be? Perceptual influences on viewing-size preferences" [ref=f25e532] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:SP6oXDckpogC
+                  - generic [ref=f25e533]: YC Chen, A Deza, T Konkle
+                  - generic [ref=f25e534]: Journal of Vision 20 (11), 428-428
+                - cell [ref=f25e535]:
+                  - link "1" [ref=f25e536] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=10905665849170725818
+                - cell "2020" [ref=f25e537]
+              - row [ref=f25e539]:
+                - 'cell "Peripheral Representations: from Perception to Visual Search A Deza UC Santa Barbara" [ref=f25e540]':
+                  - 'link "Peripheral Representations: from Perception to Visual Search" [ref=f25e541] [cursor=pointer]':
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:HDshCWvjkbEC
+                  - generic [ref=f25e542]: A Deza
+                  - generic [ref=f25e543]: UC Santa Barbara
+                - cell [ref=f25e544]:
+                  - link "1" [ref=f25e545] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=3673015162854705415,6273745087405767289
+                  - link "*" [ref=f25e546] [cursor=pointer]:
+                    - /url: javascript:void(0)
+                - cell "2018" [ref=f25e547]
+              - row [ref=f25e549]:
+                - cell "The Influence of Visual Clutter on Search Guidance with Complex Scenes A Deza, G Taylor, M Eckstein Journal of Vision 16 (12), 1320-1320" [ref=f25e550]:
+                  - link "The Influence of Visual Clutter on Search Guidance with Complex Scenes" [ref=f25e551] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:dhFuZR0502QC
+                  - generic [ref=f25e552]: A Deza, G Taylor, M Eckstein
+                  - generic [ref=f25e553]: Journal of Vision 16 (12), 1320-1320
+                - cell [ref=f25e554]:
+                  - link "1" [ref=f25e555] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?oi=bibs&hl=es&cites=15289184092793763684
+                - cell "2016" [ref=f25e556]
+              - row [ref=f25e558]:
+                - 'cell "Robusto-2: Benchmarking Humans & VLMs for Autonomous Driving in Lima & New York City A Cespedes, M Chincha, D Cusipuma, V Flores-Benites, D Ortega, ... arXiv preprint arXiv:2606.20980" [ref=f25e559]':
+                  - 'link "Robusto-2: Benchmarking Humans & VLMs for Autonomous Driving in Lima & New York City" [ref=f25e560] [cursor=pointer]':
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:geHnlv5EZngC
+                  - generic [ref=f25e561]: A Cespedes, M Chincha, D Cusipuma, V Flores-Benites, D Ortega, ...
+                  - generic [ref=f25e562]: arXiv preprint arXiv:2606.20980
+                - cell [ref=f25e563]:
+                  - link:
+                    - /url: ""
+                - cell "2026" [ref=f25e564]
+              - row [ref=f25e566]:
+                - cell "Why has Autonomous Driving failed? Perspectives from Peru and insights from NeuroAI D Ortega, D Cusipuma, V Flores, A Deza https://artificio.org/blog/why-has-autonomous-driving-failed-perspectives …" [ref=f25e567]:
+                  - link "Why has Autonomous Driving failed? Perspectives from Peru and insights from NeuroAI" [ref=f25e568] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:tS2w5q8j5-wC
+                  - generic [ref=f25e569]: D Ortega, D Cusipuma, V Flores, A Deza
+                  - generic [ref=f25e570]: https://artificio.org/blog/why-has-autonomous-driving-failed-perspectives …
+                - cell [ref=f25e571]:
+                  - link:
+                    - /url: ""
+                - cell "2023" [ref=f25e572]
+              - row [ref=f25e574]:
+                - cell "What does an Adversarial Color look like? J Chin, A Deza SVRHM 2022 Workshop@ NeurIPS" [ref=f25e575]:
+                  - link "What does an Adversarial Color look like?" [ref=f25e576] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:l7t_Zn2s7bgC
+                  - generic [ref=f25e577]: J Chin, A Deza
+                  - generic [ref=f25e578]: SVRHM 2022 Workshop@ NeurIPS
+                - cell [ref=f25e579]:
+                  - link:
+                    - /url: ""
+                - cell "2022" [ref=f25e580]
+              - row [ref=f25e582]:
+                - cell "How big should this object be? Perceptual influences on viewing-size preferences A Deza, T Konkle" [ref=f25e583]:
+                  - link "How big should this object be? Perceptual influences on viewing-size preferences" [ref=f25e584] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:tOudhMTPpwUC
+                  - generic [ref=f25e585]: A Deza, T Konkle
+                - cell [ref=f25e586]:
+                  - link:
+                    - /url: ""
+                - cell "2021" [ref=f25e587]
+              - row [ref=f25e589]:
+                - cell "A foveated object detector that misses giant and misplaced targets in scenes A Jonnalagadda, A Deza, M Eckstein Journal of Vision 18 (10), 3-3" [ref=f25e590]:
+                  - link "A foveated object detector that misses giant and misplaced targets in scenes" [ref=f25e591] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:-f6ydRqryjwC
+                  - generic [ref=f25e592]: A Jonnalagadda, A Deza, M Eckstein
+                  - generic [ref=f25e593]: Journal of Vision 18 (10), 3-3
+                - cell [ref=f25e594]:
+                  - link:
+                    - /url: ""
+                - cell "2018" [ref=f25e595]
+              - row [ref=f25e597]:
+                - cell "To View More... Y Semizer, M Michel, K Evans, J Wolfe Journal of Vision 18, 1" [ref=f25e598]:
+                  - link "To View More..." [ref=f25e599] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:hC7cP41nSMkC
+                  - generic [ref=f25e600]: Y Semizer, M Michel, K Evans, J Wolfe
+                  - generic [ref=f25e601]: Journal of Vision 18, 1
+                - cell [ref=f25e602]:
+                  - link:
+                    - /url: ""
+                - cell "2018" [ref=f25e603]
+              - row [ref=f25e605]:
+                - cell "Peripheral Representations Enhance Dense Clutter Metrics in Free Search A Deza, M Eckstein Journal of Vision 17 (10), 219-219" [ref=f25e606]:
+                  - link "Peripheral Representations Enhance Dense Clutter Metrics in Free Search" [ref=f25e607] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:qUcmZB5y_30C
+                  - generic [ref=f25e608]: A Deza, M Eckstein
+                  - generic [ref=f25e609]: Journal of Vision 17 (10), 219-219
+                - cell [ref=f25e610]:
+                  - link:
+                    - /url: ""
+                - cell "2017" [ref=f25e611]
+              - row [ref=f25e613]:
+                - cell "Scene context reduces distractor set-size effects during search. A Deza, E Akbas, M Eckstein Journal of vision 15 (12), 55--55" [ref=f25e614]:
+                  - link "Scene context reduces distractor set-size effects during search." [ref=f25e615] [cursor=pointer]:
+                    - /url: /citations?view_op=view_citation&hl=es&user=KZLsTmQAAAAJ&pagesize=100&citation_for_view=KZLsTmQAAAAJ:mVmsd5A6BfQC
+                  - generic [ref=f25e616]: A Deza, E Akbas, M Eckstein
+                  - generic [ref=f25e617]: Journal of vision 15 (12), 55--55
+                - cell [ref=f25e618]:
+                  - link:
+                    - /url: ""
+                - cell "2015" [ref=f25e619]
+          - generic [ref=f25e621]:
+            - generic [ref=f25e622]: Artículos 1–33
+            - button "Mostrar más" [disabled] [ref=f25e624]
+  - contentinfo [ref=f25e628]:
+    - generic [ref=f25e629]:
+      - link "Privacidad" [ref=f25e630] [cursor=pointer]:
+        - /url: //www.google.com/intl/es/policies/privacy/
+      - link "Términos" [ref=f25e631] [cursor=pointer]:
+        - /url: //www.google.com/intl/es/policies/terms/
+      - button "Ayuda" [ref=f25e632] [cursor=pointer]

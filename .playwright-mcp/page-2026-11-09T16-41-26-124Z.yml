@@ -1,0 +1,314 @@
+- generic [active] [ref=f1e1]:
+  - navigation:
+    - list:
+      - listitem:
+        - link "Skip to primary navigation" [ref=f1e2] [cursor=pointer]:
+          - /url: "#site-nav"
+      - listitem:
+        - link "Skip to content" [ref=f1e3] [cursor=pointer]:
+          - /url: "#main"
+      - listitem:
+        - link "Skip to footer" [ref=f1e4] [cursor=pointer]:
+          - /url: "#footer"
+  - navigation [ref=f1e8]:
+    - link [ref=f1e9] [cursor=pointer]:
+      - /url: /
+      - img "ACL 2027" [ref=f1e10]
+    - link "ACL 2027" [ref=f1e11] [cursor=pointer]:
+      - /url: /
+    - list [ref=f1e12]:
+      - listitem [ref=f1e13]:
+        - link "Calls" [ref=f1e14] [cursor=pointer]:
+          - /url: /calls/main/
+      - listitem [ref=f1e15]:
+        - link "Program" [ref=f1e16] [cursor=pointer]:
+          - /url: /program/
+      - listitem [ref=f1e17]:
+        - link "Venue" [ref=f1e18] [cursor=pointer]:
+          - /url: /venue/
+      - listitem [ref=f1e19]:
+        - link "Committees" [ref=f1e20] [cursor=pointer]:
+          - /url: /organization/
+  - main [ref=f1e22]:
+    - navigation [ref=f1e24]:
+      - list [ref=f1e25]:
+        - listitem [ref=f1e26]:
+          - generic [ref=f1e27]: Calls
+          - list [ref=f1e28]:
+            - listitem [ref=f1e29]:
+              - link "Main Conference" [ref=f1e30] [cursor=pointer]:
+                - /url: /calls/main/
+    - article [ref=f1e31]:
+      - generic [ref=f1e32]:
+        - heading [level=1] [ref=f1e34]:
+          - link "Main Conference Papers" [ref=f1e35] [cursor=pointer]:
+            - /url: https://2027.aclweb.org/calls/main/
+        - generic [ref=f1e36]:
+          - complementary [ref=f1e37]:
+            - navigation [ref=f1e38]:
+              - heading "Contents" [level=4] [ref=f1e40]
+              - list [ref=f1e41]:
+                - listitem [ref=f1e42]:
+                  - link "ACL 2027 Call for Papers" [ref=f1e43] [cursor=pointer]:
+                    - /url: "#acl-2027-call-for-papers"
+                - listitem [ref=f1e44]:
+                  - link "Important Dates" [ref=f1e45] [cursor=pointer]:
+                    - /url: "#important-dates"
+                - listitem [ref=f1e46]:
+                  - link "Paper Submission Information" [ref=f1e47] [cursor=pointer]:
+                    - /url: "#paper-submission-information"
+                - listitem [ref=f1e48]:
+                  - link "Submission Topics" [ref=f1e49] [cursor=pointer]:
+                    - /url: "#submission-topics"
+                - listitem [ref=f1e50]:
+                  - 'link "ACL 2027 Theme Track: Homogenization and knowledge collapse in LLMs" [ref=f1e51] [cursor=pointer]':
+                    - /url: "#acl-2027-theme-track-homogenization-and-knowledge-collapse-in-llms"
+                - listitem [ref=f1e52]:
+                  - 'link "Two Stage Review: Submission to ARR, Commitment to ACL" [ref=f1e53] [cursor=pointer]':
+                    - /url: "#two-stage-review-submission-to-arr-commitment-to-acl"
+                - listitem [ref=f1e54]:
+                  - link "Paper Submission Details" [ref=f1e55] [cursor=pointer]:
+                    - /url: "#paper-submission-details"
+                - listitem [ref=f1e56]:
+                  - link "Presentation at the Conference" [ref=f1e57] [cursor=pointer]:
+                    - /url: "#presentation-at-the-conference"
+                - listitem [ref=f1e58]:
+                  - link "Contact Information" [ref=f1e59] [cursor=pointer]:
+                    - /url: "#contact-information"
+          - heading "ACL 2027 Call for Papers" [level=2] [ref=f1e60]:
+            - text: ACL 2027 Call for Papers
+            - link "Permalink":
+              - /url: "#acl-2027-call-for-papers"
+          - paragraph [ref=f1e61]: ACL 2027 invites the submission of long and short papers featuring substantial, original, and unpublished research in all aspects of Computational Linguistics and Natural Language Processing. ACL 2027 has a goal of a diverse technical program—in addition to traditional research results, papers may contribute negative findings, survey an area, announce the creation of a new resource, argue a position, report novel linguistic insights derived using existing computational techniques, and reproduce, or fail to reproduce, previous results. As in recent years, some of the presentations at the conference will feature papers accepted by the Transactions of the ACL (TACL) and the Computational Linguistics (CL) journals. We also introduce the Special Theme Homogenization and knowledge collapse in LLMs, which we hope will stimulate exciting research contributions.
+          - paragraph [ref=f1e62]: Papers submitted to ACL 2027, but not selected for the main conference, will also automatically be considered for publication in the Findings of the Association of Computational Linguistics.
+          - heading "Important Dates" [level=2] [ref=f1e63]:
+            - text: Important Dates
+            - link "Permalink":
+              - /url: "#important-dates"
+          - table [ref=f1e64]:
+            - rowgroup [ref=f1e65]:
+              - row [ref=f1e66]:
+                - columnheader "Event" [ref=f1e67]
+                - columnheader "Date" [ref=f1e68]
+            - rowgroup [ref=f1e69]:
+              - row [ref=f1e70]:
+                - cell "ARR submission deadline (long & short papers)" [ref=f1e71]
+                - cell "Jan 4, 2027" [ref=f1e72]
+              - row [ref=f1e73]:
+                - cell "Notification of acceptance (long & short papers)" [ref=f1e74]
+                - cell "TBD" [ref=f1e75]
+              - row [ref=f1e76]:
+                - cell "Main Conference" [ref=f1e77]
+                - cell "August 20-22, 2027" [ref=f1e78]
+              - row [ref=f1e79]:
+                - cell "Workshops" [ref=f1e80]
+                - cell "August 18-19, 2027" [ref=f1e81]
+              - row [ref=f1e82]:
+                - cell "Tutorials" [ref=f1e83]
+                - cell "August 17, 2027" [ref=f1e84]
+          - paragraph [ref=f1e85]: "Note: All deadlines are 11:59PM UTC-12:00 (“anywhere on Earth”)."
+          - heading "Paper Submission Information" [level=2] [ref=f1e86]:
+            - text: Paper Submission Information
+            - link "Permalink":
+              - /url: "#paper-submission-information"
+          - paragraph [ref=f1e87]:
+            - text: Dual submissions are not allowed! Please check the
+            - link "ARR Call for Papers" [ref=f1e88] [cursor=pointer]:
+              - /url: https://aclrollingreview.org/cfp#:~:text=Multiple%20Submission%20Policy
+            - text: for details. Papers must be submitted, at latest, by the
+            - link "ARR 202" [ref=f1e89] [cursor=pointer]:
+              - /url: https://openreview.net/group?id=aclweb.org%2FACL%2FARR%2F2026
+            - text: 7 January cycle. Papers that have received reviews and a meta-review from ARR (whether from the ARR 2027 January cycle or an earlier ARR cycle) may be committed to ACL via the commitment link (not available yet). ACL has adopted a sustainable reviewing policy starting from October 2026. Read the
+            - link "full announcement" [ref=f1e90] [cursor=pointer]:
+              - /url: https://aclrollingreview.org/sustainable-reviewing-2026
+            - text: .
+          - heading "Submission Topics" [level=2] [ref=f1e91]:
+            - text: Submission Topics
+            - link "Permalink":
+              - /url: "#submission-topics"
+          - paragraph [ref=f1e92]:
+            - text: ACL 2027 aims to have a broad technical program of papers that make a contribution to computational processing of natural language. Relevant topics for the conference include, but are not limited to, the following areas (see also the
+            - link "ARR submission scope" [ref=f1e93] [cursor=pointer]:
+              - /url: https://aclrollingreview.org/cfp
+            - text: "):"
+          - list [ref=f1e94]:
+            - listitem [ref=f1e95]: "Special Theme: Homogenization and knowledge collapse in LLMs"
+            - listitem [ref=f1e96]: Clinical and Biomedical Applications
+            - listitem [ref=f1e97]: Computational Social Science and Cultural Analytics
+            - listitem [ref=f1e98]: Dialogue and Interactive Systems
+            - listitem [ref=f1e99]: Discourse and Pragmatics
+            - listitem [ref=f1e100]: Efficient Methods for NLP
+            - listitem [ref=f1e101]: Ethics, Bias, and Fairness
+            - listitem [ref=f1e102]: Human-Centered NLP and Human-AI Interaction
+            - listitem [ref=f1e103]: Information Extraction
+            - listitem [ref=f1e104]: Information Retrieval and Text Mining
+            - listitem [ref=f1e105]: Interpretability and Analysis of Models for NLP
+            - listitem [ref=f1e106]: Language Diversity and NLP for Low-resourced Languages
+            - listitem [ref=f1e107]: Language Modeling
+            - listitem [ref=f1e108]: LLM Agents for NLP
+            - listitem [ref=f1e109]: Linguistic Theories, Cognitive Modeling, and Psycholinguistics
+            - listitem [ref=f1e110]: Machine Learning for NLP
+            - listitem [ref=f1e111]: Machine Translation
+            - listitem [ref=f1e112]: Multilingualism and Cross-Lingual NLP
+            - listitem [ref=f1e113]: Multimodality and Language Grounding to Vision, Robotics and Beyond
+            - listitem [ref=f1e114]: NLP and Code Models
+            - listitem [ref=f1e115]: NLP and Symbolic Reasoning
+            - listitem [ref=f1e116]: NLP Applications
+            - listitem [ref=f1e117]: Phonology, Morphology, and Word Segmentation
+            - listitem [ref=f1e118]: Question Answering
+            - listitem [ref=f1e119]: "Semantics: Lexical and Sentence-Level"
+            - listitem [ref=f1e120]: Sentiment Analysis, Stylistic Analysis, and Argument Mining
+            - listitem [ref=f1e121]: Speech Recognition, Text-to-Speech and Spoken Language Understanding
+            - listitem [ref=f1e122]: Summarization
+            - listitem [ref=f1e123]: "Syntax: Tagging, Chunking and Parsing"
+          - 'heading "ACL 2027 Theme Track: Homogenization and knowledge collapse in LLMs" [level=2] [ref=f1e124]':
+            - text: "ACL 2027 Theme Track: Homogenization and knowledge collapse in LLMs"
+            - link "Permalink":
+              - /url: "#acl-2027-theme-track-homogenization-and-knowledge-collapse-in-llms"
+          - paragraph [ref=f1e125]: Recent research suggests that, despite their impressive capabilities and broad applicability, LLMs tend to collapse diversity in their outputs. As LLMs become fundamental tools for information retrieval and creative expression, this raises concerns about a shift from rich, human-driven discourse toward what has been called a “generative monoculture” where current training and alignment practices may inadvertently compress the wide spectrum of human thought into a limited range of stereotyped outputs. This special theme invites papers investigating whether LLMs produce low-diversity responses, rely on repetitive linguistic structures, and converge on a narrow set of solutions, potentially acting as drivers of cultural homogenization.
+          - paragraph [ref=f1e126]: "The theme track invites empirical and theoretical work as well as surveys and position papers reflecting on Homogenization and knowledge collapse in LLMs from different perspectives. Possible topics of research include (but are not limited to) the following:"
+          - list [ref=f1e127]:
+            - listitem [ref=f1e128]: Metrics and methodologies for assessing homogenization, cultural flattening and knowledge collapse trends in LLMs.
+            - listitem [ref=f1e129]: Identification of the mechanisms that could be inducing these trends, e.g. analyses of training data, alignment strategies, decoding methods, and optimization objectives that may contribute to reduced output diversity, along with proposals for mitigation.
+            - listitem [ref=f1e130]: "Search space exploration vs. convergence in generative models: To what extent do LLMs explore the breadth of possible responses versus converging on high-probability, stereotyped outputs? What are the trade-offs between coherence, safety, and diversity?"
+            - listitem [ref=f1e131]: "Human vs. Model Diversity: interdisciplinary perspectives on epistemic diversity and Knowledge Representation in LLMs, including comparative studies of variability in human- vs. LLM-generated responses across domains (e.g., linguistic, cultural, cognitive), drawing on insights from linguistics, cognitive science, sociology, and related fields."
+            - listitem [ref=f1e132]: "Cross-linguistic homogenization: When queried in different languages, do LLMs respond more uniformly than humans would? To what extent are LLMs capable of adapting their responses to the writing and cultural norms that best associate to the query language? Do LLMs produce more uniform text in lower-resource languages?"
+            - listitem [ref=f1e133]: "LLMs and ideological polarization: Under what conditions might LLMs contribute to homogenized or fragmented discourse? This includes investigation on whether and how LLMs compress, filter, or privilege certain forms of knowledge, and the implications for pluralism in knowledge systems."
+          - paragraph [ref=f1e134]: Theme track submissions can be either long or short. We anticipate having a special session for this theme at the conference and a Thematic Paper Award in addition to other categories of awards.
+          - 'heading "Two Stage Review: Submission to ARR, Commitment to ACL" [level=2] [ref=f1e135]':
+            - text: "Two Stage Review: Submission to ARR, Commitment to ACL"
+            - link "Permalink":
+              - /url: "#two-stage-review-submission-to-arr-commitment-to-acl"
+          - paragraph [ref=f1e136]:
+            - text: ACL 2027 will use
+            - link "ACL Rolling Review" [ref=f1e137] [cursor=pointer]:
+              - /url: https://aclrollingreview.org/cfp
+            - text: (ARR) as a reviewing system, but final decisions will be made by the conference. Both submissions of articles for review and commitment of reviewed articles to the conference will be performed via the
+            - link "Open Review" [ref=f1e138] [cursor=pointer]:
+              - /url: https://openreview.net/
+            - text: "platform. Specifically, authors will follow a two-step process:"
+          - list [ref=f1e139]:
+            - listitem [ref=f1e140]:
+              - link "Authors submit articles to ARR" [ref=f1e141] [cursor=pointer]:
+                - /url: https://openreview.net/group?id=aclweb.org/ACL/ARR/2026
+              - text: ", where submissions receive reviews and meta-reviews from ARR reviewers and action editors;"
+            - listitem [ref=f1e142]: Authors commit their reviewed articles to a publication venue (e.g., ACL 2027), where Senior Area Chairs and Program Chairs make acceptance decisions from the ARR reviews and meta-reviews.
+          - paragraph [ref=f1e143]: Authorship during commitment. During the commitment phase, it is not allowed to modify the author list (i.e., addition/deletion of authors is not allowed).
+          - paragraph [ref=f1e144]: ACL 2027 has chosen this approach in coordination with *CL 2027 conferences, which are adopting the same procedure and a coordinated submission plan to allow maximum flexibility during their submission periods for the authors. At each cycle, after a paper has been fully reviewed, authors have the option to commit their paper to a conference, or revise and resubmit for another round of reviews.
+          - paragraph [ref=f1e145]: The reviewing process will continue to be double-blind. Reviewers will not see authors, nor will authors see reviewers and reviews on ARR will not be made publicly visible. However, authors will be given the option through ARR to make their anonymized submitted articles publicly visible.
+          - heading "Paper Submission Details" [level=2] [ref=f1e146]:
+            - text: Paper Submission Details
+            - link "Permalink":
+              - /url: "#paper-submission-details"
+          - paragraph [ref=f1e147]:
+            - text: Both long and short paper submissions should follow all of the
+            - link "ARR submission requirements" [ref=f1e148] [cursor=pointer]:
+              - /url: https://aclrollingreview.org/cfp#paper-submission-information
+            - text: ", including:"
+          - list [ref=f1e149]:
+            - listitem [ref=f1e150]:
+              - link "Long Papers" [ref=f1e151] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#long-papers
+              - text: (8 pages) and
+              - link "Short Papers" [ref=f1e152] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#short-papers
+              - text: (4 pages)
+            - listitem [ref=f1e153]:
+              - link "Instructions for Two-Way Anonymized Review" [ref=f1e154] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#instructions-for-two-way-anonymized-review
+            - listitem [ref=f1e155]:
+              - link "Authorship" [ref=f1e156] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#authorship
+            - listitem [ref=f1e157]:
+              - link "Citation and Comparison" [ref=f1e158] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#citation-and-comparison
+            - listitem [ref=f1e159]:
+              - link "Multiple Submission Policy" [ref=f1e160] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#multiple-submission-policy
+              - text: ","
+              - link "Resubmission Policy" [ref=f1e161] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#resubmission-policy
+              - text: ", and"
+              - link "Withdrawal Policy" [ref=f1e162] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#withdrawal-policy
+            - listitem [ref=f1e163]:
+              - text: ACL’s
+              - link "Publication Ethics Policy" [ref=f1e164] [cursor=pointer]:
+                - /url: https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics
+              - text: ", and ARR’s"
+              - link "Ethics Policy" [ref=f1e165] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#ethics-policy
+              - text: including the
+              - link "responsible NLP research checklist" [ref=f1e166] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/responsibleNLPresearch
+            - listitem [ref=f1e167]:
+              - text: ACL’s
+              - link "Disclosure Policy" [ref=f1e168] [cursor=pointer]:
+                - /url: https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics#Co-ordinated_disclosure
+            - listitem [ref=f1e169]:
+              - link "Limitations" [ref=f1e170] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#limitations
+            - listitem [ref=f1e171]:
+              - link "Writing Assistance" [ref=f1e172] [cursor=pointer]:
+                - /url: https://2023.aclweb.org/blog/ACL-2023-policy/
+            - listitem [ref=f1e173]:
+              - link "Paper Submission and Templates" [ref=f1e174] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#paper-submission-and-templates
+            - listitem [ref=f1e175]:
+              - link "Optional Supplementary Materials" [ref=f1e176] [cursor=pointer]:
+                - /url: https://aclrollingreview.org/cfp#optional-supplementary-materials-appendices-software-and-data
+          - paragraph [ref=f1e177]: Final versions of accepted papers will be given one additional page of content (up to 9 pages for long papers, up to 5 pages for short papers) to address reviewers’ comments.
+          - heading "Presentation at the Conference" [level=2] [ref=f1e178]:
+            - text: Presentation at the Conference
+            - link "Permalink":
+              - /url: "#presentation-at-the-conference"
+          - paragraph [ref=f1e179]: All accepted papers must be presented at the conference to appear in the proceedings. The conference will include both in-person and virtual presentation options. Papers without at least one presenting author registered by the early registration deadline may be subject to rejection. Long and short papers will be presented orally or as posters, as determined by the program committee. While short papers will be distinguished from long papers in the proceedings, there will be no distinction in the proceedings between papers presented orally and papers presented as posters.
+          - heading "Contact Information" [level=2] [ref=f1e180]:
+            - text: Contact Information
+            - link "Permalink":
+              - /url: "#contact-information"
+          - paragraph [ref=f1e181]: "General Chair:"
+          - list [ref=f1e182]:
+            - listitem [ref=f1e183]: Yusuke Miyao, The University of Tokyo
+          - paragraph [ref=f1e184]: "Program Chairs:"
+          - list [ref=f1e185]:
+            - listitem [ref=f1e186]: David Adelani, McGill University
+            - listitem [ref=f1e187]: Arianna Bisazza, University of Groningen
+            - listitem [ref=f1e188]: Jan Buys, University of Cape Town
+            - listitem [ref=f1e189]: Ximena Gutierrez-Vasques, National Autonomous University of Mexico
+            - listitem [ref=f1e190]: David Schlangen, University of Potsdam
+          - paragraph [ref=f1e191]: "For questions related to paper submission, and the review process in general, email:"
+          - paragraph [ref=f1e192]:
+            - link "editors@aclrollingreview.org" [ref=f1e193] [cursor=pointer]:
+              - /url: editors@aclrollingreview.org
+          - paragraph [ref=f1e194]: "For questions about commitment and post review related topics, email:"
+          - paragraph [ref=f1e195]:
+            - link "acl27-pcs@googlegroups.com" [ref=f1e196] [cursor=pointer]:
+              - /url: acl27-pcs@googlegroups.com
+  - contentinfo [ref=f1e198]:
+    - list [ref=f1e200]:
+      - listitem [ref=f1e201]:
+        - strong [ref=f1e202]: "Follow:"
+      - listitem [ref=f1e203]:
+        - link "Twitter" [ref=f1e204] [cursor=pointer]:
+          - /url: https://twitter.com/aclmeeting
+      - listitem [ref=f1e205]:
+        - link "Bluesky" [ref=f1e206] [cursor=pointer]:
+          - /url: https://bsky.app/profile/aclmeeting.bsky.social
+      - listitem [ref=f1e207]:
+        - link "GitHub" [ref=f1e208] [cursor=pointer]:
+          - /url: https://github.com/acl-org/acl-2027
+      - listitem [ref=f1e209]:
+        - link "Feed" [ref=f1e210] [cursor=pointer]:
+          - /url: _pages/home.md
+    - generic [ref=f1e211]:
+      - text: ©
+      - link "ACL 2027" [ref=f1e212] [cursor=pointer]:
+        - /url: https://2027.aclweb.org
+      - text: . Powered by
+      - link "Jekyll" [ref=f1e213] [cursor=pointer]:
+        - /url: https://jekyllrb.com
+      - text: "&"
+      - link "Minimal Mistakes" [ref=f1e214] [cursor=pointer]:
+        - /url: https://mademistakes.com/work/jekyll-themes/minimal-mistakes/
+      - text: .

@@ -1,0 +1,83 @@
+- generic [active] [ref=f7e1]:
+  - navigation:
+    - list:
+      - listitem:
+        - link "Skip to primary navigation" [ref=f7e2] [cursor=pointer]:
+          - /url: "#site-nav"
+      - listitem:
+        - link "Skip to content" [ref=f7e3] [cursor=pointer]:
+          - /url: "#main"
+      - listitem:
+        - link "Skip to footer" [ref=f7e4] [cursor=pointer]:
+          - /url: "#footer"
+  - navigation [ref=f7e8]:
+    - link [ref=f7e9] [cursor=pointer]:
+      - /url: /
+      - img "ACL 2027" [ref=f7e10]
+    - link "ACL 2027" [ref=f7e11] [cursor=pointer]:
+      - /url: /
+    - list [ref=f7e12]:
+      - listitem [ref=f7e13]:
+        - link "Calls" [ref=f7e14] [cursor=pointer]:
+          - /url: /calls/main/
+      - listitem [ref=f7e15]:
+        - link "Program" [ref=f7e16] [cursor=pointer]:
+          - /url: /program/
+      - listitem [ref=f7e17]:
+        - link "Venue" [ref=f7e18] [cursor=pointer]:
+          - /url: /venue/
+      - listitem [ref=f7e19]:
+        - link "Committees" [ref=f7e20] [cursor=pointer]:
+          - /url: /organization/
+  - main [ref=f7e22]:
+    - generic [ref=f7e23]:
+      - navigation:
+        - list
+    - article [ref=f7e24]:
+      - generic [ref=f7e25]:
+        - heading [level=1] [ref=f7e27]:
+          - link "Venue" [ref=f7e28] [cursor=pointer]:
+            - /url: https://2027.aclweb.org/venue/
+        - generic [ref=f7e29]:
+          - complementary [ref=f7e30]:
+            - navigation [ref=f7e31]:
+              - heading "Contents" [level=4] [ref=f7e33]
+              - list [ref=f7e35]:
+                - listitem [ref=f7e36]:
+                  - link "Conference Venue" [ref=f7e37] [cursor=pointer]:
+                    - /url: "#conference-venue"
+          - heading "Conference Venue" [level=2] [ref=f7e38]:
+            - text: Conference Venue
+            - link "Permalink" [ref=f7e39] [cursor=pointer]:
+              - /url: "#conference-venue"
+          - paragraph [ref=f7e41]:
+            - link "Kyoto International Conference Center" [ref=f7e42] [cursor=pointer]:
+              - /url: https://www.icckyoto.or.jp/en/
+            - text: 422 Iwakura Osagicho, Sakyo Ward, Kyoto, 606-0001, Japan
+  - contentinfo [ref=f7e44]:
+    - list [ref=f7e46]:
+      - listitem [ref=f7e47]:
+        - strong [ref=f7e48]: "Follow:"
+      - listitem [ref=f7e49]:
+        - link "Twitter" [ref=f7e50] [cursor=pointer]:
+          - /url: https://twitter.com/aclmeeting
+      - listitem [ref=f7e52]:
+        - link "Bluesky" [ref=f7e53] [cursor=pointer]:
+          - /url: https://bsky.app/profile/aclmeeting.bsky.social
+      - listitem [ref=f7e55]:
+        - link "GitHub" [ref=f7e56] [cursor=pointer]:
+          - /url: https://github.com/acl-org/acl-2027
+      - listitem [ref=f7e58]:
+        - link "Feed" [ref=f7e59] [cursor=pointer]:
+          - /url: _pages/home.md
+    - generic [ref=f7e61]:
+      - text: ©
+      - link "ACL 2027" [ref=f7e62] [cursor=pointer]:
+        - /url: https://2027.aclweb.org
+      - text: . Powered by
+      - link "Jekyll" [ref=f7e63] [cursor=pointer]:
+        - /url: https://jekyllrb.com
+      - text: "&"
+      - link "Minimal Mistakes" [ref=f7e64] [cursor=pointer]:
+        - /url: https://mademistakes.com/work/jekyll-themes/minimal-mistakes/
+      - text: .

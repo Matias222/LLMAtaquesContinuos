@@ -1,0 +1,126 @@
+- generic [active] [ref=f6e1]:
+  - navigation:
+    - list:
+      - listitem:
+        - link "Skip to primary navigation" [ref=f6e2] [cursor=pointer]:
+          - /url: "#site-nav"
+      - listitem:
+        - link "Skip to content" [ref=f6e3] [cursor=pointer]:
+          - /url: "#main"
+      - listitem:
+        - link "Skip to footer" [ref=f6e4] [cursor=pointer]:
+          - /url: "#footer"
+  - navigation [ref=f6e8]:
+    - link [ref=f6e9] [cursor=pointer]:
+      - /url: /
+      - img "ACL 2027" [ref=f6e10]
+    - link "ACL 2027" [ref=f6e11] [cursor=pointer]:
+      - /url: /
+    - list [ref=f6e12]:
+      - listitem [ref=f6e13]:
+        - link "Calls" [ref=f6e14] [cursor=pointer]:
+          - /url: /calls/main/
+      - listitem [ref=f6e15]:
+        - link "Program" [ref=f6e16] [cursor=pointer]:
+          - /url: /program/
+      - listitem [ref=f6e17]:
+        - link "Venue" [ref=f6e18] [cursor=pointer]:
+          - /url: /venue/
+      - listitem [ref=f6e19]:
+        - link "Committees" [ref=f6e20] [cursor=pointer]:
+          - /url: /organization/
+  - generic [ref=f6e21]:
+    - generic [ref=f6e22]:
+      - generic [ref=f6e23]:
+        - heading "The 65th Annual Meeting of the Association for Computational Linguistics" [level=1] [ref=f6e24]
+        - paragraph [ref=f6e25]: Kyoto, JapanAugust 17–22, 2027
+      - generic [ref=f6e26]: Photo by Max Iijima
+    - main [ref=f6e27]:
+      - article [ref=f6e28]:
+        - generic [ref=f6e29]:
+          - heading "Welcome!" [level=2] [ref=f6e30]:
+            - text: Welcome!
+            - link "Permalink" [ref=f6e31] [cursor=pointer]:
+              - /url: "#welcome"
+          - paragraph [ref=f6e33]:
+            - text: The 65th Annual Meeting of the Association for Computational Linguistics (ACL 2027) will take place in
+            - strong [ref=f6e34]: Kyoto, Japan
+            - text: from
+            - strong [ref=f6e35]: August 17–22, 2027
+            - text: .
+          - heading "News" [level=2] [ref=f6e36]:
+            - text: News
+            - link "Permalink" [ref=f6e37] [cursor=pointer]:
+              - /url: "#news"
+          - table [ref=f6e39]:
+            - rowgroup [ref=f6e40]:
+              - row [ref=f6e41]:
+                - cell "September 29, 2026" [ref=f6e42]
+                - cell [ref=f6e43]:
+                  - text: The first
+                  - link "call for main conference papers" [ref=f6e44] [cursor=pointer]:
+                    - /url: calls/main/
+                  - text: is published.
+              - row [ref=f6e45]:
+                - cell "July 3, 2026" [ref=f6e46]
+                - cell "The official ACL 2027 website is launched." [ref=f6e47]
+          - heading "Important Dates" [level=2] [ref=f6e48]:
+            - text: Important Dates
+            - link "Permalink" [ref=f6e49] [cursor=pointer]:
+              - /url: "#important-dates"
+          - table [ref=f6e51]:
+            - rowgroup [ref=f6e52]:
+              - row [ref=f6e53]:
+                - cell "ARR submission deadline" [ref=f6e54]
+                - cell "January 4, 2027" [ref=f6e55]
+              - row [ref=f6e56]:
+                - cell "Commitment deadline" [ref=f6e57]
+                - cell "TBA" [ref=f6e58]
+              - row [ref=f6e59]:
+                - cell "Notification of acceptance" [ref=f6e60]
+                - cell "TBA" [ref=f6e61]
+              - row [ref=f6e62]:
+                - cell "Camera-ready deadline" [ref=f6e63]
+                - cell "TBA" [ref=f6e64]
+              - row [ref=f6e65]:
+                - cell "Tutorials" [ref=f6e66]
+                - cell "August 17, 2027" [ref=f6e67]
+              - row [ref=f6e68]:
+                - cell "Workshops" [ref=f6e69]
+                - cell "August 18–19, 2027" [ref=f6e70]
+              - row [ref=f6e71]:
+                - cell "Main Conference" [ref=f6e72]
+                - cell "August 20–22, 2027" [ref=f6e73]
+          - paragraph [ref=f6e74]:
+            - generic [ref=f6e75]:
+              - text: All deadlines are 11.59 pm
+              - link "UTC -12h" [ref=f6e76] [cursor=pointer]:
+                - /url: https://www.timeanddate.com/time/zone/timezone/utc-12
+              - text: (anywhere on earth).
+  - contentinfo [ref=f6e78]:
+    - list [ref=f6e80]:
+      - listitem [ref=f6e81]:
+        - strong [ref=f6e82]: "Follow:"
+      - listitem [ref=f6e83]:
+        - link "Twitter" [ref=f6e84] [cursor=pointer]:
+          - /url: https://twitter.com/aclmeeting
+      - listitem [ref=f6e86]:
+        - link "Bluesky" [ref=f6e87] [cursor=pointer]:
+          - /url: https://bsky.app/profile/aclmeeting.bsky.social
+      - listitem [ref=f6e89]:
+        - link "GitHub" [ref=f6e90] [cursor=pointer]:
+          - /url: https://github.com/acl-org/acl-2027
+      - listitem [ref=f6e92]:
+        - link "Feed" [ref=f6e93] [cursor=pointer]:
+          - /url: _pages/home.md
+    - generic [ref=f6e95]:
+      - text: ©
+      - link "ACL 2027" [ref=f6e96] [cursor=pointer]:
+        - /url: https://2027.aclweb.org
+      - text: . Powered by
+      - link "Jekyll" [ref=f6e97] [cursor=pointer]:
+        - /url: https://jekyllrb.com
+      - text: "&"
+      - link "Minimal Mistakes" [ref=f6e98] [cursor=pointer]:
+        - /url: https://mademistakes.com/work/jekyll-themes/minimal-mistakes/
+      - text: .

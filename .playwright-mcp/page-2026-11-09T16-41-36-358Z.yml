@@ -1,0 +1,320 @@
+- generic [active] [ref=f3e1]:
+  - link "Skip to content" [ref=f3e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - link "ACL Rolling Review home" [ref=f3e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e6]:
+          - strong [ref=f3e7]: ACL Rolling Review
+          - generic [ref=f3e8]: A reviewing service of the ACL community
+      - navigation "Primary navigation" [ref=f3e9]:
+        - generic [ref=f3e10]:
+          - link "Call for papers" [ref=f3e11] [cursor=pointer]:
+            - /url: /cfp
+          - link "Dates" [ref=f3e12] [cursor=pointer]:
+            - /url: /dates
+          - group [ref=f3e13]:
+            - generic "Guidelines" [ref=f3e14] [cursor=pointer]
+          - link "Blogs" [ref=f3e15] [cursor=pointer]:
+            - /url: /blog/
+          - link "ARR Team" [ref=f3e16] [cursor=pointer]:
+            - /url: /organization
+          - group [ref=f3e17]:
+            - generic "Reports" [ref=f3e18] [cursor=pointer]
+          - link "Search the ARR website" [ref=f3e19] [cursor=pointer]:
+            - /url: /search/
+            - generic [ref=f3e23]: Search
+          - link "OpenReview" [ref=f3e24] [cursor=pointer]:
+            - /url: https://openreview.net/group?id=aclweb.org/ACL/ARR
+            - text: OpenReview ↗
+  - main [ref=f3e25]:
+    - article [ref=f3e26]:
+      - generic [ref=f3e27]:
+        - paragraph [ref=f3e28]: ACL Rolling Review
+        - heading "ARR service qualifications" [level=1] [ref=f3e29]
+      - generic [ref=f3e30]:
+        - paragraph [ref=f3e31]:
+          - text: The most recent service qualifications at ARR are based on the
+          - link "sustainable reviewing policy" [ref=f3e32] [cursor=pointer]:
+            - /url: https://aclrollingreview.org/sustainable-reviewing-2026
+          - text: ", and supersede the"
+          - link "earlier qualifications criteria" [ref=f3e33] [cursor=pointer]:
+            - /url: https://aclrollingreview.org/incentives2025
+          - text: .
+        - generic [ref=f3e34]:
+          - paragraph [ref=f3e35]: Work in progress!
+          - paragraph [ref=f3e37]: ⚠️ This policy is new, and ARR is still working out the implementation. Some details may change. We also receive a lot of questions. We will be posting any relevant clarifications and FAQ here and in the sustainable reviewing policy page (https://aclrollingreview.org/sustainable-reviewing-2026).
+        - heading "Reviewer qualifications" [level=2] [ref=f3e38]
+        - paragraph [ref=f3e39]:
+          - text: The updated
+          - strong [ref=f3e40]: reviewer qualifications
+          - text: "are as follows:"
+        - list [ref=f3e41]:
+          - listitem [ref=f3e42]: Those who have obtained their PhDs and/or have senior academic positions (postdoc/faculty), automatically qualify if they have at least 2 publications in major CL venues, Findings of the ACL (not industry or demo tracks), or other major relevant venues (see below).
+          - listitem [ref=f3e43]: Doctoral students (but not bachelor and master students), as well as industry researchers with at least a Masters degree, automatically qualify if they have at least 3 publications in major CL events, Findings or major related venues (see below, excluding associated workshops).
+          - listitem [ref=f3e44]: Those who do not automatically qualify by these criteria can serve as secondary reviewers, mentored by a qualified primary reviewer, but cannot be designated service contributors by themselves.
+        - paragraph [ref=f3e45]: "Venues considered ‘major CL’ are: ACL, CL, COLING, CoNLL, EACL, EMNLP, HLT, IJCNLP / AACL, LREC, NAACL, TACL, *SEM, WMT, EAMT, INLG"
+        - paragraph [ref=f3e46]: "For some of ARR tracks, other major relevant venues we recognize include:"
+        - list [ref=f3e47]:
+          - listitem [ref=f3e48]: "Clinical and Biomedical Applications: JAMIA, Journal of Biomedical Informatics, npj Digital Medicine, IEEE Journal of Biomedical and Health Informatics, Artificial Intelligence in Medicine, International Journal of Medical Informatics"
+          - listitem [ref=f3e49]: "Computational Social Science and Cultural Analytics: ICWSM, Nature Human Behaviour, Journal of Computational Social Science (JCSS)"
+          - listitem [ref=f3e50]: "Dialogue and Interactive Systems: Dialogue and Discourse, SIGDIAL"
+          - listitem [ref=f3e51]: "Discourse and Pragmatics: Journal of Pragmatics"
+          - listitem [ref=f3e52]: "Efficient Methods for NLP: ASPLOS"
+          - listitem [ref=f3e53]: "Ethics, Bias, and Fairness: FAccT, AIES"
+          - listitem [ref=f3e54]: "Human-computer Interaction: CHI, ACM CSCW (PACM HCI), UIST"
+          - listitem [ref=f3e55]: "Information Retrieval: ECIR, SIGIR, WSDM, ACM SIGMOD, IEEE ICDE, CIKM, VLDB, ICDM"
+          - listitem [ref=f3e56]: "Language modeling (security-related subareas): USENIX, CCS (ACM Conference on Computer and Communications Security)"
+          - listitem [ref=f3e57]: "Linguistic Theories, Cognitive Modeling, and Psycholinguistics: Cognition, Journal of Memory and Language, Journal of Child Language, Language Learning, Cognitive Science, Language Acquisition"
+          - listitem [ref=f3e58]: "Machine learning: AAAI, AISTATS, COLM, ICLR, ICML, IJCAI, JAIR, JMLR, KDD, NeurIPS, TMLR, TPAMI, WWW, ECAI, ECML PKDD"
+          - listitem [ref=f3e59]: "Multilingualism and Cross-Lingual NLP: Linguistic Typology, International Journal of Multilingualism, Language Documentation & Conservation, Diachronica"
+          - listitem [ref=f3e60]: "Multimodality and Language Grounding to Vision, Robotics and Beyond: CVPR, ECCV, ICCV"
+          - listitem [ref=f3e61]: "NLP applications: International Conference on Artificial Intelligence in Education (AIED), ACM RecSys"
+          - listitem [ref=f3e62]: "NLP and Code Models: ICSE, FSE, ASE, ISSTA"
+          - listitem [ref=f3e63]: "NLP and Symbolic Reasoning: Journal of Logic and Computation, Journal of Philosophical Logic, Journal of Logic, Language and Information, Journal of Language Modelling"
+          - listitem [ref=f3e64]: "Phonology, Morphology, and Word Segmentation: Journal of Phonetics, the Journal of the International Phonetic Association"
+          - listitem [ref=f3e65]: "Semantics: Lexical and Sentence-Level: Linguistics & Philosophy, Journal of Semantics"
+          - listitem [ref=f3e66]: "Speech Recognition, Text-to-Speech and Spoken Language Understanding: Interspeech, ICASSP"
+          - listitem [ref=f3e67]: "Syntax: Tagging, Chunking and Parsing: Linguistic Inquiry, Natural Language & Linguistic Theory"
+        - paragraph [ref=f3e68]: "General linguistics venues relevant to multiple ARR tracks: SCiL, Language, Glossa, Applied Linguistics, Constructions and Frames, Journal of Linguistics, International Journal of Applied Linguistics, Transactions of the Philological Society"
+        - paragraph [ref=f3e69]: ARR is working on a way to ensure that the reviewers with expertise relevant to specific tracks would be assigned within those tracks.
+        - heading "What about <another venue>?" [level=2] [ref=f3e70]
+        - paragraph [ref=f3e71]: In the period running up to October 2026 submission deadline, we have solicited and considered nearly a hundred proposals for venue inclusion. As a result, our list of qualifying venues has been considerably extended, and we plan to use this list for the time being. We may reopen the venue suggestion in a year if there is evidence of significant gaps in coverage of relevant expertise. We may also revoke the inclusion of certain venues if it turns out that the mismatch between review expectations and practices in our fields is too big.
+        - paragraph [ref=f3e72]: "As a general rule, the following conditions should be satisfied:"
+        - list [ref=f3e73]:
+          - listitem [ref=f3e74]: the venue should be highly selective and top-tier in a given research area
+          - listitem [ref=f3e75]:
+            - text: the focus of the venue clearly aligns with an existing
+            - link "ARR track" [ref=f3e76] [cursor=pointer]:
+              - /url: /areas
+            - text: ": simply having publications that use NLP/ML methodology, or having some publications that align with a track, is"
+            - emphasis [ref=f3e77]: not
+            - text: sufficient.
+          - listitem [ref=f3e78]: "the venue should be single-field: multi-field venues that cater to multiple disciplines, such as PNAS, also cannot be accommodated, since the expertise of authors publishing there may not be relevant for reviewing at ARR with extra verification"
+          - listitem [ref=f3e79]: the publications should be indexed in DBLP
+          - listitem [ref=f3e80]: the area of expertise should not be sufficiently covered by the existing selection. In general, we do not plan to consider further journals related to ML and IR, since these areas of expertise are extensively covered and already provide a point of entry for these communities
+        - paragraph [ref=f3e81]: "The following venues have been considered and not included:"
+        - paragraph [ref=f3e82]: "Venues we considered and did not accept: Applied Intelligence (Springer), IEEE International Conference on Image Processing, Knowledge-Based Systems (Elsevier), EDBT, International Conference on Affective Computing and Intelligent Interaction (ACII), IEEE Transactions on Affective Computing, Medical Image Computing and Computer Assisted Intervention (MICCAI), IEEE International Conference on Multimedia and Expo (ICME), ACM International Conference on Multimodal Interaction (ICMI), International Conference on Pattern Recognition (ICPR), International Conference on Autonomous Agents and Multiagent Systems (AAMAS), ACM Conference on AI and Agentic Systems (ACM CAIS), ACM International Conference on Intelligent Virtual Agents (IVA), IEEE Access, Information Fusion (Elsevier), ACM international joint conference on Pervasive and Ubiquitous Computing, IEEE Transactions on Audio, Speech and Language Processing, International ACM SIGIR Conference on Innovative Concepts and Theories in Information Retrieval (ICTIR), Journal of the American Statistical Association (JASA), IEEE Transactions on Knowledge and Data Engineering (IEEE TKDE), ACM International Conference on Multimedia, CCF International Conference on Natural Language Processing and Chinese Computing (NLPCC), IEEE Transactions on Systems, Man, and Cybernetics, Part B / IEEE Transactions on Cybernetics, The Florida Artificial Intelligence Research Society, Journal of Innovation in Digital Ecosystems, IEEE Big Data, Journal of Informetrics (JOI), Elsevier Neurocomputing, The Pacific Rim International Conference on Artificial Intelligence (PRICAI), IEEE Transactions on Circuits and Systems for Video Technology, IEEE International Joint Conference on Neural Networks (IJCNN), IEEE Robotics and Automation Letters (RA-L), Management Science, International Conference on AI in Education, ACM Conference on Learning @ Scale, IEEE Transactions on Computers, 2025 IEEE International Conference on Bioinformatics and Biomedicine (BIBM), International Conference on Document Analysis and Recognition (ICDAR), European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases (ECML PKDD), ACM/IEEE Joint Conference on Digital Libraries (JCDL), Springer Nature Computer Science, International Conference on Speech and Computer (SPECOM), International Symposium on Intelligent Data Analysis (IDA), PLOS Computational Biology, Intelligent Systems in Molecular Biology (ISMB), Annals of Mathematics, SIAM Journal on Optimization, SIAM Journal on Applied Mathematics, SIAM Journal on Numerical Analysis (SINUM), Journal of Applied Mathematics and Computing (JAMC), Communications on Pure and Applied Mathematics (CPAM), The Annals of Statistics"
+        - heading "AC qualifications" [level=2] [ref=f3e83]
+        - paragraph [ref=f3e84]: "The ARR area chairs must qualify as reviewers, and additionally:"
+        - list [ref=f3e85]:
+          - listitem [ref=f3e86]: Either a completed PhD, or a main conference *CL publication from more than 5 years ago
+          - listitem [ref=f3e87]: 2 papers in major CL venues or Findings
+          - listitem [ref=f3e88]: 4 additional papers in either major CL events or major relevant venues
+          - listitem [ref=f3e89]: Extensive reviewing experience
+        - heading "How to check if I am qualified?" [level=2] [ref=f3e90]
+        - paragraph [ref=f3e91]: The ARR automated checker beta is live now!
+        - paragraph [ref=f3e92]:
+          - text: To test it, please log in to openreview, open this
+          - link "page" [ref=f3e93] [cursor=pointer]:
+            - /url: https://openreview.net/group?id=aclweb.org/ACL/ARR/2026/October/Qualifications
+          - text: ", and click on ‘check my qualifications’. If you are deemed qualified, you will see a list of publications that confirm your qualifications. If that list is noisy (e.g. because your dblp profile is noisy) - you must de-select the noisy source, and rely on the manually curated publication list in your OR profile, which you certify to be accurate. Misrepresenting reviewer identity or qualifications is subject to publication ethics sanctions."
+        - paragraph [ref=f3e94]:
+          - text: If you are not qualified according to your publication record and education level, but you have a sufficient service record, see
+          - link "here" [ref=f3e95] [cursor=pointer]:
+            - /url: "#manual-verification"
+          - text: .
+        - paragraph [ref=f3e96]:
+          - strong [ref=f3e97]: "Q:"
+          - text: The checker finds enough publications, but I’m still not qualified!
+          - strong [ref=f3e98]: "A:"
+          - text: Please make sure that your education history is also fully included in your OpenReview profile. At least your highest education degree should be reflected - make sure you have a field listing
+          - code [ref=f3e99]: B.Sc.
+          - text: ","
+          - code [ref=f3e100]: M.Sc.
+          - text: ","
+          - code [ref=f3e101]: Ph.D.
+          - text: or your other relevant degree. If you have not completed it yet, please add ‘student’. E.g. the field for the completed degree should state
+          - code [ref=f3e102]: Ph.D.
+          - text: ", and for an in-progress degree or degree that was not completed -"
+          - code [ref=f3e103]: Ph.D. student
+          - text: .
+        - paragraph [ref=f3e104]:
+          - strong [ref=f3e105]: "Q:"
+          - text: How do I get my papers into my openreview profile?
+          - strong [ref=f3e106]: "A:"
+          - text: You can import from a dblp or an orcid profile in your openreview profile, just add the corresponding links and press ‘add papers to profile’. Do check that the list is correct and contains only the work you did (co-)author. Misrepresentation of credentials is subject to publication ethics committee sanctions.
+        - paragraph [ref=f3e107]:
+          - strong [ref=f3e108]: "Q:"
+          - text: The checker says I’m unqualified but I was manually verified for reviewing experience
+          - strong [ref=f3e109]: "A:"
+          - text: You don’t have to do anything, the checker currently only looks at the publications. A warning email in October erroneously included people who had passed manual verification, apologies for the confusion.
+        - paragraph [ref=f3e110]:
+          - strong [ref=f3e111]: "Q:"
+          - text: My recent paper is accepted but missing from the checker
+          - strong [ref=f3e112]: "A:"
+          - text: We can automatically confirm and take into account the status of papers accepted to *CL venues, which are associated with ARR cycles. So, e.g. EMNLP’26 or AACL’26 papers count for the purposes of October’26 cycle.
+          - strong [ref=f3e113]: Any other publications will have to wait
+          - text: for official publication + being ingested in the databases used for verification. We are aware that the recently accepted papers from some venues like NeurIPS are listed in OpenReview profiles, but for technical reasons this cannot be supported for verification. At the current scale, ARR cannot offer manual verification, and there will be no exeptions.
+        - paragraph [ref=f3e114]:
+          - strong [ref=f3e115]: "Q:"
+          - text: My paper in another venue is missing from the checker
+          - strong [ref=f3e116]: "A:"
+          - text: Please see
+          - link "above" [ref=f3e117] [cursor=pointer]:
+            - /url: "#more-venues"
+          - text: . We do not currently plan to add more venues.
+        - paragraph [ref=f3e118]:
+          - strong [ref=f3e119]: "Q:"
+          - text: My paper is missing due to metadata issues
+          - strong [ref=f3e120]: "A:"
+          - text: If the automated check does not confirm your qualifications due to metadata issues (e.g. papers erroneously split across multiple dblp profiles, or papers in venues not indexed in DBLP), please
+          - link "enter the missing publications in your openreview profile" [ref=f3e121] [cursor=pointer]:
+            - /url: https://openreview.net/group?id=OpenReview.net/Archive#tab-publications
+          - text: ", and re-run the check. Please"
+          - strong [ref=f3e122]: make sure to include the valid paper DOI in the ‘html’ field in the paper upload interface
+          - text: ", otherwise the checker will not work."
+        - paragraph [ref=f3e123]:
+          - strong [ref=f3e124]: "Q:"
+          - text: I’ve nominated an unqualified person as a contributor, will the paper be desk rejected?
+          - strong [ref=f3e125]: "A:"
+          - text: No, it will go in the lottery
+        - paragraph [ref=f3e126]:
+          - strong [ref=f3e127]: "Q:"
+          - text: I’ve nominated the wrong person as a contributor
+          - strong [ref=f3e128]: "A:"
+          - text: Metadata is still editable, up until 48h after submission deadline. Open submission, ‘edit’ in the top right corner
+        - paragraph [ref=f3e129]:
+          - strong [ref=f3e130]: "Q:"
+          - text: Do I get a double load if I am both a contributor and also signed up as a volunteer reviewer?
+          - strong [ref=f3e131]: "A:"
+          - text: No, designated contributor overrides volunteer settings
+        - heading "Contributor forms FAQ" [level=2] [ref=f3e132]
+        - paragraph [ref=f3e133]:
+          - text: This section contains FAQ for the contributor forms and interface. For the general policy questions on contributors, see
+          - link "this page" [ref=f3e134] [cursor=pointer]:
+            - /url: https://aclrollingreview.org/sustainable-reviewing-2026
+          - text: .
+        - paragraph [ref=f3e135]:
+          - strong [ref=f3e136]: "Q:"
+          - text: Where is the contributor form?
+          - strong [ref=f3e137]: "A:"
+          - text: https://openreview.net/group?id=aclweb.org/ACL/ARR/2026/October/Contributors
+        - paragraph [ref=f3e138]:
+          - strong [ref=f3e139]: "Q:"
+          - text: The link to contributor form says ‘not found’
+          - strong [ref=f3e140]: "A:"
+          - text: "The contributor console is available to the named contributor only, after they were nominated in the submission form. Double-check that the correct profile is indicated in the submission form, and that it is the named contributor who is trying to access the contributor console. Console: https://openreview.net/group?id=aclweb.org/ACL/ARR/2026/October/Contributors"
+        - paragraph [ref=f3e141]:
+          - strong [ref=f3e142]: "Q:"
+          - text: The contributor console doesn’t show the expected paper
+          - strong [ref=f3e143]: "A:"
+          - text: Please double-check that the contributor profile is correctly indicated in the contributor field in the submission. Sometimes profiles are mixed up (e.g.
+          - code [ref=f3e144]: ~John_Smith1
+          - text: instead of
+          - code [ref=f3e145]: ~John_Smith2
+          - text: ).
+        - paragraph [ref=f3e146]:
+          - strong [ref=f3e147]: "Q:"
+          - text: Which forms are overall necessary for a paper at submission?
+          - strong [ref=f3e148]: "A:"
+          - text: "See here: aclrollingreview.org/authors#submission-forms"
+        - paragraph [ref=f3e149]:
+          - strong [ref=f3e150]: "Q:"
+          - text: Should I fill both reviewer and contributor forms?
+          - strong [ref=f3e151]: "A:"
+          - text: If you are serving as a designated service contributor, you may see both ‘reviewer’ and ‘contributor’ consoles. In that case, you only need to register in the contributor consoles, and the registration form needs to be filled out only once even if you serve for two submissions.
+        - paragraph [ref=f3e152]:
+          - strong [ref=f3e153]: "Q:"
+          - text: How many times should I fill out the contributor form?
+          - strong [ref=f3e154]: "A:"
+          - text: Once, even if you serve for two submissions.
+        - paragraph [ref=f3e155]:
+          - strong [ref=f3e156]: "Q:"
+          - text: How to check which submissions I will serve for, and object if needed?
+          - strong [ref=f3e157]: "A:"
+          - text: Log into the contributor console. It now displays the list of all submissions nominating you. For each one you can select if you consent, if it something you know but the nomination was made in error, or if it is something you have no idea about and never consented to. There is a drop-down list of options to the right of each paper in the list.
+        - paragraph [ref=f3e158]:
+          - strong [ref=f3e159]: "Q:"
+          - text: How can I confirm that my submission is ‘safe’ from the lottery?
+          - strong [ref=f3e160]: "A:"
+          - text: At present, you can check that (a) the intended contributor is correctly stated in your submission form, and (b) the contributor can then check whether they are either qualified according to the checker, or have received manual verification. They should then verify whether they can see their submitted contributor form in the contributor console, and your submission is listed there, and they have agreed to it, and the total number of submissions is under max capacity. If all of this is correct, you are ‘safe’. We hope to be able to develop a more straightforward confirmation process in the future. Note that this only refers to the lottery process. You can still be DR-ed for
+          - link "other reasons" [ref=f3e161] [cursor=pointer]:
+            - /url: /authorchecklist
+          - text: like including formatting, as well as
+          - link "authors missing OR profiles or ORCIDs" [ref=f3e162] [cursor=pointer]:
+            - /url: /authors#submission-forms
+          - text: .
+        - heading "Can I get qualified partly with publications and partly with reviewing?" [level=2] [ref=f3e163]
+        - paragraph [ref=f3e164]: No, you need to be qualified through at least one of these mechanisms.
+        - heading "How to apply for manual verification?" [level=2] [ref=f3e165]
+        - paragraph [ref=f3e166]: Those who do not formally qualify under the above publication criteria, but satisfy the degree requirements and have substantially equivalent experience, may apply with documentation of their expertise and review experience for case-by-case consideration (e.g. with records from other venues where they served). In particular, those who have completed at least a Bachelor degree and have been sufficiently mentored as secondary reviewers in ARR cycles may be accepted as reviewers, even if they do not meet the strict publication thresholds, on a case-by-case basis.
+        - paragraph [ref=f3e167]: To check eligibility, complete the following self-assessment. A link to the application form will be provided if eligible.
+        - generic [ref=f3e169]:
+          - generic [ref=f3e170]:
+            - heading "ARR Manual Verification Eligibility Checker" [level=3] [ref=f3e171]
+            - paragraph [ref=f3e172]: Please complete the quick self-assessment below. The application form link will be shown once you confirm an eligible pathway and review the required documentation checklist.
+          - generic [ref=f3e175]:
+            - generic [ref=f3e176]: Step 1 of 2
+            - generic [ref=f3e178]: Have you performed 10+ high-quality reviews from ARR or listed major venues?
+            - generic [ref=f3e179]:
+              - text: ⚠️
+              - strong [ref=f3e180]: "Venue restriction:"
+              - text: Reviewing experience from workshops or unlisted venues will
+              - strong [ref=f3e181]: not
+              - text: be accepted. Only reviews from ARR or the major venues listed on this page count toward the 10-review requirement.
+            - generic [ref=f3e182]:
+              - text: ⚠️
+              - strong [ref=f3e183]: "Evidence requirement:"
+              - text: Only
+              - strong [ref=f3e184]: completed
+              - text: reviews count as evidence. Incomplete review histories (i.e., active or unfulfilled review assignments) are not eligible.
+            - generic [ref=f3e185]:
+              - button "✓ Yes, I have 10+ completed reviews" [ref=f3e186] [cursor=pointer]
+              - button "✕ No" [ref=f3e187] [cursor=pointer]
+        - paragraph [ref=f3e188]:
+          - text: ⚠️ The manual verification process focuses on
+          - strong [ref=f3e189]: reviewing experience
+          - text: ", and does NOT consider publications. If you believe that you should qualify because of publications in unlisted venues, please apply for including that venue as described above."
+        - paragraph [ref=f3e190]: "⚠️ Important: Reviewing experience from workshops or unlisted venues will not be accepted. Likewise, Demonstration, Industry, SRW, Doctoral Consortium, Student Tracks, etc., are not included. Many workshops and tracks are relevant and high-quality events, but ARR does not have the resources for verifying what kind of review process they may run."
+        - heading "How do I become qualified through secondary reviewing?" [level=2] [ref=f3e191]
+        - paragraph [ref=f3e192]: "For the junior researchers who do not yet qualify under the required combination of either reviewing-based criteria or publications + educational qualifications, but would like to become qualified for ARR service: we recommend working with a qualified researcher who would mentor you as a secondary reviewer, taking responsibility for the quality of your reviews and then providing a recommendation. Since secondary reviewing is capped to 5 reviews per individual in a given cycle, it is possible to become qualified in this way after serving in 2 ARR cycles."
+        - paragraph [ref=f3e193]: "It does not matter what institution the mentor is from, as long as they are mentoring you and are themselves qualified. It is possible to become qualified in this way without the Masters degree. The secondary reviewer contributions are recorded in the reviewing form by the supervisor: https://aclrollingreview.org/reviewerguidelines#secondary-reviewer"
+        - paragraph [ref=f3e194]: We hope to establish a program for helping independent researchers to find such mentors, but currently ARR cannot provide this yet.
+        - heading "Did you change the qualification rule for service contributors without PhD degree?" [level=2] [ref=f3e195]
+        - paragraph [ref=f3e196]: The qualification criterion was originally formulated as ‘at least 2 publications (not necessarily first-author) in major CL events, Findings or major related venues, and a total of >= 3 publications in total’ This formulation was a leftover from the prior ARR criteria, where 2 papers were required to be in major CL venues and the extra one could be from a related or CL venue. To broaden and simplify the criteria, and to qualify as many people from related communities as possible, we now allow all 3 papers for service contributors with a Masters degree to come from any venue in the approved list. We further considerably expanded the list of qualified related venues in response to community requests.
+        - heading "Do resubmissions still need to bring in a service contributor?" [level=2] [ref=f3e197]
+        - paragraph [ref=f3e198]:
+          - text: See
+          - link "here" [ref=f3e199] [cursor=pointer]:
+            - /url: https://aclrollingreview.org/sustainable-reviewing-2026#resubmissions
+          - text: .
+        - heading "What are the qualifications for students in Masters+PhD programs?" [level=2] [ref=f3e200]
+        - paragraph [ref=f3e201]: If you are in an integrated Masters+Phd program that has a Masters-level qualifying exam, indicate your status as ‘PhD student’ after you’ve passed it, and as ‘Masters student’ before. If there is no such exam, indicate your status as ‘Masters student’ in the first two years of your program, and as ‘PhD student’ afterwards.
+        - heading "Do the papers for reviewer qualifications have to be first-author?" [level=2] [ref=f3e202]
+        - paragraph [ref=f3e203]: The current qualification criteria do not consider the position in the author list.
+  - contentinfo [ref=f3e204]:
+    - generic [ref=f3e205]:
+      - generic [ref=f3e206]:
+        - link [ref=f3e207] [cursor=pointer]:
+          - /url: /
+          - strong [ref=f3e209]: ACL Rolling Review
+        - paragraph [ref=f3e210]: A peer review platform for the Association for Computational Linguistics.
+      - generic [ref=f3e211]:
+        - heading "For contributors" [level=2] [ref=f3e212]
+        - link "Authors" [ref=f3e213] [cursor=pointer]:
+          - /url: /authors
+        - link "Reviewers" [ref=f3e214] [cursor=pointer]:
+          - /url: /reviewerguidelines
+        - link "Area Chairs" [ref=f3e215] [cursor=pointer]:
+          - /url: /acguidelines
+      - generic [ref=f3e216]:
+        - heading "Resources" [level=2] [ref=f3e217]
+        - link "Dates & venues" [ref=f3e218] [cursor=pointer]:
+          - /url: /dates
+        - link "Call for papers" [ref=f3e219] [cursor=pointer]:
+          - /url: /cfp
+        - link "ARR Team" [ref=f3e220] [cursor=pointer]:
+          - /url: /organization
+      - generic [ref=f3e221]:
+        - heading "Contact" [level=2] [ref=f3e222]
+        - link "support@aclrollingreview.org" [ref=f3e223] [cursor=pointer]:
+          - /url: mailto:support@aclrollingreview.org
+        - link "Bluesky" [ref=f3e224] [cursor=pointer]:
+          - /url: https://bsky.app/profile/aclrollingreview.bsky.social
+        - link "Twitter" [ref=f3e225] [cursor=pointer]:
+          - /url: https://twitter.com/ReviewAcl
+    - generic [ref=f3e226]:
+      - generic [ref=f3e227]: © 2026 ACL Rolling Review
+      - generic [ref=f3e228]: Serving the international computational linguistics community

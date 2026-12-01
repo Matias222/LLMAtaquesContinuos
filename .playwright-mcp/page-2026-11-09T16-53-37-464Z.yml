@@ -1,0 +1,357 @@
+- generic [ref=f31e1]:
+  - generic [ref=f31e2]:
+    - link [ref=f31e3] [cursor=pointer]:
+      - /url: https://www.dagstuhl.de/en
+      - img "Schloss Dagstuhl - Leibniz Center for Informatics" [ref=f31e4]
+    - navigation [ref=f31e5]:
+      - list [ref=f31e6]:
+        - listitem [ref=f31e7]:
+          - link "dblp" [ref=f31e9] [cursor=pointer]:
+            - /url: https://dblp.org
+        - listitem [ref=f31e10]:
+          - link "browse" [ref=f31e12] [cursor=pointer]:
+            - /url: https://dblp.org/db/
+        - listitem [ref=f31e13]:
+          - link "search" [ref=f31e15] [cursor=pointer]:
+            - /url: https://dblp.org/search/
+        - listitem [ref=f31e16]:
+          - link "about" [ref=f31e18] [cursor=pointer]:
+            - /url: https://dblp.org/db/about/
+        - listitem [ref=f31e19]:
+          - link "nfdi" [ref=f31e21] [cursor=pointer]:
+            - /url: https://www.nfdi.de/?lang=en
+        - listitem [ref=f31e22]:
+          - link "♥ donate" [ref=f31e24] [cursor=pointer]:
+            - /url: https://www.dagstuhl.de/en/dblp/donate
+    - navigation [ref=f31e25]:
+      - list [ref=f31e26]:
+        - listitem [ref=f31e27]:
+          - generic [ref=f31e28]: stop the war!
+  - generic [ref=f31e29]:
+    - generic [ref=f31e30]:
+      - text: "We are thrilled to announce our latest extension to dblp:"
+      - link "institution and affiliation data!" [ref=f31e31] [cursor=pointer]:
+        - /url: https://dblp.org/inst/world.html
+      - text: Read all about it in
+      - link "our latest blog article" [ref=f31e32] [cursor=pointer]:
+        - /url: https://blog.dblp.org/2026/09/21/institutions-as-first-class-citizens-introducing-affiliations-in-dblp/
+      - text: .
+      - img "dismiss" [ref=f31e34] [cursor=pointer]
+    - generic [ref=f31e35]:
+      - text: We are currently receiving an exceptionally high volume of support and data correction requests from the community. While we are grateful and happy to process all incoming emails, please assume that it will currently take us at least 8 weeks, if not more, to read and address your request. Most importantly, please refrain from sending your request multiple times. This will not speed up the process and will only complicate and extend the time required to address your issue. Thank you for your understanding.
+      - img "dismiss" [ref=f31e37] [cursor=pointer]
+  - generic [ref=f31e38]:
+    - generic [ref=f31e39]:
+      - generic:
+        - link "dblp computer science bibliography":
+          - /url: https://dblp.org
+    - generic [ref=f31e40]:
+      - img "search dblp" [ref=f31e43]
+      - generic [ref=f31e44]:
+        - combobox "search dblp" [active] [ref=f31e45]: Florez Berg-Kirkpatrick
+        - img "clear" [ref=f31e46]
+      - link [ref=f31e49] [cursor=pointer]:
+        - /url: https://google.com/search?q=Florez+Berg-Kirkpatrick
+        - img "ask others" [ref=f31e50]
+    - banner [ref=f31e51]:
+      - list [ref=f31e52]:
+        - listitem "expand all" [ref=f31e53]:
+          - link "[+]" [ref=f31e54] [cursor=pointer]:
+            - /url: "#"
+        - listitem "collapse all" [ref=f31e55]:
+          - link "[–]" [ref=f31e56] [cursor=pointer]:
+            - /url: "#"
+      - heading "Search dblp" [level=1] [ref=f31e57]
+      - navigation [ref=f31e58]:
+        - list [ref=f31e59]:
+          - listitem [ref=f31e60]:
+            - link [ref=f31e62] [cursor=pointer]:
+              - /url: https://dblp.org/faq/1474589
+              - img "see FAQ" [ref=f31e63]
+      - generic [ref=f31e64]:
+        - text: powered by
+        - link "CompleteSearch" [ref=f31e65] [cursor=pointer]:
+          - /url: https://dblp.org/search?q=author%3AHannah_Bast%3A+autoc%7Ccompl%7Cester
+        - text: ", courtesy of"
+        - link "Hannah Bast" [ref=f31e66] [cursor=pointer]:
+          - /url: https://dblp.org/search/author?q=Hannah%24+Bast%24
+        - text: ", University of Freiburg"
+    - navigation:
+      - list [ref=f31e67]:
+        - listitem [ref=f31e68]:
+          - link [ref=f31e69] [cursor=pointer]:
+            - /url: "#"
+            - img "top" [ref=f31e70]
+        - listitem [ref=f31e71]:
+          - link [ref=f31e72] [cursor=pointer]:
+            - /url: "#footer"
+            - img "bottom" [ref=f31e73]
+    - navigation [ref=f31e74]:
+      - img "mirror" [ref=f31e75]
+      - generic [ref=f31e76]: Dagstuhl
+    - list [ref=f31e79]:
+      - listitem [ref=f31e80]:
+        - generic [ref=f31e81]:
+          - text: ">"
+          - link "Home" [ref=f31e82] [cursor=pointer]:
+            - /url: https://dblp.org
+    - generic [ref=f31e83]:
+      - banner [ref=f31e84]:
+        - link "[–]" [ref=f31e85] [cursor=pointer]:
+          - /url: "#"
+        - heading "Refine list" [level=2] [ref=f31e86]
+      - generic [ref=f31e87]:
+        - generic [ref=f31e88]:
+          - paragraph [ref=f31e89]: refine by author
+          - list [ref=f31e90]:
+            - listitem [ref=f31e91]:
+              - emphasis [ref=f31e92]: temporarily not available
+        - generic [ref=f31e93]:
+          - paragraph [ref=f31e94]:
+            - text: refine by institution
+            - 'img "Please note: ▪ This facet is still work in progress. ▪ Affiliation data for publications is still rather incomplete. ▪ Strings may not always be mapped successfully to affiliation entities. ▪ Publications match this facet if any of its authors match the institution." [ref=f31e95]'
+          - list [ref=f31e96]:
+            - listitem [ref=f31e97]:
+              - emphasis [ref=f31e98]: temporarily not available
+        - generic [ref=f31e99]:
+          - paragraph [ref=f31e100]: refine by venue
+          - list [ref=f31e101]:
+            - listitem [ref=f31e102]:
+              - emphasis [ref=f31e103]: temporarily not available
+        - generic [ref=f31e104]:
+          - paragraph [ref=f31e105]: refine by type
+          - list [ref=f31e106]:
+            - listitem [ref=f31e107]:
+              - emphasis [ref=f31e108]: temporarily not available
+        - generic [ref=f31e109]:
+          - paragraph [ref=f31e110]:
+            - text: refine by access
+            - 'img "Please note: ▪ This facet is still work in progress. ▪ Open access information for publications is still rather incomplete." [ref=f31e111]'
+          - list [ref=f31e112]:
+            - listitem [ref=f31e113]:
+              - emphasis [ref=f31e114]: temporarily not available
+        - generic [ref=f31e115]:
+          - paragraph [ref=f31e116]: refine by year
+          - list [ref=f31e117]:
+            - listitem [ref=f31e118]:
+              - emphasis [ref=f31e119]: temporarily not available
+    - generic [ref=f31e120]:
+      - banner [ref=f31e121]:
+        - link "[–]" [ref=f31e122] [cursor=pointer]:
+          - /url: "#"
+        - heading "Publication search results" [level=2] [ref=f31e123]
+        - navigation [ref=f31e124]:
+          - list [ref=f31e125]:
+            - listitem [ref=f31e126]:
+              - link [ref=f31e128] [cursor=pointer]:
+                - /url: https://dblp.org/search/publ/api?q=Florez+Berg-Kirkpatrick&h=100&c=0&rd=1a&format=xml
+      - generic [ref=f31e129]:
+        - paragraph [ref=f31e130]: found 4 matches
+        - list [ref=f31e131]:
+          - listitem [ref=f31e132]: "2024"
+          - listitem [ref=f31e133]:
+            - img "Conference and Workshop Papers" [ref=f31e135]
+            - navigation [ref=f31e136]:
+              - list [ref=f31e137]:
+                - listitem [ref=f31e138]:
+                  - link [ref=f31e140] [cursor=pointer]:
+                    - /url: https://openreview.net/forum?id=97Dl82avFs
+                - listitem [ref=f31e141]:
+                  - link [ref=f31e143] [cursor=pointer]:
+                    - /url: https://dblp.org/rec/conf/iclr/SrivatsanSFB24.html?view=bibtex
+                - listitem [ref=f31e144]:
+                  - link [ref=f31e146] [cursor=pointer]:
+                    - /url: https://google.com/search?q=Alt-Text+with+Context%3A+Improving+Accessibility+for+Images+on+Twitter.
+                - listitem [ref=f31e147]:
+                  - link [ref=f31e149] [cursor=pointer]:
+                    - /url: https://bsky.app/intent/compose?text=%22Alt-Text+with+Context%3A+Improving+Accessibility+for+Images+on+Twitter.%22+at+%23dblp%0Ahttps%3A%2F%2Fopenreview.net%2Fforum%3Fid%3D97Dl82avFs
+            - generic [ref=f31e150]:
+              - link "Nikita Srivatsan" [ref=f31e152] [cursor=pointer]:
+                - /url: https://dblp.org/pid/227/3475.html
+              - text: ","
+              - link "Sofía Samaniego" [ref=f31e154] [cursor=pointer]:
+                - /url: https://dblp.org/pid/313/9590.html
+              - text: ","
+              - link "Omar Florez" [ref=f31e156] [cursor=pointer]:
+                - /url: https://dblp.org/pid/179/5296.html
+              - text: ","
+              - link "Taylor Berg-Kirkpatrick" [ref=f31e158] [cursor=pointer]:
+                - /url: https://dblp.org/pid/22/8160.html
+              - text: ": Alt-Text with Context: Improving Accessibility for Images on Twitter."
+              - link "ICLR 2024" [ref=f31e159] [cursor=pointer]:
+                - /url: https://dblp.org/db/conf/iclr/iclr2024.html#conf/iclr/SrivatsanSFB24
+                - generic [ref=f31e160]: ICLR
+                - text: "2024"
+          - listitem [ref=f31e161]: "2023"
+          - listitem [ref=f31e162]:
+            - img "Conference and Workshop Papers" [ref=f31e164]
+            - navigation [ref=f31e165]:
+              - list [ref=f31e166]:
+                - listitem [ref=f31e167]:
+                  - link [ref=f31e169] [cursor=pointer]:
+                    - /url: https://doi.org/10.18653/v1/2023.emnlp-main.452
+                - listitem [ref=f31e170]:
+                  - link [ref=f31e172] [cursor=pointer]:
+                    - /url: https://dblp.org/rec/conf/emnlp/MireshghallahVH23.html?view=bibtex
+                - listitem [ref=f31e173]:
+                  - link [ref=f31e175] [cursor=pointer]:
+                    - /url: https://google.com/search?q=Simple+Temporal+Adaptation+to+Changing+Label+Sets%3A+Hashtag+Prediction+via+Dense+KNN.
+                - listitem [ref=f31e176]:
+                  - link [ref=f31e178] [cursor=pointer]:
+                    - /url: https://bsky.app/intent/compose?text=%22Simple+Temporal+Adaptation+to+Changing+Label+Sets%3A+Hashtag+Prediction+via+Dense+KNN.%22+at+%23dblp%0Ahttps%3A%2F%2Fdoi.org%2F10.18653%2Fv1%2F2023.emnlp-main.452
+            - generic [ref=f31e179]:
+              - link "Niloofar Mireshghallah" [ref=f31e181] [cursor=pointer]:
+                - /url: https://dblp.org/pid/241/9430.html
+              - text: ","
+              - link "Nikolai Vogler" [ref=f31e183] [cursor=pointer]:
+                - /url: https://dblp.org/pid/201/7173.html
+              - text: ","
+              - link "Junxian He" [ref=f31e185] [cursor=pointer]:
+                - /url: https://dblp.org/pid/188/6127.html
+              - text: ","
+              - link "Omar Florez" [ref=f31e187] [cursor=pointer]:
+                - /url: https://dblp.org/pid/179/5296.html
+              - text: ","
+              - link "Ahmed El-Kishky" [ref=f31e189] [cursor=pointer]:
+                - /url: https://dblp.org/pid/119/2313.html
+              - text: ","
+              - link "Taylor Berg-Kirkpatrick" [ref=f31e191] [cursor=pointer]:
+                - /url: https://dblp.org/pid/22/8160.html
+              - text: ": Simple Temporal Adaptation to Changing Label Sets: Hashtag Prediction via Dense KNN."
+              - link "EMNLP 2023" [ref=f31e192] [cursor=pointer]:
+                - /url: https://dblp.org/db/conf/emnlp/emnlp2023.html#conf/emnlp/MireshghallahVH23
+                - generic [ref=f31e193]: EMNLP
+                - text: "2023"
+              - text: ": 7302-7311"
+          - listitem [ref=f31e194]:
+            - img "Informal and Other Publications" [ref=f31e196]
+            - navigation [ref=f31e197]:
+              - list [ref=f31e198]:
+                - listitem [ref=f31e199]:
+                  - link [ref=f31e201] [cursor=pointer]:
+                    - /url: https://doi.org/10.48550/arXiv.2305.14779
+                - listitem [ref=f31e202]:
+                  - link [ref=f31e204] [cursor=pointer]:
+                    - /url: https://dblp.org/rec/journals/corr/abs-2305-14779.html?view=bibtex
+                - listitem [ref=f31e205]:
+                  - link [ref=f31e207] [cursor=pointer]:
+                    - /url: https://google.com/search?q=Text+Conditional+Alt-Text+Generation+for+Twitter+Images.
+                - listitem [ref=f31e208]:
+                  - link [ref=f31e210] [cursor=pointer]:
+                    - /url: https://bsky.app/intent/compose?text=%22Text+Conditional+Alt-Text+Generation+for+Twitter+Images.%22+at+%23dblp%0Ahttps%3A%2F%2Fdoi.org%2F10.48550%2FarXiv.2305.14779
+            - generic [ref=f31e211]:
+              - link "Nikita Srivatsan" [ref=f31e213] [cursor=pointer]:
+                - /url: https://dblp.org/pid/227/3475.html
+              - text: ","
+              - link "Sofía Samaniego" [ref=f31e215] [cursor=pointer]:
+                - /url: https://dblp.org/pid/313/9590.html
+              - text: ","
+              - link "Omar Florez" [ref=f31e217] [cursor=pointer]:
+                - /url: https://dblp.org/pid/179/5296.html
+              - text: ","
+              - link "Taylor Berg-Kirkpatrick" [ref=f31e219] [cursor=pointer]:
+                - /url: https://dblp.org/pid/22/8160.html
+              - text: ": Text Conditional Alt-Text Generation for Twitter Images."
+              - link "CoRR abs/2305.14779" [ref=f31e220] [cursor=pointer]:
+                - /url: https://dblp.org/db/journals/corr/corr2305.html#journals/corr/abs-2305-14779
+                - generic [ref=f31e221]: CoRR
+                - generic [ref=f31e222]: abs/2305.14779
+              - text: (2023)
+          - listitem [ref=f31e223]: "2022"
+          - listitem [ref=f31e224]:
+            - img "Informal and Other Publications" [ref=f31e226]
+            - navigation [ref=f31e227]:
+              - list [ref=f31e228]:
+                - listitem [ref=f31e229]:
+                  - link [ref=f31e231] [cursor=pointer]:
+                    - /url: https://doi.org/10.48550/arXiv.2209.05706
+                - listitem [ref=f31e232]:
+                  - link [ref=f31e234] [cursor=pointer]:
+                    - /url: https://dblp.org/rec/journals/corr/abs-2209-05706.html?view=bibtex
+                - listitem [ref=f31e235]:
+                  - link [ref=f31e237] [cursor=pointer]:
+                    - /url: https://google.com/search?q=Non-Parametric+Temporal+Adaptation+for+Social+Media+Topic+Classification.
+                - listitem [ref=f31e238]:
+                  - link [ref=f31e240] [cursor=pointer]:
+                    - /url: https://bsky.app/intent/compose?text=%22Non-Parametric+Temporal+Adaptation+for+Social+Media+Topic+Classification.%22+at+%23dblp%0Ahttps%3A%2F%2Fdoi.org%2F10.48550%2FarXiv.2209.05706
+            - generic [ref=f31e241]:
+              - link "Fatemehsadat Mireshghallah" [ref=f31e243] [cursor=pointer]:
+                - /url: https://dblp.org/pid/241/9430.html
+              - text: ","
+              - link "Nikolai Vogler" [ref=f31e245] [cursor=pointer]:
+                - /url: https://dblp.org/pid/201/7173.html
+              - text: ","
+              - link "Junxian He" [ref=f31e247] [cursor=pointer]:
+                - /url: https://dblp.org/pid/188/6127.html
+              - text: ","
+              - link "Omar Florez" [ref=f31e249] [cursor=pointer]:
+                - /url: https://dblp.org/pid/179/5296.html
+              - text: ","
+              - link "Ahmed El-Kishky" [ref=f31e251] [cursor=pointer]:
+                - /url: https://dblp.org/pid/119/2313.html
+              - text: ","
+              - link "Taylor Berg-Kirkpatrick" [ref=f31e253] [cursor=pointer]:
+                - /url: https://dblp.org/pid/22/8160.html
+              - text: ": Non-Parametric Temporal Adaptation for Social Media Topic Classification."
+              - link "CoRR abs/2209.05706" [ref=f31e254] [cursor=pointer]:
+                - /url: https://dblp.org/db/journals/corr/corr2209.html#journals/corr/abs-2209-05706
+                - generic [ref=f31e255]: CoRR
+                - generic [ref=f31e256]: abs/2209.05706
+              - text: (2022)
+    - generic [ref=f31e259]:
+      - generic [ref=f31e260]:
+        - paragraph [ref=f31e261]:
+          - img "w3c valid html" [ref=f31e262]
+          - text: retrieved on 2026-11-09 17:53 CET from data curated by the
+          - link "dblp team" [ref=f31e263] [cursor=pointer]:
+            - /url: https://dblp.org/db/about/team.html
+        - paragraph [ref=f31e264]:
+          - link [ref=f31e265] [cursor=pointer]:
+            - /url: https://creativecommons.org/publicdomain/zero/1.0/
+            - img "cc zero" [ref=f31e266]
+          - text: all metadata released as
+          - link "open data" [ref=f31e267] [cursor=pointer]:
+            - /url: https://opendefinition.org/
+          - text: under
+          - link "CC0 1.0 license" [ref=f31e268] [cursor=pointer]:
+            - /url: https://creativecommons.org/publicdomain/zero/1.0/
+        - paragraph [ref=f31e269]:
+          - text: "see also:"
+          - link "Terms of Use" [ref=f31e270] [cursor=pointer]:
+            - /url: https://dblp.org/db/about/copyright.html
+          - text: "|"
+          - link "Privacy Policy" [ref=f31e271] [cursor=pointer]:
+            - /url: https://dblp.org/db/about/privacy.html
+          - text: "|"
+          - link "Imprint" [ref=f31e272] [cursor=pointer]:
+            - /url: https://dblp.org/db/about/imprint.html
+      - generic [ref=f31e273]:
+        - paragraph [ref=f31e274]: "dblp was originally created in 1993 at:"
+        - link [ref=f31e275] [cursor=pointer]:
+          - /url: https://www.uni-trier.de/en/
+          - img "University of Trier" [ref=f31e276]
+      - generic [ref=f31e277]:
+        - paragraph [ref=f31e278]: "since 2018, dblp has been operated, funded, and maintained by:"
+        - link [ref=f31e279] [cursor=pointer]:
+          - /url: https://www.dagstuhl.de/en/
+          - img "Schloss Dagstuhl - Leibniz Center for Informatics" [ref=f31e280]
+      - generic [ref=f31e281]:
+        - paragraph [ref=f31e282]: Schloss Dagstuhl - Leibniz Center for Informatics is a member of the Leibniz Association and is funded by the federal government of Germany and the states of Germany, especially Saarland and Rhineland‑Palatinate.
+        - link [ref=f31e283] [cursor=pointer]:
+          - /url: https://www.gwk-bonn.de/en/
+          - img "GWK" [ref=f31e284]
+        - link [ref=f31e285] [cursor=pointer]:
+          - /url: https://www.bmftr.bund.de
+          - img "BMFTR" [ref=f31e286]
+        - link [ref=f31e287] [cursor=pointer]:
+          - /url: https://mwwg.rlp.de/
+          - img "RLP" [ref=f31e288]
+        - link [ref=f31e289] [cursor=pointer]:
+          - /url: https://www.saarland.de/stk/DE/home/home_node.html
+          - img "SL" [ref=f31e290]
+        - link [ref=f31e291] [cursor=pointer]:
+          - /url: https://www.leibniz-gemeinschaft.de/en/
+          - img "Leibniz" [ref=f31e292]
+        - link [ref=f31e293] [cursor=pointer]:
+          - /url: https://www.dfg.de/en/
+          - img "DFG" [ref=f31e294]

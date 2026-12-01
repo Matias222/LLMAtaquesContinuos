@@ -1,0 +1,229 @@
+- generic [active] [ref=f5e1]:
+  - link "Skip to content" [ref=f5e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f5e3]:
+    - generic [ref=f5e4]:
+      - link "ACL Rolling Review home" [ref=f5e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f5e6]:
+          - strong [ref=f5e7]: ACL Rolling Review
+          - generic [ref=f5e8]: A reviewing service of the ACL community
+      - navigation "Primary navigation" [ref=f5e9]:
+        - generic [ref=f5e10]:
+          - link "Call for papers" [ref=f5e11] [cursor=pointer]:
+            - /url: /cfp
+          - link "Dates" [ref=f5e12] [cursor=pointer]:
+            - /url: /dates
+          - group [ref=f5e13]:
+            - generic "Guidelines" [ref=f5e14] [cursor=pointer]
+          - link "Blogs" [ref=f5e15] [cursor=pointer]:
+            - /url: /blog/
+          - link "ARR Team" [ref=f5e16] [cursor=pointer]:
+            - /url: /organization
+          - group [ref=f5e17]:
+            - generic "Reports" [ref=f5e18] [cursor=pointer]
+          - link "Search the ARR website" [ref=f5e19] [cursor=pointer]:
+            - /url: /search/
+            - generic [ref=f5e23]: Search
+          - link "OpenReview" [ref=f5e24] [cursor=pointer]:
+            - /url: https://openreview.net/group?id=aclweb.org/ACL/ARR
+            - text: OpenReview ↗
+  - main [ref=f5e25]:
+    - article [ref=f5e26]:
+      - generic [ref=f5e27]:
+        - paragraph [ref=f5e28]: ACL Rolling Review
+        - heading "Dates and Venues" [level=1] [ref=f5e29]
+      - generic [ref=f5e30]:
+        - heading "Reviewing Schedule" [level=2] [ref=f5e31]
+        - paragraph [ref=f5e32]:
+          - text: ARR followed 8-week review cycles from October 2022 through February 2025. After extensive deliberation and
+          - link "community feedback" [ref=f5e33] [cursor=pointer]:
+            - /url: https://www.aclweb.org/portal/content/acl-survey-what-should-acl-peer-review-process-be-future
+          - text: ", the"
+          - link "ACL Peer Review Committee" [ref=f5e34] [cursor=pointer]:
+            - /url: https://www.aclweb.org/adminwiki/index.php/ACL_Peer_Review_Standing_Committee
+          - text: recommended moving to 10-week cycles, beginning with the May 2025 cycle. Submission deadlines are now set individually for each cycle rather than fixed to a particular day of the month; please refer to the schedule below for current dates. The full committee report is available in the
+          - link "admin wiki" [ref=f5e35] [cursor=pointer]:
+            - /url: https://www.aclweb.org/adminwiki/images/9/9e/COPR-5-cycle-report-to-publish.pdf
+          - text: .
+        - paragraph [ref=f5e36]: Under the 10-week schedule, ARR generally runs five cycles per year, allowing more reasonable timelines for review tasks, author responses, and platform maintenance. Cycles can begin on Mondays and follow a more consistent schedule with fewer weekend conflicts. Because the transition occurred partway through 2025, ARR ran four cycles that year.
+        - paragraph [ref=f5e37]: "This table lists all the key dates, by which the authors may need to take action, for the upcoming cycles following the new schedule:"
+        - table [ref=f5e38]:
+          - rowgroup [ref=f5e39]:
+            - row [ref=f5e40]:
+              - columnheader "Cycle" [ref=f5e41]
+              - columnheader "Submission" [ref=f5e42]
+              - columnheader "Reviewer registration" [ref=f5e43]
+              - columnheader "Reviews due" [ref=f5e44]
+              - columnheader "Author Response" [ref=f5e45]
+              - columnheader "Meta-reviews release date" [ref=f5e46]
+              - columnheader "Cycle End" [ref=f5e47]
+          - rowgroup [ref=f5e48]:
+            - row [ref=f5e49]:
+              - cell "March 2026" [ref=f5e50]
+              - cell "March 16" [ref=f5e51]
+              - cell "March 18" [ref=f5e52]
+              - cell "April 20" [ref=f5e53]
+              - cell "April 28-May 4" [ref=f5e54]
+              - cell "May 21" [ref=f5e55]
+              - cell "May 24" [ref=f5e56]
+            - row [ref=f5e57]:
+              - cell "May 2026" [ref=f5e58]
+              - cell "May 25" [ref=f5e59]
+              - cell "May 27" [ref=f5e60]
+              - cell "July 2" [ref=f5e61]
+              - cell "July 8-July 14" [ref=f5e62]
+              - cell "July 30" [ref=f5e63]
+              - cell "August 2" [ref=f5e64]
+            - row [ref=f5e65]:
+              - cell "August 2026" [ref=f5e66]
+              - cell "August 3" [ref=f5e67]
+              - cell "August 5" [ref=f5e68]
+              - cell "September 7" [ref=f5e69]
+              - cell "September 14-September 24*" [ref=f5e70]
+              - cell "October 8" [ref=f5e71]
+              - cell "October 11" [ref=f5e72]
+            - row [ref=f5e73]:
+              - cell "October 2026" [ref=f5e74]
+              - cell "October 12" [ref=f5e75]
+              - cell "October 14" [ref=f5e76]
+              - cell "November 16" [ref=f5e77]
+              - cell "November 24-November 30" [ref=f5e78]
+              - cell "December 17" [ref=f5e79]
+              - cell "December 20" [ref=f5e80]
+        - paragraph [ref=f5e81]: "Note that in addition to submission and author response dates, the following action points are now listed, as non-compliance may result in desk rejection or sanctions:"
+        - list [ref=f5e82]:
+          - listitem [ref=f5e83]:
+            - strong [ref=f5e84]: Designated contributor registration deadline.
+            - text: The OpenReview account listed as the service contributor will see a new console in OpenReview immediately upon paper submission (not necessarily the final version). Papers not providing a
+            - link "qualified" [ref=f5e85] [cursor=pointer]:
+              - /url: /qualifications
+            - text: contributor within max allowed capacity will be subject to
+            - link "lottery" [ref=f5e86] [cursor=pointer]:
+              - /url: https://aclrollingreview.org/sustainable-reviewing-2026
+            - text: . See
+            - link "here" [ref=f5e87] [cursor=pointer]:
+              - /url: /authors#submission-forms
+            - text: .
+          - listitem [ref=f5e88]:
+            - strong [ref=f5e89]: Responsible NLP Checklist.
+            - text: It is now a separate form, to be completed 48h after submission deadline at the latest. See
+            - link "here" [ref=f5e90] [cursor=pointer]:
+              - /url: /authors#submission-forms
+            - text: .
+          - listitem [ref=f5e91]:
+            - strong [ref=f5e92]: OpenReview profile and ORCID registration deadline for ALL authors.
+            - text: Starting from October 2026, ALL authors must register OpenReview accounts (email registration no longer sufficient), including their ORCID. More details
+            - link "here" [ref=f5e93] [cursor=pointer]:
+              - /url: https://aclrollingreview.org/sustainable-reviewing-2026
+            - text: ". We are aware that it may be difficult to get in touch with all authors, and the grace period for this task for the non-submitting authors is as long as we can provide before assignment: one week after submission deadline at the latest. However, at least the submitting author must have a functional profile by the submission deadline. We do not have technical measures for facilitating submissions for authors without profiles."
+          - listitem [ref=f5e94]:
+            - strong [ref=f5e95]: Review submission deadline.
+            - text: The ‘highly irresponsible’ reviewers who didn’t submit on time without a
+            - link "warning" [ref=f5e96] [cursor=pointer]:
+              - /url: /reviewerguidelines#emergency
+            - text: ", or submit"
+            - link "unacceptable" [ref=f5e97] [cursor=pointer]:
+              - /url: https://2025.emnlp.org/reviewer-policies
+            - text: work, may become ineligible to commit their work to the upcoming conference or (re-)submit in the next ARR cycle.
+          - listitem [ref=f5e98]:
+            - strong [ref=f5e99]: Meta-review deadline.
+            - text: The ‘highly irresponsible’ meta-reviewers who didn’t submit on time without a
+            - link "warning" [ref=f5e100] [cursor=pointer]:
+              - /url: /reviewerguidelines#emergency
+            - text: ", or submit"
+            - link "unacceptable" [ref=f5e101] [cursor=pointer]:
+              - /url: https://2025.emnlp.org/reviewer-policies
+            - text: work, may become ineligible to commit their work to the upcoming conference or (re-)submit in the next ARR cycle.
+        - heading "Submission to Participating Venues" [level=2] [ref=f5e102]
+        - paragraph [ref=f5e103]:
+          - text: Any paper that is not desk rejected will receive reviews. Once authors have reviews they may choose to
+          - link "revise and resubmit" [ref=f5e104] [cursor=pointer]:
+            - /url: /authors#step4
+          - text: for another round of reviews, or
+          - link [ref=f5e105] [cursor=pointer]:
+            - /url: /authors#step5
+            - text: commit their paper
+            - emphasis [ref=f5e106]: and reviews
+            - text: to a publication venue
+          - text: .
+        - paragraph [ref=f5e107]:
+          - text: The upcoming publication venues participating in ARR are listed below. If you represent a publication venue and would like to be added to this list, please see
+          - link "this page" [ref=f5e108] [cursor=pointer]:
+            - /url: /organizers
+          - text: .
+        - table [ref=f5e109]:
+          - rowgroup [ref=f5e110]:
+            - row [ref=f5e111]:
+              - columnheader "Venue" [ref=f5e112]
+              - columnheader "Final ARR Submission Date" [ref=f5e113]
+              - columnheader "Commitment Date" [ref=f5e114]
+          - rowgroup [ref=f5e115]:
+            - row [ref=f5e116]:
+              - cell [ref=f5e117]:
+                - link "EMNLP 2026" [ref=f5e118] [cursor=pointer]:
+                  - /url: https://2026.emnlp.org/
+              - cell "May 25, 2026" [ref=f5e119]
+              - cell "August 2, 2026" [ref=f5e120]
+            - row [ref=f5e121]:
+              - cell [ref=f5e122]:
+                - link "AACL 2026" [ref=f5e123] [cursor=pointer]:
+                  - /url: https://2026.aaclnet.org/
+              - cell "May 25, 2026" [ref=f5e124]
+              - cell "August 2, 2026" [ref=f5e125]
+            - row [ref=f5e126]:
+              - cell [ref=f5e127]:
+                - link "EACL 2027" [ref=f5e128] [cursor=pointer]:
+                  - /url: https://2027.eacl.org/
+              - cell "August 3, 2026" [ref=f5e129]
+              - cell "October 11, 2026" [ref=f5e130]
+            - row [ref=f5e131]:
+              - cell [ref=f5e132]:
+                - link "NAACL 2027" [ref=f5e133] [cursor=pointer]:
+                  - /url: https://2027.naacl.org/
+              - cell "October 12, 2026" [ref=f5e134]
+              - cell "December 23, 2026" [ref=f5e135]
+            - row [ref=f5e136]:
+              - cell [ref=f5e137]:
+                - link "COLING 2027" [ref=f5e138] [cursor=pointer]:
+                  - /url: https://2027.coling-iccl.org/
+              - cell "October 12, 2026" [ref=f5e139]
+              - cell "December 23, 2026" [ref=f5e140]
+            - row [ref=f5e141]:
+              - cell "ACL 2027" [ref=f5e142]
+              - cell "January, 2027" [ref=f5e143]
+              - cell [ref=f5e144]
+  - contentinfo [ref=f5e145]:
+    - generic [ref=f5e146]:
+      - generic [ref=f5e147]:
+        - link [ref=f5e148] [cursor=pointer]:
+          - /url: /
+          - strong [ref=f5e150]: ACL Rolling Review
+        - paragraph [ref=f5e151]: A peer review platform for the Association for Computational Linguistics.
+      - generic [ref=f5e152]:
+        - heading "For contributors" [level=2] [ref=f5e153]
+        - link "Authors" [ref=f5e154] [cursor=pointer]:
+          - /url: /authors
+        - link "Reviewers" [ref=f5e155] [cursor=pointer]:
+          - /url: /reviewerguidelines
+        - link "Area Chairs" [ref=f5e156] [cursor=pointer]:
+          - /url: /acguidelines
+      - generic [ref=f5e157]:
+        - heading "Resources" [level=2] [ref=f5e158]
+        - link "Dates & venues" [ref=f5e159] [cursor=pointer]:
+          - /url: /dates
+        - link "Call for papers" [ref=f5e160] [cursor=pointer]:
+          - /url: /cfp
+        - link "ARR Team" [ref=f5e161] [cursor=pointer]:
+          - /url: /organization
+      - generic [ref=f5e162]:
+        - heading "Contact" [level=2] [ref=f5e163]
+        - link "support@aclrollingreview.org" [ref=f5e164] [cursor=pointer]:
+          - /url: mailto:support@aclrollingreview.org
+        - link "Bluesky" [ref=f5e165] [cursor=pointer]:
+          - /url: https://bsky.app/profile/aclrollingreview.bsky.social
+        - link "Twitter" [ref=f5e166] [cursor=pointer]:
+          - /url: https://twitter.com/ReviewAcl
+    - generic [ref=f5e167]:
+      - generic [ref=f5e168]: © 2026 ACL Rolling Review
+      - generic [ref=f5e169]: Serving the international computational linguistics community
