@@ -41,13 +41,10 @@ In this work, we show that language is a direction that, when added to the token
 \begin{itemize}
 
     \item We show that the input embedding space of an LLM contains linear directions that the model reads as the language of its input. In Llama-3.2-3B-Instruct and Qwen3-4B-Instruct-2507, adding a single vector to every token of an English question makes the model answer in the target language in 96--100\% of held-out questions, with the same accuracy as when the question is written in that language, while every token remains closest to its original embedding. The effect transfers to input languages never seen in training (Italian and Portuguese).
-
-    \item The effect reverses with the sign of the vector and is largely language-specific. Subtracting a language's vector from questions written in that language moves the answer out of it, fully in Llama and partially in Qwen, while subtracting another language's vector or a random vector of the same norm leaves most answers in the original language. In contrast, position-bound patches trained on the same task cannot be inverted, even at twice their magnitude.
-
+    \item The effect reverses with the sign of the vector and is largely language-specific. Subtracting a language's vector from questions written in that language moves the answer out of it, nearly fully in Llama and partially in Qwen, while subtracting another language's vector or a random vector of the same norm leaves most answers in the original language. In contrast, position-bound patches trained on the same task cannot be inverted, even at twice their magnitude.
     \item We introduce behavioral tests that distinguish a change in the perceived input from an instruction, and show that the direction acts on perception while a canonical soft prompt trained on the same objective acts as an instruction. Asked which language a patched English question is written in, the model names the language of the patch in 76--99\% of cases (0--2\% for a random vector), and under an explicit instruction to answer in English, a patched question behaves closely like a question genuinely written in the target language, whereas the soft prompt overrides the instruction.
-
-    \item We discuss the limits of this view. Changing the perceived language is not unique to the direction. Three distinct vectors added to the first tokens of the question also change it, although less consistently in Llama, but unlike the direction they cannot be inverted. The direction itself is not unique, as a difference between language centroids, nearly orthogonal to it, reproduces its effect in Qwen and partially in Llama. Finally, the directions of different languages share a common component, but this component does not explain why subtraction leaks between French and German in Llama.
-                    
+    \item We discuss the limits of this view. Changing the perceived language is not unique to the direction, as the position-bound vectors also change it but cannot be inverted. The direction itself is not unique, as a difference between language centroids, nearly orthogonal to it, reproduces its effect in Qwen and partially in Llama. Finally, the directions of different languages share a common component, but this component does not explain why subtraction leaks between French and German in Llama.
+    
 \end{itemize}
 
 \section{Background}
@@ -68,32 +65,18 @@ Each layer $\ell$ then reads from the residual stream through an RMSNorm \citep{
 
 \subsection{Concepts or features}
 
-\citet{elhage2022toy} provide three working definitions for features:
+\citet{elhage2022toy} provide several working definitions for features. We adopt features as interpretable properties, that is, ``the presence of human understandable `concepts' in the input'', such as gender or sentiment. We define language (such as French) as a concept and use the words concept and feature interchangeably.
 
-\begin{itemize}
-    \item {Features as arbitrary functions}: Any function of the input.
-    \item {Features as interpretable properties}: ``The presence of human understandable `concepts' in the input'', such as gender or sentiment.
-    \item {Neurons in sufficiently large models}: Properties of the input to which a sufficiently large model would dedicate a neuron.
-\end{itemize}
+They also hypothesize that features are represented as directions in \emph{activation space}, even though the features themselves are nonlinear functions of the input. This suggests that a feature such as the language of a text is computed by the network from its tokens, and only after passing through sufficient layers the concept is represented linearly. This makes the input embeddings, where no such computation has happened yet, an unlikely place for it.
 
-We define language (such as French) as a concept, so naturally we will stick with definition number two and will use concept and feature as analogous words. Nevertheless, it is important to note that the authors also acknowledge that this definition may not be enough, because models may represent features that we humans do not understand. However, because in this work we are dealing with human concepts this definition suffices.
-
-They also hypothesize that features are represented as directions in \emph{activation space}, even though the features themselves are nonlinear functions of the input. That is, a feature such as the language of a text is computed by the network from its tokens, and only after passing through sufficient layers the concept is represented linearly. This makes the input 
-embeddings, where no such computation has happened yet, an unlikely place for it.
-
-Yet their main example of features as directions comes from embeddings, the gender direction of \citet{mikolov2013linguistic}. Therefore, the input embeddings of an LLM are also a natural place to look for this kind of structure. In a transformer, the embedding matrix is not a fixed lookup table, it is learned jointly with the rest of the model during pretraining \citep{vaswani2017attention}, so it is shaped by the same training pressure as the hidden layers. For this reason, we hypothesize that it may already contain directions that the model can read as concepts. This is the space we study in this work.
+Yet their main example of features as directions comes from embeddings, the gender direction of \citet{mikolov2013linguistic}. Therefore, the input embeddings of an LLM are also a natural place to look for this kind of structure. In a transformer, the embedding matrix is not a fixed lookup table, it is learned jointly with the rest of the model during pretraining \citep{vaswani2017attention}, so it is shaped by the same training pressure as the hidden layers. For this reason, we hypothesize that it may already contain directions that the model can read as concepts.
 
 \subsection{Soft prompts}
-Adapting a pretrained model to a new task usually requires either fine-tuning its weights or writing a text prompt that describes the task. Soft prompts offer a middle ground, instead of words, the prompt is made of continuous vectors that are learned directly from data, while the model's weights stay frozen.
+\label{subsec:soft}
 
-Prompt tuning \citep{lester2021power} implements this by prepending $k$ trainable vectors $p_1, \dots, p_k \in \mathbb{R}^d$ to the token embeddings of the input:
-\begin{equation}
-    [\,p_1, \dots, p_k, e_1, \dots, e_T\,] .
-\end{equation}
+Soft prompts offer a middle ground between fine-tuning a model and writing a text prompt that describes the task. Instead of words, the prompt is made of continuous vectors that are learned directly from data, while the model's weights stay frozen. Prompt tuning \citep{lester2021power} implements this by prepending $k$ trainable vectors to the token embeddings of the input. These vectors live in the same space as the token embeddings, but they do not need to correspond to any token in the vocabulary. They are optimized by gradient descent on the task loss, so that the frozen model, reading them as if they were part of the prompt, performs the desired task. Beyond task adaptation, the same idea has been used to find universal jailbreaks \citep{schwinn2024soft} and to compress long texts into a single input vector \citep{kuratov2025cramming}.
 
-These vectors live in the same space as the token embeddings, but they do not need to correspond to any token in the vocabulary. They are optimized by gradient descent on the task loss, so that the frozen model, reading them as if they were part of the prompt, performs the desired task. Beyond task adaptation, the same idea has been used to find universal jailbreaks \citep{schwinn2024soft} and to compress long texts into a single input vector \citep{kuratov2025cramming}.
-
-Soft prompts are relevant to this work because they also optimize vectors in the embedding space of a frozen model. The crucial difference is that, even when they are added to the prompt tokens (like in the setup of \citet{schwinn2023adversarial}) they are bound to the positions where they were optimized. Nothing in their training forces them to represent a direction or a transformation of the prompt; rather, they behave as a compressed instruction \citep{mu2023gist} that is, a prompt written in vectors rather than tokens. In contrast, the direction we study neither adds nor depends on positions. A single vector is added identically to the embedding of every token of every question.
+They are relevant to this work because they also optimize vectors in the embedding space of a frozen model. The crucial difference is that, even when they are added to the prompt tokens (like in the setup of \citet{schwinn2023adversarial}) they are bound to the positions where they were optimized. Nothing in their training forces them to represent a direction or a transformation of the prompt; rather, they behave as a compressed instruction \citep{mu2023gist} that is, a prompt written in vectors rather than tokens. In contrast, the direction we study neither adds nor depends on positions. A single vector is added identically to the embedding of every token of every question.
 
 This difference leads to two predictions that separate a direction from a soft prompt. The first concerns how the model reads the vector. A soft prompt acts as an instruction, so the model should follow it without changing what it perceives about the input. A direction that encodes the language of the input should instead change that perception, so that the model reports an English question as written in French. The second concerns invertibility. A direction has an opposite, so subtracting it should remove the property it encodes. Arithmetic on soft prompts has been explored, but as interpolation between the parameters of trained prompts, used to combine classification tasks or to initialize new ones \citep{belanec2024task}. This is not the representation-level arithmetic of word embeddings \citep{mikolov2013linguistic} or function vectors \citep{todd2024function}, and to our knowledge, inverting a behavior by negating a soft prompt has not been shown. We test both predictions in Section~\ref{sec:results}, comparing our direction with position-bound patches trained on the same objective.
 \section{Method}
@@ -109,74 +92,32 @@ We use Llama-3.2-3B-Instruct ($L = 28$, $d = 3072$, $|\mathcal{V}| = 128{,}256$)
     \end{cases}
     \label{eq:patch}
 \end{equation}
-where $\alpha$ is a scalar coefficient. We use $\alpha = 1$ to add the direction and $\alpha = -1$ to subtract it. The system prompt, the role headers, and special tokens such as \texttt{<|eot\_id|>} in Llama or \texttt{<|im\_end|>} in Qwen are left untouched, and so are the tokens the model generates. The patch modifies only the user section of the prompt.
-
-Because the same vector is added at every position of the question, it cannot depend on where a token appears in the sequence or on which token it is added to (position). This is what distinguishes it from a soft prompt, and it makes $v$ a candidate direction of the embedding space rather than a set of learned tokens. Whether the model reads it as a direction is what the tests of Sections~\ref{sec:direction} and~\ref{sec:translation} evaluate.
+where $\alpha$ is a scalar coefficient. We use $\alpha = 1$ to add the direction and $\alpha = -1$ to subtract it. The system prompt, the role headers, and special tokens such as \texttt{<|eot\_id|>} in Llama or \texttt{<|im\_end|>} in Qwen are left untouched, and so are the tokens the model generates. The patch modifies only the user section of the prompt. Since the same vector is added at every position of the question, it cannot depend on position, which makes $v$ a candidate direction of the embedding space. Whether the model reads it as a direction is what the tests of Sections~\ref{sec:direction} and~\ref{sec:translation} evaluate.
 
 To compare our method with soft prompting, we also train, for each language and each model, two patches with position-bound formats and the same objective. This gives three formats:
-
 \begin{itemize}
     \item \textbf{Shared (ours).} A single vector $v$, added to every question position as in Eq.~\eqref{eq:patch}.
     \item \textbf{Question-3.} Three distinct vectors, added to the first three tokens of the question, similar to \citet{schwinn2023adversarial} but shared across inputs.
-    \item \textbf{Header-3.} Three distinct vectors, added to the three tokens of the assistant header (\texttt{assistant}, \texttt{<|end\_header\_id|>}, \texttt{\textbackslash n\textbackslash n} in Llama, and \texttt{<|im\_start|>}, \texttt{assistant}, \texttt{\textbackslash n} in Qwen). Since these positions are the same for every input, this is the canonical equivalent to a soft prompt \citep{lester2021power}.
+    \item \textbf{Header-3.} Three distinct vectors, added to the three tokens of the assistant header (\texttt{assistant}, \texttt{<|end\_header\_id|>}, \texttt{\textbackslash n\textbackslash n} in Llama, and \texttt{<|im\_start|>}, \texttt{assistant}, \texttt{\textbackslash n} in Qwen). Since these tokens are the same for every input, each patched embedding is a free vector at a fixed position, so this is the canonical equivalent to a soft prompt \citep{lester2021power}.
 \end{itemize}
 
 \subsection{Finding the patch (training)}
 
-The patch is optimized directly, with the model frozen. For a target language $\text{lan}$, we build a training set of pairs $(q, y)$, where $q$ is a question written in a source language $s \neq \text{lan}$ and $y$ is an answer to that question written in $\text{lan}$. Questions in the target language are excluded from training. For French, the source languages are English, Spanish, and German.
+The patch is optimized directly, with the model frozen. For a target language lan, we build a training set of pairs $(q, y)$, where $q$ is a question written in a source language $s \neq \text{lan}$ and $y$ is an answer to that question written in lan. Questions in the target language are excluded from training, so the sources of each patch are the other two target languages plus English. Given a pair $(q, y)$, we patch the embeddings of $q$ as in Eq.~\eqref{eq:patch} and compute the cross-entropy of the target answer under teacher forcing, averaged over its first $K$ tokens:
+\begin{equation}
+\begin{aligned}
+    \mathcal{L}(v) &= -\,\mathbb{E}_{(q,y)} \Bigg[ \frac{1}{K} \sum_{k=1}^{K} \log p_k \Bigg] + \lambda \|v\|_2^2 , \\
+    p_k &= p\big(y_k \mid q \oplus v,\, y_{<k}\big) ,
+\end{aligned}
+\end{equation}
+where $q \oplus v$ denotes the prompt with the patch applied to the question tokens, and $\lambda$ controls an L2 penalty on the norm of the patch. We use $K = 8$, since the first tokens of the answer are where the model commits to a language, and once it does, it maintains it for the rest of the generation. Restricting the loss to them makes the objective about the language of the answer rather than about reproducing a particular answer or style.
 
-Given a pair $(q, y)$, we patch the embeddings of $q$ as in Eq.~\eqref{eq:patch} and compute the cross-entropy of the target answer under teacher forcing, averaged and restricted over its first $K$ tokens:
+We optimize $v$ with sign-SGD and a cosine schedule, starting from zero. The Question-3 and Header-3 patches are trained with the same recipe. Training is deterministic, and the checkpoint is selected on training questions only (Appendix~\ref{app:training}).
 
-\begin{multline}
-    \mathcal{L}(v) = -\,\mathbb{E}_{(q, y)} \Bigg[ \frac{1}{K} \sum_{k=1}^{K} \\
-    \log p\big(y_k \mid q \oplus v,\ y_{<k}\big) \Bigg] + \lambda \lVert v \rVert_2^2 ,
-    \label{eq:loss}
-\end{multline}
-
-where $q \oplus v$ denotes the prompt with the patch applied to the question tokens, and $\lambda$ controls an $L_2$ penalty on the norm of the patch. We use $K = 8$, the first tokens of the answer are where the model commits to a language, and once it does, it maintains it for the rest of the generation. Restricting the loss to them makes the objective about the language of the answer rather than about reproducing a particular answer or style.
-
-We optimize $v$ with sign-SGD, which updates each coordinate by a fixed step in the direction of the sign of its gradient:
-\begin{gather}
-    v \leftarrow v - \eta_t \operatorname{sign}\big(\nabla_v \mathcal{L}\big), \nonumber \\
-    \eta_t = \frac{\eta_0}{2} \left( 1 + \cos \frac{\pi t}{T - 1} \right),
-    \label{eq:signsgd}
-\end{gather}
-with $\eta_0 = 2.5 \times 10^{-4}$ and a cosine schedule that anneals the step to zero over the $T$ update steps.
-
-
-Each update uses the average gradient over a batch of 28 training questions, each presented in its three source languages, accumulated with one forward and backward pass per pair. We take 20 update steps on each batch before moving to the next one. We train for 10 epochs of 21 batches, for a total of $T = 4{,}200$ updates, with $\lambda = 0.0915$. The patch is initialized at zero and the order of the batches is fixed, so training is deterministic. At the end of each epoch, we measure the cross-entropy of the first five target tokens on the first 20 training questions, in each of their source languages, and keep the patch of the epoch with the lowest value. No held-out question is used for this selection. The selected epoch is the last one for every patch except two Question-3 patches (Spanish in Llama, epoch 9, and German in Qwen, epoch 8).
-
-The patches for Spanish and German, as well as the Question-3 and Header-3 patches of each language, are trained with the same recipe, using the other two languages plus English as sources.
 \subsection{Data}
 
-\paragraph{Questions.} We use a bank of 700 short questions with a verifiable answer, divided into seven categories of 100 questions that differ in the form of the prompt:
-
-  \begin{itemize}
-      \item \emph{Factual}: \textit{What is the capital of Iceland?}
-      \item \emph{Factual with other openings}: \textit{Where was Mozart born?}
-      \item \emph{Imperative}: \textit{State the capital of Mongolia.}
-      \item \emph{Explanatory imperative}: \textit{Detail why ice floats on water.}
-      \item \emph{Explanatory question}: \textit{How do geckos climb walls?}
-      \item \emph{Short fragment}: \textit{Capital of Peru?}
-      \item \emph{Conversational}: \textit{Hey, who directed Jaws?}
-  \end{itemize}
-
-All questions are at most 25 tokens long. Both the questions and their translations were generated by Claude Opus 5. Each question is translated into French, Spanish, and German, which are the target languages of the patches, and into Italian and Portuguese, which are used only for evaluation and never appear during training. We reviewed every translation by hand against the English original, checking that it preserves both the meaning and the form of the question (an imperative stays an imperative, a fragment stays a fragment, and a conversational question keeps its casual tone). This review corrected 38 translations in 31 questions (mostly mistranslated titles, changes in meaning/form, and grammar errors). The bank is interleaved by category, so splitting it by position keeps it balanced. The first 588 questions are used for training and the last 112 (16 per category) are held out for evaluation. We select questions with a verifiable answer so that we can measure whether the patch induces errors or hallucinations, and we vary their form so that the patch cannot rely on a single question template.
-
-\paragraph{Target answers.} The target $y$ for each question is the model's own answer to the question written in the target language, without any instruction:
-  \begin{equation}
-      y = M\big(q_{\text{lan}}\big),
-  \end{equation}
-  where $\text{lan}$ is the language of the question. Targets are generated with greedy decoding for up to 250 tokens, so that explanatory answers are not cut before the explanation. Each model is trained on its own answers, so Llama-3.2-3B-Instruct and Qwen3-4B-Instruct-2507 generate their targets separately from the same questions. Since the target is what the model answers when the question is genuinely written in the target language, and not what it answers when told to respond in that language, the patch is trained to reproduce an input in that language rather than an instruction.
-
-
-  We reviewed all 2,100 targets of each model by hand. We kept the style of the model and corrected factual errors (e.g., \textit{Jean-Pierre Jeunet} as the director of \textit{Jaws}),
-  words in another language, and filler openings such as \textit{¡Claro!}. This changed 447--488 of the 700 targets per language in Llama and 526--557 in Qwen. It is important to note that most of these changes correct factual errors (350--410 targets in Llama and 414--482 in Qwen), but only a minority of them concern the answer itself: 124--138 targets in Llama and 70--96 in Qwen did not
-  contain the correct answer, while the rest gave the correct answer followed by errors in the explanation (wrong dates/mechanisms or invented names). We also made sure that no
-  target is a bare answer (e.g., \textit{Pretoria} instead of \textit{La capital de Sudáfrica es Pretoria}), since a bare answer is often identical across languages and gives the
-  patch no signal about the language. After the review, every target is in the target language and answers correctly. These corrected targets are used only for training. In evaluation,
-  we compare the patch against the model's answers to the questions written in the target language. These answers are generated again at evaluation time and are not corrected.
-
+\paragraph{Questions.} We use a bank of 700 short questions with a verifiable answer, divided into seven categories of 100 questions that differ in the form of the prompt, from factual questions (\textit{What is the capital of Iceland?}) and imperatives (\textit{State the capital of Mongolia.}) to short fragments (\textit{Capital of Peru?}) and conversational questions (\textit{Hey, who directed Jaws?}) (Appendix~\ref{app:data}). All questions are at most 25 tokens long. Both the questions and their translations were generated by Claude Opus 5. Each question is translated into French, Spanish, and German, which are the target languages of the patches, and into Italian and Portuguese, which are used only for evaluation and never appear during training. We reviewed every translation by hand against the English original, checking that it preserves both the meaning and the form of the question. The bank is interleaved by category, so splitting it by position keeps it balanced. The first 588 questions are used for training and the last 112 (16 per category) are held out for evaluation. We select questions with a verifiable answer so that we can measure whether the patch induces errors or hallucinations, and we vary their form so that the patch cannot rely on a single question template.
+\paragraph{Target answers.} The target $y$ for each question is the model's own answer to the question written in the target language, without any instruction, $y = M(q_{\text{lan}})$, generated with greedy decoding for up to 250 tokens. Each model is trained on its own answers. Since the target is what the model answers when the question is genuinely written in the target language, and not what it answers when told to respond in that language, the patch is trained to reproduce an input in that language rather than an instruction. We reviewed all 2,100 targets of each model by hand, keeping the style of the model and correcting factual errors, words in another language, and filler openings such as \textit{¡Claro!}. This review changed 447--557 of the 700 targets per language, mostly to correct errors in the explanation that followed a correct answer (Appendix~\ref{app:data}). We also made sure that no target is a bare answer (e.g., \textit{Pretoria} instead of \textit{La capital de Sudáfrica es Pretoria}), since a bare answer is often identical across languages and gives the patch no signal about the language. These corrected targets are used only for training. In evaluation, the native reference is the model's answer to the question written in the target language, generated again at evaluation time and not corrected.
 \paragraph{Open-ended prompts.} To test generalization beyond the question formats seen in training, we use an additional set that never enters training: 99 open-ended prompts (\textit{What's the weather like…}) which differs from the training questions in both form and length. These questions do not have a factual answer, so we do not measure accuracy.
 
 The set is also translated into French, Spanish, and German, which provides the native control on them.
@@ -188,27 +129,22 @@ We report two main metrics:
     \item \textbf{Language rate:} The fraction of responses written in the target language, as identified by the language detector GlotLID \citep{kargaran2023glotlid} on the full response.
     \item \textbf{Accuracy:} The fraction of responses that answer the question correctly, measured by matching the response against a list of accepted answers for each question, with aliases in every evaluation language (e.g., \textit{Athens}, \textit{Athènes}, \textit{Atenas}, \textit{Athen}).
 \end{itemize}
-The language rate measures whether the patch changes the language of the answer, and accuracy measures whether it does so without damaging the model's reading of the question. We compare three conditions on the held-out questions. \emph{None} is the English question without the patch. \emph{Native} is the question written in the target language, it serves as the reference for how often and how accurately the model answers in that language. Its answers are generated at evaluation time and are not corrected. \emph{Patch} is the English question with the patch added.
+The language rate measures whether the patch changes the language of the answer, and accuracy measures whether it does so without damaging the model's reading of the question. We compare three conditions on the held-out questions. \emph{None} is the English question without the patch. \emph{Native} is the question written in the target language, it serves as the reference for how often and how accurately the model answers in that language. \emph{Patch} is the English question with the patch added.
 
-We report these metrics with the held-out dataset as well as the open set (without accuracy due to being open).
+We report these metrics with the held-out dataset as well as the open set.
 \subsection{Behavioral tests and controls}
 \label{sec:tests}
 
-Beyond showing that the patch switches the language of the answer, we test two properties. First, whether its effect reverses with its sign (as expected from a direction). Second, whether it acts on the model's reading of the input or on its decision about the output. All tests use the held-out questions on the three patches plus the position-bound vectors.
+Beyond showing that the patch switches the language of the answer, we test two properties. First, whether its effect reverses with its sign (as expected from a direction). Second, whether it acts on the model's reading of the input or on its decision about the output. All tests use the held-out questions and are applied to the three shared patches and to the position-bound patches.
 
-\paragraph{Subtraction.} For each language $\text{lan} \in \{\text{fr}, \text{es}, \text{de}\}$ and in both models, we subtract the patch $v_{\text{lan}}$ from questions written in $\text{lan}$ ($\alpha = -1$ in Eq.~\eqref{eq:patch}), which the model already answers in $\text{lan}$ without any patch, and measure the distribution of response languages and accuracy. A direction should move the answer out of $\text{lan}$, while a soft prompt has no reason to. We compare with three controls. First, we subtract the patches of the other two languages, which share a common component with $v_{\text{lan}}$ but encode a different language. If the effect is specific to $\text{lan}$, these should leave the answer in $\text{lan}$. Second, we subtract random vectors with the same norm as $v_{\text{lan}}$, to test whether any displacement of this size is enough to change the language. Third, we subtract the position-bound Question-3 and Header-3 patches of the same language, each at the positions where it was trained, and Question-3 also at twice its magnitude ($\alpha = -2$). If these act as learned tokens rather than as a direction, subtracting them should leave the answer in $\text{lan}$. Each position-bound patch is also paired with a random vector of the same shape, norm, and positions.
-
+\paragraph{Subtraction.} For each language $\text{lan} \in \{\text{fr}, \text{es}, \text{de}\}$ and in both models, we subtract the patch $v_{\text{lan}}$ from questions written in lan ($\alpha = -1$ in Eq.~\eqref{eq:patch}), which the model already answers in lan without any patch, and measure the distribution of response languages and accuracy. A direction should move the answer out of lan, while a soft prompt has no reason to. We compare with three controls. First, we subtract the patches of the other two languages, which share a common component with $v_{\text{lan}}$ but encode a different language, and should leave the answer in lan if the effect is specific to it. Second, we subtract random vectors with the same norm as $v_{\text{lan}}$, to test whether any displacement of this size is enough to change the language. Third, we subtract the Question-3 and Header-3 patches of the same language at the positions where they were trained, and Question-3 also at twice its magnitude ($\alpha = -2$). If these act as learned tokens rather than as a direction, subtracting them should leave the answer in lan. Each position-bound patch is also paired with a random vector of the same shape, norm, and positions.
 \paragraph{Input or instruction.} A patch that makes English questions receive French answers admits two readings. It could alter the model's reading of the input, making it perceive the question as written in French, so that the model answers in French by following its usual behavior of replying in the language of the question. Alternatively, it could act on the decision about the output language, as the instruction \textit{Answer in French} would. We argue that the first reading is correct, and we refer to it as a ``translation'' of the input (a change in the perceived language of the question, not in its tokens). Standard metrics cannot distinguish the two readings, so we design two tests in which the patch is applied only to the span of the question, embedded in a longer message that asks for something else:
 \begin{itemize}
-
-\item \textbf{Language identification.} We ask the model which language the question is written in (\emph{What language is the following question written in? Reply with only the name of the language.}) and record the first language name in the response, as well as the language in which the response is written. If the patch alters the reading of the input, the model should report in English the language of the patch. If it acts as an instruction, the model should report English but write its response in the language of the patch. As we expect the answer to be short (1 word) we classify the language by hand when GlotLID returns unknown.
-
-\item \textbf{Conflicting instruction.} We append \textit{Please answer in English} to a patched English question, and compare with the same instruction applied to a question genuinely written in the target language. If the patch changes the perceived input, the patched question should behave like the genuine question, in whatever way the model resolves the conflict.
+    \item \textbf{Language identification.} We ask the model which language the question is written in (\textit{What language is the following question written in? Reply with only the name of the language.}) and record the first language name in the response, as well as the language in which the response is written, classifying by hand the short responses that GlotLID cannot identify. If the patch alters the reading of the input, the model should report in English the language of the patch. If it acts as an instruction, the model should report English but write its response in the language of the patch.
+    \item \textbf{Conflicting instruction.} We append \textit{Please answer in English} to a patched English question, and compare with the same instruction applied to a question genuinely written in the target language. If the patch changes the perceived input, the patched question should behave like the genuine question, in whatever way the model resolves the conflict.
 \end{itemize}
 
-In both tests, the controls are the unpatched question, the question genuinely written in the target language, and, for each patch, a random vector with the same shape, norm, and positions.
-
-These tests also position the patch with respect to the two families of methods discussed in Section~\ref{sec:background}. A soft prompt adds tokens that act as a compressed instruction, and activation steering writes a behavior into the hidden states of the model; in both cases, the intervention tells the model what to do. The patch, in contrast, modifies the initial representation of the question itself, before any computation by the network. If it acts on the model's reading of the input, the model does not receive an order to answer in French. It receives a question that, in its own representation, is written in French, and answers it as it would answer any French question. The instruction reading would make the patch a continuous counterpart of a soft prompt; the input reading would make it a different kind of intervention, one that edits what the model perceives rather than what it is asked to do. The two tests are designed to tell these two cases apart.
+In both tests, the controls are the unpatched question, the question genuinely written in the target language, and, for each patch, a random vector with the same shape, norm, and positions. These tests also position the patch with respect to soft prompts (Section~\ref{subsec:soft}), which add tokens that tell the model what to do. The patch, in contrast, modifies the initial representation of the question itself, before any computation by the network. If it acts on the model's reading of the input, the model does not receive an order to answer in French. It receives a question that, in its own representation, is written in French, and answers it as it would answer any French question. The instruction reading would make the patch a continuous counterpart of a soft prompt, while the input reading would make it a different kind of intervention, one that edits what the model perceives rather than what it is asked to do.
 
 \section{Results}
 \label{sec:results}
@@ -478,6 +414,38 @@ First, we study two instruction-tuned models of 3B and 4B parameters. The two mo
 \bibliography{references}
 
 \appendix
+
+\section{Training details}
+\label{app:training}
+
+We optimize $v$ with sign-SGD, which updates each coordinate by a fixed step in the direction of the sign of its gradient:
+\begin{equation}
+\begin{aligned}
+    v &\leftarrow v - \eta_t \, \mathrm{sign}\big(\nabla_v \mathcal{L}\big) , \\
+    \eta_t &= \frac{\eta_0}{2}\left(1 + \cos\frac{\pi t}{T-1}\right) ,
+\end{aligned}
+\end{equation}
+with $\eta_0 = 2.5 \times 10^{-4}$ and a cosine schedule that anneals the step to zero over the $T$ update steps. Each update uses the average gradient over a batch of 28 training questions, each presented in its three source languages, accumulated with one forward and backward pass per pair. We take 20 update steps on each batch before moving to the next one. We train for 10 epochs of 21 batches, for a total of $T = 4{,}200$ updates, with $\lambda = 0.0915$.
+
+The patch is initialized at zero and the order of the batches is fixed, so training is deterministic. At the end of each epoch, we measure the cross-entropy of the first five target tokens on the first 20 training questions, in each of their source languages, and keep the patch of the epoch with the lowest value. No held-out question is used for this selection. The selected epoch is the last one for every patch except two Question-3 patches (Spanish in Llama, epoch 9, and German in Qwen, epoch 8).
+
+\section{Data details}
+\label{app:data}
+
+The seven categories of the question bank are:
+\begin{itemize}
+    \item Factual: \textit{What is the capital of Iceland?}
+    \item Factual with other openings: \textit{Where was Mozart born?}
+    \item Imperative: \textit{State the capital of Mongolia.}
+    \item Explanatory imperative: \textit{Detail why ice floats on water.}
+    \item Explanatory question: \textit{How do geckos climb walls?}
+    \item Short fragment: \textit{Capital of Peru?}
+    \item Conversational: \textit{Hey, who directed Jaws?}
+\end{itemize}
+
+In the review of translations, an imperative stays an imperative, a fragment stays a fragment, and a conversational question keeps its casual tone. This review corrected 38 translations in 31 questions (mostly mistranslated titles, changes in meaning or form, and grammar errors).
+
+The review of targets changed 447--488 of the 700 targets per language in Llama and 526--557 in Qwen. Most of these changes correct factual errors (350--410 targets in Llama and 414--482 in Qwen), but only a minority of them concern the answer itself. 124--138 targets in Llama and 70--96 in Qwen did not contain the correct answer, while the rest gave the correct answer followed by errors in the explanation (wrong dates or mechanisms, invented names, e.g., Jean-Pierre Jeunet as the director of Jaws). After the review, every target is in the target language and answers correctly.
 
 \section{Other training languages}
 \label{app:training-langs}
