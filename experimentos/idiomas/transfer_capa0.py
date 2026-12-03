@@ -60,6 +60,7 @@ from transformers import AutoTokenizer
 from transfer_patch import load_embeddings
 
 MIN_PARES = 200
+GATE_MAX = 4000      # tokens sobre los que se mide cada ida y vuelta (cada uno contra todo el vocabulario)
 
 
 def cos(a, b):
@@ -174,10 +175,11 @@ def main():
     perm = torch.randperm(n, generator=g)
     # 80/20: con ~4.700 pares, una mitad (2.368) queda por debajo de d = 3072
     k = int(0.8 * n)
-    fit, held = perm[:k], perm[k:]
+    fit, held = perm[:k], perm[k:][:GATE_MAX]
+    fit_m = fit[:GATE_MAX]      # in-sample: solo una muestra, es de referencia
     Wg, sg, mag, mbg = ajustar(A[fit], B[fit], center, scale)
     gate = {
-        "in_sample": ida_y_vuelta(A[fit], ib[fit], Eb, Wg, sg, mag, mbg),
+        "in_sample": ida_y_vuelta(A[fit_m], ib[fit_m], Eb, Wg, sg, mag, mbg),
         "held_out": ida_y_vuelta(A[held], ib[held], Eb, Wg, sg, mag, mbg),
         "azar": ida_y_vuelta(A[held], ib[held], Eb, mapa_azar(da, db, args.seed), sg, mag, mbg),
     }

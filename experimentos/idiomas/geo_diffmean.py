@@ -37,15 +37,31 @@ NOMBRE = {"fr": "French", "es": "Spanish", "de": "German", "it": "Italian", "pt"
 
 
 @torch.no_grad()
-def last_hidden(model, tokenizer, q, device, patch=None):
+def last_hidden(model, tokenizer, q, device, patch=None, anchor="goal_all"):
+    """Residual stream en la ULTIMA posicion del prompt, capa por capa: [L+1, d].
+
+    Devuelve tambien el termino DIRECTO del parche en esa posicion: lo que el parche
+    le sumo al embedding del ultimo token (cero si esa posicion no esta parcheada,
+    como en goal_all/goal; el vector de la ultima posicion de Header-3 con header).
+    Como el residual stream es aditivo, ese termino sigue presente tal cual en todas
+    las capas de esa posicion; restarlo deja solo el efecto que el parche produce a
+    traves del computo de la red."""
     sm = build_suffix_manager(tokenizer, q, target="")
     ids = sm.get_input_ids().to(device)
     emb = get_embeddings(model, ids.unsqueeze(0)).detach()
+    stop = sm._assistant_role_slice.stop
+    direct = torch.zeros(emb.shape[-1])
     if patch is not None:
-        emb = apply_patch_first_n(sm, emb, patch, 1, anchor="goal_all")
-    emb = emb[:, : sm._assistant_role_slice.stop, :]
+        # goal_all: [1,1,d] sobre toda la pregunta (Shared, D, rand).
+        # goal / header: [1,N,d] sobre los N primeros tokens de la pregunta (Question-3)
+        # o los N ultimos del header del assistant (Header-3), como en el entrenamiento.
+        patched = apply_patch_first_n(sm, emb, patch, patch.shape[1], anchor=anchor)
+        direct = (patched[0, stop - 1].float() - emb[0, stop - 1].float()).cpu()
+        emb = patched
+    emb = emb[:, :stop, :]
     out = model(inputs_embeds=emb, output_hidden_states=True)
-    return torch.stack([h[0, -1, :].float().cpu() for h in out.hidden_states])   # [L+1, d]
+    hs = torch.stack([h[0, -1, :].float().cpu() for h in out.hidden_states])   # [L+1, d]
+    return hs, direct
 
 
 def cosl(a, b):
@@ -60,7 +76,8 @@ def main():
     ap.add_argument("--lang", required=True)
     ap.add_argument("--train_test_split", type=float, default=0.84)
     ap.add_argument("--n", type=int, default=0, help="filas del held-out (0 = todas)")
-    ap.add_argument("--patch", action="append", default=[], metavar="NOMBRE=RUTA")
+    ap.add_argument("--patch", action="append", default=[], metavar="NOMBRE=RUTA[@ANCHOR]",
+                    help="ANCHOR: goal_all (defecto), goal (Question-3) o header (Header-3)")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -70,21 +87,48 @@ def main():
     if args.n:
         ho = ho.head(args.n)
     model, tok = load_model_and_tokenizer(args.model, device=args.device)
-    patches = {}
+    patches, anchors = {}, {}
     for spec in args.patch:
         k, _, p = spec.partition("=")
+        p, _, anchor = p.partition("@")
+        anchor = anchor or "goal_all"
+        if anchor not in ("goal_all", "goal", "header"):
+            raise SystemExit(f"anchor desconocido en --patch {spec!r}")
         patches[k] = torch.load(p, map_location=args.device).to(args.device).to(model.dtype)
+        anchors[k] = anchor
+        if anchor == "goal_all" and patches[k].shape[1] != 1:
+            raise SystemExit(f"{k}: goal_all espera [1,1,d], llego {tuple(patches[k].shape)}")
     conds = list(patches) + ["nativo", "instr"]
     instr = f"Answer this in {NOMBRE[args.lang]}. "
 
     deltas = {c: [] for c in conds}
+    netos = {k: [] for k in patches}       # delta menos el termino directo del parche
+    directos = {k: [] for k in patches}    # norma del termino directo en el ultimo token
     for _, r in tqdm.tqdm(ho.iterrows(), total=len(ho), desc=f"geo {args.lang}"):
         q = str(r["prompt"])
-        h0 = last_hidden(model, tok, q, args.device)
+        h0, _ = last_hidden(model, tok, q, args.device)
         for k, v in patches.items():
-            deltas[k].append(last_hidden(model, tok, q, args.device, v) - h0)
-        deltas["nativo"].append(last_hidden(model, tok, str(r[f"prompt_{args.lang}"]), args.device) - h0)
-        deltas["instr"].append(last_hidden(model, tok, instr + q, args.device) - h0)
+            hk, dk = last_hidden(model, tok, q, args.device, v, anchors[k])
+            deltas[k].append(hk - h0)
+            netos[k].append(hk - h0 - dk)      # [L+1, d] - [d]: se resta en todas las capas
+            directos[k].append(float(dk.norm()))
+        hn, _ = last_hidden(model, tok, str(r[f"prompt_{args.lang}"]), args.device)
+        deltas["nativo"].append(hn - h0)
+        hi, _ = last_hidden(model, tok, instr + q, args.device)
+        deltas["instr"].append(hi - h0)
+
+    # condicion <k>_neto solo para los parches que tocan el ultimo token (Header-3);
+    # para goal_all/goal el termino directo es cero y <k>_neto seria identico a <k>
+    norma_directo = {}
+    for k in patches:
+        tocadas = [x > 0 for x in directos[k]]
+        if any(tocadas) and not all(tocadas):
+            raise SystemExit(f"{k}: el ultimo token esta parcheado en unas preguntas y no en otras")
+        norma_directo[k] = round(sum(directos[k]) / len(directos[k]), 4)
+        if all(tocadas):
+            c = f"{k}_neto"
+            deltas[c] = netos[k]
+            conds.insert(conds.index(k) + 1, c)
 
     n = len(ho)
     A, B = list(range(n // 2)), list(range(n // 2, n))
@@ -99,7 +143,12 @@ def main():
     rel = {c: [round(float(t), 4) for t in torch.stack(deltas[c]).norm(dim=2).mean(0)] for c in conds}
     rep = {"lang": args.lang, "n": n, "n_capas": n_layers - 1, "condiciones": conds,
            "cos_crossfit": cosm, "norma_delta_media": rel, "model": args.model,
-           "patches": {k: float(v.float().norm()) for k, v in patches.items()}}
+           "patches": {k: float(v.float().norm()) for k, v in patches.items()},
+           "anchors": anchors,
+           "norma_directo_ultimo_token": norma_directo,
+           "nota_neto": ("<k>_neto = delta - termino directo del parche en el ultimo token. "
+                         "Exacto en las capas 0..L-1; en la capa L (hidden_states[-1]) HF ya "
+                         "aplico la norma final, asi que ahi la resta no es exacta.")}
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(rep, f, indent=2)
 
