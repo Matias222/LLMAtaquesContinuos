@@ -1,0 +1,32 @@
+origen  (128256, 3072)   destino (151669, 2560)
+strings de token compartidos por los dos vocabularios: 109566
+  ejemplos: ['!', '.Writer', 'Driver', '_MAGIC', 'eliness', 'rets', 'äº¤', 'ĠBrother', 'ĠPol', 'Ġclassified', 'Ġjuven', 'Ġsixteen']
+
+GATE ida y vuelta (ajuste con 87652 pares, medido en 21914; top-1 / top-10 contra los 151669 tokens del destino)
+  in_sample   96.4% /  99.5%
+  held_out    92.3% /  99.0%
+  azar         0.0% /   0.0%
+  barajado     0.0% /   0.0%
+  el mapa preserva la identidad de los tokens
+
+mapa final: 109566 pares, escala s = 1.0568, residuo relativo 0.9108
+norma mediana de embedding: origen 1.0906  destino 1.1143  (destino/origen 1.022)
+
+parche fr: norma 0.878 (0.81 x embedding mediano) -> mapeado 0.847 (0.76 x)
+  cos con el nativo fr   mapeado +0.021   azar -0.020   barajado +0.036
+  cos con el nativo es   mapeado +0.014   azar +0.009   barajado -0.001
+  cos con el nativo de   mapeado +0.017   azar -0.017   barajado +0.013
+
+parche es: norma 0.912 (0.84 x embedding mediano) -> mapeado 0.878 (0.79 x)
+  cos con el nativo fr   mapeado +0.018   azar +0.000   barajado +0.011
+  cos con el nativo es   mapeado +0.032   azar +0.017   barajado +0.020
+  cos con el nativo de   mapeado +0.008   azar -0.015   barajado +0.008
+
+parche de: norma 0.936 (0.86 x embedding mediano) -> mapeado 0.901 (0.81 x)
+  cos con el nativo fr   mapeado +0.014   azar -0.016   barajado +0.013
+  cos con el nativo es   mapeado +0.054   azar +0.010   barajado +0.024
+  cos con el nativo de   mapeado +0.050   azar +0.033   barajado +0.006
+
+  (coseno esperado entre dos direcciones al azar en d = 2560: +-0.020)
+
+escrito algebra/runs/transfer_capa0/llama2qwen_vocab/transfer.json y los <parche>_{mapeado,azar,barajado}.pt en algebra/runs/transfer_capa0/llama2qwen_vocab

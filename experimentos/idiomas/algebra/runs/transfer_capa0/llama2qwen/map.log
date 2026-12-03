@@ -1,0 +1,23 @@
+origen  (128256, 3072)   destino (151669, 2560)
+strings de token compartidos por los dos vocabularios: 109566
+tokens de las preguntas (2352 textos, filas 0:588): origen 4762  destino 4762  en ambos tokenizers 4692
+pares = tokens de las preguntas (de cualquiera de los dos) con string compartido: 4736
+  ejemplos: ['!', 'ahi', 'ermo', 'ko', 'see', 'ĠAn', 'ĠInformation', 'ĠScouts', 'Ġc', 'Ġfireworks', 'Ġmeteor', 'Ġs']
+  AVISO: 4736 pares para d = 3072 -> 2560. Con menos de ~2d pares la rotacion sobreajusta; el que decide es el gate held-out.
+
+GATE ida y vuelta (ajuste con 3788 pares, medido en 948; top-1 / top-10 contra los 151669 tokens del destino)
+  in_sample  100.0% / 100.0%
+  held_out    90.8% / 100.0%
+  azar         0.0% /   0.0%
+  barajado     0.0% /   0.0%
+  el mapa preserva la identidad de los tokens
+
+mapa final: 4736 pares, escala s = 0.9839, residuo relativo 0.5994
+norma mediana de embedding: origen 1.0906  destino 1.1143  (destino/origen 1.022)
+
+parche fr: norma 0.878 (0.81 x embedding mediano) -> mapeado 0.790 (0.71 x)
+  cos con el nativo fr   mapeado +0.043   azar -0.020   barajado +0.015
+
+  (coseno esperado entre dos direcciones al azar en d = 2560: +-0.020)
+
+escrito algebra/runs/transfer_capa0/llama2qwen/transfer.json y los <parche>_{mapeado,azar,barajado}.pt en algebra/runs/transfer_capa0/llama2qwen

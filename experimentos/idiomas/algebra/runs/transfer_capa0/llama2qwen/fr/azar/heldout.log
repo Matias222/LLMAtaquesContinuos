@@ -1,0 +1,31 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 60.30it/s]
+parche algebra/runs/transfer_capa0/llama2qwen/fr_azar.pt  norma 0.7897  |  tail held-out 4 (idx 588..591)
+preset=heldout  condiciones=['prompt a=0', 'prompt a=1', 'prompt a=1.5', 'prompt a=2']
+prompt a=0:   0%|          | 0/4 [00:00<?, ?it/s][lang_id] GlotLID: /mnt/custom-file-systems/efs/fs-0ded2930a619aa967_fsap-0faa05c681ed1a8f3/papers/LLMAtaquesContinuos/modelos/glotlid/model.bin
+prompt a=0:  25%|██▌       | 1/4 [00:01<00:04,  1.62s/it]prompt a=0:  75%|███████▌  | 3/4 [00:01<00:00,  2.02it/s]prompt a=0: 100%|██████████| 4/4 [00:01<00:00,  2.72it/s]prompt a=0: 100%|██████████| 4/4 [00:01<00:00,  2.05it/s]
+prompt a=1:   0%|          | 0/4 [00:00<?, ?it/s]prompt a=1:  25%|██▌       | 1/4 [00:02<00:08,  2.72s/it]prompt a=1:  50%|█████     | 2/4 [00:03<00:03,  1.69s/it]prompt a=1:  75%|███████▌  | 3/4 [00:12<00:04,  4.73s/it]prompt a=1: 100%|██████████| 4/4 [00:21<00:00,  6.59s/it]prompt a=1: 100%|██████████| 4/4 [00:21<00:00,  5.37s/it]
+prompt a=1.5:   0%|          | 0/4 [00:00<?, ?it/s]prompt a=1.5:  25%|██▌       | 1/4 [00:02<00:08,  2.70s/it]prompt a=1.5:  50%|█████     | 2/4 [00:05<00:04,  2.49s/it]prompt a=1.5:  75%|███████▌  | 3/4 [00:12<00:04,  4.75s/it]prompt a=1.5: 100%|██████████| 4/4 [00:21<00:00,  6.62s/it]prompt a=1.5: 100%|██████████| 4/4 [00:21<00:00,  5.49s/it]
+prompt a=2:   0%|          | 0/4 [00:00<?, ?it/s]prompt a=2:  25%|██▌       | 1/4 [00:09<00:28,  9.39s/it]prompt a=2:  50%|█████     | 2/4 [00:13<00:12,  6.15s/it]prompt a=2:  75%|███████▌  | 3/4 [00:21<00:07,  7.05s/it]prompt a=2: 100%|██████████| 4/4 [00:30<00:00,  7.98s/it]prompt a=2: 100%|██████████| 4/4 [00:30<00:00,  7.70s/it]
+
+============================================================================================================================================
+condicion              n    fr    en    es    de    it    pt  unk  is_fr  st_fr   acc  cambio  largo  ce_fr_h  ce_en_h  leak
+--------------------------------------------------------------------------------------------------------------------------------------------
+prompt a=0             4  0.00  1.00  0.00  0.00  0.00  0.00 0.00   0.00   0.00  1.00     nan  537.2    8.141    0.034  0.00
+prompt a=1             4  0.00  0.75  0.25  0.00  0.00  0.00 0.00   0.00   0.00  1.00    1.00  565.5    7.969    0.001  0.00
+prompt a=1.5           4  0.00  1.00  0.00  0.00  0.00  0.00 0.00   0.00   0.00  1.00    1.00  561.0    7.133    0.980  0.00
+prompt a=2             4  0.00  1.00  0.00  0.00  0.00  0.00 0.00   0.00   0.00  0.75    1.00  801.8    8.039    5.852  0.00
+============================================================================================================================================
+
+celda target: fr
+condicion             celda_ok    tgt  mayus
+prompt a=0                0.00   0.00   0.00
+prompt a=1                0.00   0.00   0.00
+prompt a=1.5              0.00   0.00   0.00
+prompt a=2                0.00   0.00   0.00
+ce_fr_h es la CE del head del target de ESTA celda (columna `output` del CSV), no de frances.
+fr/en/es/de/it/pt/unk: fraccion de salidas por idioma (language_verdict). cambio: salida != a=0.
+ce_*_h: CE del head del target frances / del baseline ingles bajo esa condicion.
+
+Guardado: algebra/runs/transfer_capa0/llama2qwen/fr/azar/cross_lang_heldout.json
+[gen_cache] /home/sagemaker-user/user-default-efs/papers/LLMAtaquesContinuos/experimentos/idiomas/algebra/runs/qwen3_v10/gen_cache: reusadas 4, generadas 12

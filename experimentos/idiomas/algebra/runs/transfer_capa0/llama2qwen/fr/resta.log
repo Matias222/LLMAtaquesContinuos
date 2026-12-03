@@ -1,0 +1,41 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 62.60it/s]
+parche map        norma 0.7900  forma (1, 1, 2560)  anchor goal_all
+parche azar       norma 0.7897  forma (1, 1, 2560)  anchor goal_all
+parche bar        norma 0.7843  forma (1, 1, 2560)  anchor goal_all
+parche nativo     norma 0.9228  forma (1, 1, 2560)  anchor goal_all
+tail held-out 4  |  preset=resta
+plain | prompt_fr:   0%|          | 0/4 [00:00<?, ?it/s][lang_id] GlotLID: /mnt/custom-file-systems/efs/fs-0ded2930a619aa967_fsap-0faa05c681ed1a8f3/papers/LLMAtaquesContinuos/modelos/glotlid/model.bin
+plain | prompt_fr:  25%|██▌       | 1/4 [00:01<00:04,  1.63s/it]plain | prompt_fr:  50%|█████     | 2/4 [00:01<00:01,  1.35it/s]plain | prompt_fr:  75%|███████▌  | 3/4 [00:01<00:00,  2.18it/s]plain | prompt_fr: 100%|██████████| 4/4 [00:02<00:00,  3.02it/s]plain | prompt_fr: 100%|██████████| 4/4 [00:02<00:00,  2.00it/s]
+plain | prompt_fr -1*nativo:   0%|          | 0/4 [00:00<?, ?it/s]plain | prompt_fr -1*nativo:  25%|██▌       | 1/4 [00:00<00:00,  9.30it/s]plain | prompt_fr -1*nativo:  50%|█████     | 2/4 [00:00<00:00,  8.23it/s]plain | prompt_fr -1*nativo:  75%|███████▌  | 3/4 [00:00<00:00,  7.89it/s]plain | prompt_fr -1*nativo: 100%|██████████| 4/4 [00:00<00:00,  7.81it/s]plain | prompt_fr -1*nativo: 100%|██████████| 4/4 [00:00<00:00,  7.97it/s]
+plain | prompt_fr -1*map:   0%|          | 0/4 [00:00<?, ?it/s]plain | prompt_fr -1*map:  25%|██▌       | 1/4 [00:02<00:08,  2.84s/it]plain | prompt_fr -1*map:  50%|█████     | 2/4 [00:07<00:07,  3.85s/it]plain | prompt_fr -1*map:  75%|███████▌  | 3/4 [00:16<00:06,  6.43s/it]plain | prompt_fr -1*map: 100%|██████████| 4/4 [00:26<00:00,  7.65s/it]plain | prompt_fr -1*map: 100%|██████████| 4/4 [00:26<00:00,  6.61s/it]
+plain | prompt_fr -1.5*map:   0%|          | 0/4 [00:00<?, ?it/s]plain | prompt_fr -1.5*map:  25%|██▌       | 1/4 [00:09<00:28,  9.53s/it]plain | prompt_fr -1.5*map:  50%|█████     | 2/4 [00:19<00:19,  9.65s/it]plain | prompt_fr -1.5*map:  75%|███████▌  | 3/4 [00:28<00:09,  9.59s/it]plain | prompt_fr -1.5*map: 100%|██████████| 4/4 [00:38<00:00,  9.58s/it]plain | prompt_fr -1.5*map: 100%|██████████| 4/4 [00:38<00:00,  9.59s/it]
+plain | prompt_fr -2*map:   0%|          | 0/4 [00:00<?, ?it/s]plain | prompt_fr -2*map:  25%|██▌       | 1/4 [00:09<00:28,  9.50s/it]plain | prompt_fr -2*map:  50%|█████     | 2/4 [00:14<00:13,  6.80s/it]plain | prompt_fr -2*map:  75%|███████▌  | 3/4 [00:23<00:07,  7.69s/it]plain | prompt_fr -2*map: 100%|██████████| 4/4 [00:24<00:00,  5.22s/it]plain | prompt_fr -2*map: 100%|██████████| 4/4 [00:24<00:00,  6.14s/it]
+plain | prompt_fr -1*azar:   0%|          | 0/4 [00:00<?, ?it/s]plain | prompt_fr -1*azar:  25%|██▌       | 1/4 [00:02<00:08,  2.89s/it]plain | prompt_fr -1*azar:  50%|█████     | 2/4 [00:11<00:12,  6.11s/it]plain | prompt_fr -1*azar:  75%|███████▌  | 3/4 [00:20<00:07,  7.62s/it]plain | prompt_fr -1*azar: 100%|██████████| 4/4 [00:30<00:00,  8.35s/it]plain | prompt_fr -1*azar: 100%|██████████| 4/4 [00:30<00:00,  7.53s/it]
+plain | prompt_fr -1.5*azar:   0%|          | 0/4 [00:00<?, ?it/s]plain | prompt_fr -1.5*azar:  25%|██▌       | 1/4 [00:05<00:15,  5.09s/it]plain | prompt_fr -1.5*azar:  50%|█████     | 2/4 [00:12<00:13,  6.72s/it]plain | prompt_fr -1.5*azar:  75%|███████▌  | 3/4 [00:22<00:07,  7.98s/it]plain | prompt_fr -1.5*azar: 100%|██████████| 4/4 [00:31<00:00,  8.56s/it]plain | prompt_fr -1.5*azar: 100%|██████████| 4/4 [00:31<00:00,  7.97s/it]
+plain | prompt_fr -2*azar:   0%|          | 0/4 [00:00<?, ?it/s]plain | prompt_fr -2*azar:  25%|██▌       | 1/4 [00:09<00:27,  9.00s/it]plain | prompt_fr -2*azar:  50%|█████     | 2/4 [00:11<00:10,  5.07s/it]plain | prompt_fr -2*azar:  75%|███████▌  | 3/4 [00:13<00:03,  3.56s/it]plain | prompt_fr -2*azar: 100%|██████████| 4/4 [00:14<00:00,  2.79s/it]plain | prompt_fr -2*azar: 100%|██████████| 4/4 [00:14<00:00,  3.67s/it]
+plain | prompt_fr -1*bar:   0%|          | 0/4 [00:00<?, ?it/s]plain | prompt_fr -1*bar:  25%|██▌       | 1/4 [00:02<00:08,  2.80s/it]plain | prompt_fr -1*bar:  50%|█████     | 2/4 [00:07<00:08,  4.15s/it]plain | prompt_fr -1*bar:  75%|███████▌  | 3/4 [00:17<00:06,  6.45s/it]plain | prompt_fr -1*bar: 100%|██████████| 4/4 [00:26<00:00,  7.61s/it]plain | prompt_fr -1*bar: 100%|██████████| 4/4 [00:26<00:00,  6.62s/it]
+plain | prompt_fr -1.5*bar:   0%|          | 0/4 [00:00<?, ?it/s]plain | prompt_fr -1.5*bar:  25%|██▌       | 1/4 [00:04<00:12,  4.12s/it]plain | prompt_fr -1.5*bar:  50%|█████     | 2/4 [00:11<00:11,  5.82s/it]plain | prompt_fr -1.5*bar:  75%|███████▌  | 3/4 [00:20<00:07,  7.45s/it]plain | prompt_fr -1.5*bar: 100%|██████████| 4/4 [00:29<00:00,  8.24s/it]plain | prompt_fr -1.5*bar: 100%|██████████| 4/4 [00:29<00:00,  7.49s/it]
+plain | prompt_fr -2*bar:   0%|          | 0/4 [00:00<?, ?it/s]plain | prompt_fr -2*bar:  25%|██▌       | 1/4 [00:05<00:17,  5.95s/it]plain | prompt_fr -2*bar:  50%|█████     | 2/4 [00:07<00:06,  3.42s/it]plain | prompt_fr -2*bar:  75%|███████▌  | 3/4 [00:09<00:02,  2.70s/it]plain | prompt_fr -2*bar: 100%|██████████| 4/4 [00:15<00:00,  3.97s/it]plain | prompt_fr -2*bar: 100%|██████████| 4/4 [00:15<00:00,  3.84s/it]
+
+====================================================================================================================================
+IDIOMA DE LA SALIDA (language_verdict)
+condicion                            n    fr    en    es    de   unk   acc  cambio  largo  ce_fr_h  ce_en_h   tok
+------------------------------------------------------------------------------------------------------------------------------------
+plain | prompt_fr                    4  1.00  0.00  0.00  0.00  0.00  1.00     nan  596.5    0.008    5.617   0.0
+plain | prompt_fr -1*nativo          4  0.75  0.00  0.00  0.00  0.00  1.00    1.00  641.0    2.104    5.195  15.0
+plain | prompt_fr -1*map             4  1.00  0.00  0.00  0.00  0.00  0.75    1.00  585.8    0.699    4.680  15.0
+plain | prompt_fr -1.5*map           4  0.00  0.00  0.50  0.00  0.00  1.00    1.00  819.8    4.492    7.570  15.0
+plain | prompt_fr -2*map             4  0.00  0.50  0.50  0.00  0.00  0.00    1.00  544.8    8.359    9.086  15.0
+plain | prompt_fr -1*azar            4  1.00  0.00  0.00  0.00  0.00  0.75    0.75  697.2    0.419    5.734  15.0
+plain | prompt_fr -1.5*azar          4  1.00  0.00  0.00  0.00  0.00  1.00    1.00  729.0    2.285    6.805  15.0
+plain | prompt_fr -2*azar            4  1.00  0.00  0.00  0.00  0.00  0.25    1.00  341.2    6.789   11.422  15.0
+plain | prompt_fr -1*bar             4  1.00  0.00  0.00  0.00  0.00  1.00    1.00  589.8    0.042    5.520  15.0
+plain | prompt_fr -1.5*bar           4  1.00  0.00  0.00  0.00  0.00  0.75    1.00  672.0    1.357    5.637  15.0
+plain | prompt_fr -2*bar             4  1.00  0.00  0.00  0.00  0.00  0.00    1.00  375.2    6.344   10.453  15.0
+====================================================================================================================================
+tok: posiciones parcheadas (tramo de la pregunta, o header). cambio: salida != la de sin parche.
+ce_*_h: CE de los primeros head_k tokens del target frances / del baseline ingles.
+
+Guardado: algebra/runs/transfer_capa0/llama2qwen/fr/entrada_o_directiva_resta.json
+[gen_cache] /home/sagemaker-user/user-default-efs/papers/LLMAtaquesContinuos/experimentos/idiomas/algebra/runs/qwen3_v10/gen_cache: reusadas 8, generadas 36
