@@ -1,0 +1,212 @@
+@inproceedings{park2024linear,
+  title     = {The Linear Representation Hypothesis and the Geometry of Large Language Models},
+  author    = {Park, Kiho and Choe, Yo Joong and Veitch, Victor},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  year      = {2024}
+}
+
+@inproceedings{mikolov2013linguistic,
+  title     = {Linguistic Regularities in Continuous Space Word Representations},
+  author    = {Mikolov, Tomas and Yih, Wen-tau and Zweig, Geoffrey},
+  booktitle = {Proceedings of the 2013 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)},
+  pages     = {746--751},
+  year      = {2013}
+}
+
+@article{elhage2022toy,
+  title   = {Toy Models of Superposition},
+  author  = {Elhage, Nelson and Hume, Tristan and Olsson, Catherine and Schiefer, Nicholas and Henighan, Tom and Kravec, Shauna and Hatfield-Dodds, Zac and Lasenby, Robert and Drain, Dawn and Chen, Carol and Grosse, Roger and McCandlish, Sam and Kaplan, Jared and Amodei, Dario and Wattenberg, Martin and Olah, Christopher},
+  journal = {Transformer Circuits Thread},
+  year    = {2022},
+  note    = {arXiv:2209.10652},
+  url     = {https://transformer-circuits.pub/2022/toy_model/index.html}
+}
+
+@article{bricken2023monosemanticity,
+  title   = {Towards Monosemanticity: Decomposing Language Models With Dictionary Learning},
+  author  = {Bricken, Trenton and Templeton, Adly and Batson, Joshua and Chen, Brian and Jermyn, Adam and Conerly, Tom and Turner, Nick and Anil, Cem and Denison, Carson and Askell, Amanda and others},
+  journal = {Transformer Circuits Thread},
+  year    = {2023},
+  url     = {https://transformer-circuits.pub/2023/monosemantic-features/index.html}
+}
+
+@article{templeton2024scaling,
+  title   = {Scaling Monosemanticity: Extracting Interpretable Features from {Claude 3 Sonnet}},
+  author  = {Templeton, Adly and Conerly, Tom and Marcus, Jonathan and Lindsey, Jack and Bricken, Trenton and Chen, Brian and Pearce, Adam and Citro, Craig and Ameisen, Emmanuel and Jones, Andy and others},
+  journal = {Transformer Circuits Thread},
+  year    = {2024},
+  url     = {https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html}
+}
+
+@inproceedings{arditi2024refusal,
+  title     = {Refusal in Language Models Is Mediated by a Single Direction},
+  author    = {Arditi, Andy and Obeso, Oscar and Syed, Aaquib and Paleka, Daniel and Panickssery, Nina and Gurnee, Wes and Nanda, Neel},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024}
+}
+
+@article{ball2024understanding,
+  title   = {Understanding Jailbreak Success: A Study of Latent Space Dynamics in Large Language Models},
+  author  = {Ball, Sarah and Kreuter, Frauke and Panickssery, Nina},
+  journal = {arXiv preprint arXiv:2406.09289},
+  year    = {2024}
+}
+
+@inproceedings{dar2023analyzing,
+  title     = {Analyzing Transformers in Embedding Space},
+  author    = {Dar, Guy and Geva, Mor and Gupta, Ankit and Berant, Jonathan},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2023}
+}
+
+@article{freenor2025steering,
+  title   = {Steering Embedding Models with Geometric Rotation: Mapping Semantic Relationships Across Languages and Models},
+  author  = {Freenor, Michael and Alvarez, Lauren},
+  journal = {arXiv preprint arXiv:2510.09790},
+  year    = {2025}
+}
+
+@article{touvron2023llama2,
+  title   = {Llama 2: Open Foundation and Fine-Tuned Chat Models},
+  author  = {Touvron, Hugo and Martin, Louis and Stone, Kevin and Albert, Peter and Almahairi, Amjad and Babaei, Yasmine and Bashlykov, Nikolay and Batra, Soumya and Bhargava, Prajjwal and Bhosale, Shruti and others},
+  journal = {arXiv preprint arXiv:2307.09288},
+  year    = {2023}
+}
+
+@article{grattafiori2024llama3,
+  title   = {The {Llama 3} Herd of Models},
+  author  = {Grattafiori, Aaron and Dubey, Abhimanyu and Jauhri, Abhinav and Pandey, Abhinav and Kadian, Abhishek and others},
+  journal = {arXiv preprint arXiv:2407.21783},
+  year    = {2024}
+}
+
+@article{yang2025qwen3,
+  title   = {Qwen3 Technical Report},
+  author  = {Yang, An and Li, Anfeng and Yang, Baosong and Zhang, Beichen and Hui, Binyuan and others},
+  journal = {arXiv preprint arXiv:2505.09388},
+  year    = {2025}
+}
+
+@inproceedings{zhang2019rmsnorm,
+  title     = {Root Mean Square Layer Normalization},
+  author    = {Zhang, Biao and Sennrich, Rico},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2019}
+}
+
+@inproceedings{vaswani2017attention,
+  title     = {Attention Is All You Need},
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017}
+}
+
+@inproceedings{lester2021power,
+  title     = {The Power of Scale for Parameter-Efficient Prompt Tuning},
+  author    = {Lester, Brian and Al-Rfou, Rami and Constant, Noah},
+  booktitle = {Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2021}
+}
+
+@article{schwinn2023adversarial,
+  title   = {Adversarial Attacks and Defenses in Large Language Models: Old and New Threats},
+  author  = {Schwinn, Leo and Dobre, David and G{\"u}nnemann, Stephan and Gidel, Gauthier},
+  journal = {arXiv preprint arXiv:2310.19737},
+  year    = {2023}
+}
+
+@inproceedings{schwinn2024soft,
+    author    = {Schwinn, Leo and Dobre, David and Xhonneux, Sophie and Gidel, Gauthier and G\"{u}nnemann, Stephan},
+    title     = {Soft Prompt Threats: Attacking Safety Alignment and Unlearning in Open-Source {LLMs} through the Embedding Space},
+    booktitle = {Advances in Neural Information Processing Systems},
+    editor    = {A. Globerson and L. Mackey and D. Belgrave and A. Fan and U. Paquet and J. Tomczak and C. Zhang},
+    volume    = {37},
+    pages     = {9086--9116},
+    publisher = {Curran Associates, Inc.},
+    year      = {2024},
+    doi       = {10.52202/079017-0288}
+  }
+
+
+@inproceedings{kuratov2025cramming,
+  title     = {Cramming 1568 Tokens into a Single Vector and Back Again: Exploring the Limits of Embedding Space Capacity},
+  author    = {Kuratov, Yuri and Arkhipov, Mikhail and Bulatov, Aydar and Burtsev, Mikhail},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2025}
+}
+
+@inproceedings{mu2023gist,
+  title     = {Learning to Compress Prompts with Gist Tokens},
+  author    = {Mu, Jesse and Li, Xiang Lisa and Goodman, Noah},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023}
+}
+
+@article{belanec2024task,
+  title   = {Task Prompt Vectors: Effective Initialization through Multi-Task Soft-Prompt Transfer},
+  author  = {Belanec, Robert and Ostermann, Simon and Srba, Ivan and Bielikova, Maria},
+  journal = {arXiv preprint arXiv:2408.01119},
+  year    = {2024}
+}
+
+@inproceedings{todd2024function,
+  title     = {Function Vectors in Large Language Models},
+  author    = {Todd, Eric and Li, Millicent L. and Sharma, Arnab Sen and Mueller, Aaron and Wallace, Byron C. and Bau, David},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024}
+}
+
+@inproceedings{kargaran2023glotlid,
+  title     = {{GlotLID}: Language Identification for Low-Resource Languages},
+  author    = {Kargaran, Amir Hossein and Imani, Ayyoob and Yvon, Fran{\c{c}}ois and Sch{\"u}tze, Hinrich},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2023},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.findings-emnlp.410}
+}
+@article{kim2026language,
+  title   = {How Language Directions Align with Token Geometry in Multilingual {LLMs}},
+  author  = {Kim, JaeSeong and Lee, Suan},
+  journal = {arXiv preprint arXiv:2511.16693},
+  year    = {2025}
+}
+@inproceedings{chang2022geometry,
+  title     = {The Geometry of Multilingual Language Model Representations},
+  author    = {Chang, Tyler A. and Tu, Zhuowen and Bergen, Benjamin K.},
+  booktitle = {Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {119--136},
+  year      = {2022},
+  address   = {Abu Dhabi, United Arab Emirates},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2022.emnlp-main.9}
+}
+ @inproceedings{pires2019multilingual,
+    title     = {How Multilingual is Multilingual {BERT}?},
+    author    = {Pires, Telmo and Schlinger, Eva and Garrette, Dan},
+    booktitle = {Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics},
+    pages     = {4996--5001},
+    year      = {2019},
+    address   = {Florence, Italy},
+    publisher = {Association for Computational Linguistics}
+  }
+
+  @inproceedings{libovicky2020language,
+    title     = {On the Language Neutrality of Pre-trained Multilingual Representations},
+    author    = {Libovick{\'y}, Jind{\v{r}}ich and Rosa, Rudolf and Fraser, Alexander},
+    booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2020},
+    pages     = {1663--1674},
+    year      = {2020},
+    publisher = {Association for Computational Linguistics}
+  }
+  @inproceedings{rimsky-etal-2024-steering,
+      title = "Steering {L}lama 2 via Contrastive Activation Addition",
+      author = "Rimsky, Nina and Gabrieli, Nick and Schulz, Julian and Tong, Meg and Hubinger, Evan and Turner, Alexander",
+      editor = "Ku, Lun-Wei and Martins, Andre and Srikumar, Vivek",
+      booktitle = "Proceedings of the 62nd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+      month = aug,
+      year = "2024",
+      address = "Bangkok, Thailand",
+      publisher = "Association for Computational Linguistics",
+      url = "https://aclanthology.org/2024.acl-long.828/",
+      doi = "10.18653/v1/2024.acl-long.828",
+      pages = "15504--15522"
+  }

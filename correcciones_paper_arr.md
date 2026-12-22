@@ -288,6 +288,8 @@ Una o dos frases: si una propiedad del input se puede editar linealmente antes d
 
 ## 6. Experimento pendiente: Header-3 y Question-3 en la Tabla 16
 
+> **Estado (18/12):** corrido (commit `d748ad8`) e **integrado al paper**: `paper_acl/main.tex`, Apéndice M "Internal states" (`app:internal`), con la Tabla 16 ampliada (Native~Instruction, Header-3 neto y Question-3 contra Native e Instruction), la corrección del término directo y el control randH3. Detalle completo en `experimentos/idiomas/resultados_geo_pos.md`. Falta, si sobra espacio, la oración en 4.4.2.
+
 > **Estado (2/12):** código listo, falta correr en el servidor. `geo_diffmean.py` acepta `--patch nombre=ruta@anchor` (goal_all / goal / header), y `algebra/run_geo_pos.sh MODEL_PATH` corre todo: Shared, Den y rand (para reproducir la Tabla 16), q3, h3 y randh3 (misma norma por posición), más **h3_neto** y **randh3_neto** (el desplazamiento menos el término directo del parche en el último token, que es la medida comparable con Shared), con salida en `algebra/runs/geo_pos/{llama,qwen}/` y un resumen al final. Primero hacer un smoke: `SMOKE=1 bash algebra/run_geo_pos.sh $M`.
 
 ### Objetivo

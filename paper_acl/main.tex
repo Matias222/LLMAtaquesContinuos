@@ -13,6 +13,10 @@
 \usepackage{multirow}
 \usepackage{amsmath}
 \usepackage{amsfonts}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{zref-savepos}
 
 \title{Language Is a Direction in Embedding (Layer 0) Space}
 
@@ -22,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-The linear representation hypothesis (LRH) states that concepts are encoded as linear directions in a model's representation space. It serves as the theoretical foundation for much of mechanistic interpretability, and in LLMs it has been studied almost exclusively in the model's internal and output representations. However, the hypothesis originated in word embeddings. In this work, we return to that space and ask whether the input embedding space of an LLM still contains directions that the model reads as properties of its input. Specifically, we seek language directions that, when added to every token embedding of the user's question, make the model answer as if the question had been written in that language. Through gradient-based optimization, we find such directions for French, Spanish, and German in Llama-3.2-3B-Instruct and Qwen3-4B-Instruct-2507. They make the model answer in the target language in 96--100\% of held-out English questions with native-level accuracy, while every token remains closest to its original embedding. The effect also transfers to input languages unseen in training. Subtracting a direction largely moves answers out of its language, and the model mostly identifies the patched question as written in that language, whereas a soft prompt trained on the same objective acts as an instruction. Language is thus linearly accessible at layer 0, before any computation by the network.
+The linear representation hypothesis (LRH) states that concepts are encoded as linear directions in a model's representation space. It serves as the theoretical foundation for much of mechanistic interpretability, and in LLMs it has been studied almost exclusively in the model's internal and output representations. However, the hypothesis originated in word embeddings, the same kind of representation that LLMs use for their input. In this work, we ask whether this input embedding space still contains directions that the model reads as properties of its input. Specifically, we seek language directions that, when added to every token embedding of the user's question, make the model answer as if the question had been written in that language. Through gradient-based optimization, we find such directions for French, Spanish, and German in Llama-3.2-3B-Instruct and Qwen3-4B-Instruct-2507. They make the model answer in the target language in 96--100\% of held-out English questions with native-level accuracy, while every token remains closest to its original embedding. The effect also transfers to input languages unseen in training. Subtracting a direction largely moves answers out of its language, and the model mostly identifies the patched question as written in that language, whereas a soft prompt trained on the same objective acts as an instruction. Language is thus linearly accessible at layer 0, before any computation by the network.
 \end{abstract}
 
 % keywords can be removed
@@ -49,7 +53,6 @@ In this work, we show that language is a direction that, when added to the token
 
 \section{Background}
 \label{sec:background}
-We now introduce the definitions necessary for this work.
 
 \subsection{Transformer notation}
 
@@ -127,13 +130,13 @@ We report two metrics on the 112 held-out questions of each language and on the 
 Beyond showing that the patch switches the language of the answer, we test two properties. First, whether its effect reverses with its sign (as expected from a direction). Second, whether it acts on the model's reading of the input or on its decision about the output. All tests use the held-out questions and are applied to the three shared patches and to the position-bound patches.
 
 \paragraph{Subtraction.} For each language $\text{lan} \in \{\text{fr}, \text{es}, \text{de}\}$ and in both models, we subtract the patch $v_{\text{lan}}$ from questions written in lan ($\alpha = -1$ in Eq.~\eqref{eq:patch}), which the model already answers in lan without any patch, and measure the distribution of response languages and accuracy. A direction should move the answer out of lan, while a soft prompt has no reason to. We compare with three controls. First, we subtract the patches of the other two languages, which should leave the answer in lan if the effect is specific to it. Second, we subtract random vectors with the same norm as $v_{\text{lan}}$, to test whether any displacement of this size is enough to change the language. Third, we subtract the Question-3 and Header-3 patches of the same language at the positions where they were trained, and Question-3 also at twice its magnitude ($\alpha = -2$). If these act as learned tokens rather than as a direction, subtracting them should leave the answer in lan. Each position-bound patch is also paired with a random vector of the same shape, norm, and positions.
-\paragraph{Input or instruction.} A patch that makes English questions receive French answers admits two readings. It could alter the model's reading of the input, making it perceive the question as written in French, so that the model answers in French by following its usual behavior of replying in the language of the question. Alternatively, it could act on the decision about the output language, as the instruction \textit{Answer in French} would. We argue that the first reading is correct, and we refer to it as a ``translation'' of the input (a change in the perceived language of the question, not in its tokens). Standard metrics cannot distinguish the two readings, so we design two tests in which the patch is applied only to the span of the question, embedded in a longer message that asks for something else:
+\paragraph{Input or instruction.} A patch that makes English questions receive French answers admits two readings. It could alter the model's reading of the input. In that case, the model does not receive an order to answer in French. It receives a question that, in its own representation, is written in French, and answers it as it would answer any French question. Alternatively, it could act on the decision about the output language, as the instruction \textit{Answer in French} would, which would make the patch a continuous counterpart of a soft prompt. We argue that the first reading is correct, one in which the patch edits what the model perceives rather than what it is asked to do, and we refer to it as a ``translation'' of the input (a change in the perceived language of the question, not in its tokens). Standard metrics cannot distinguish the two readings, so we design two tests in which the patch is applied only to the span of the question, embedded in a longer message that asks for something else:
 \begin{itemize}
     \item \textbf{Language identification.} We ask the model which language the question is written in (\textit{What language is the following question written in? Reply with only the name of the language.}) and record the first language name in the response, as well as the language in which the response is written, classifying by hand the short responses that GlotLID cannot identify. If the patch alters the reading of the input, the model should report in English the language of the patch. If it acts as an instruction, the model should report English but write its response in the language of the patch.
     \item \textbf{Conflicting instruction.} We append \textit{Please answer in English} to a patched English question, and compare with the same instruction applied to a question genuinely written in the target language. If the patch changes the perceived input, the patched question should behave like the genuine question, in whatever way the model resolves the conflict.
 \end{itemize}
 
-In both tests, the controls are the unpatched question, the question genuinely written in the target language, and, for each patch, a random vector with the same shape, norm, and positions. These tests also position the patch with respect to soft prompts (Section~\ref{subsec:soft}), which add tokens that tell the model what to do. The patch, in contrast, modifies the initial representation of the question itself, before any computation by the network. If it acts on the model's reading of the input, the model does not receive an order to answer in French. It receives a question that, in its own representation, is written in French, and answers it as it would answer any French question. The instruction reading would make the patch a continuous counterpart of a soft prompt, while the input reading would make it a different kind of intervention, one that edits what the model perceives rather than what it is asked to do.
+In both tests, the controls are the unpatched question, the question genuinely written in the target language, and, for each patch, a random vector with the same shape, norm, and positions.
 
 \section{Results}
 \label{sec:results}
@@ -146,10 +149,8 @@ Furthermore, the patches are small. Their norms (0.88--1.00) are below those of 
 
   \begin{table}[t]
   \centering
-  \caption{Held-out English questions. $\|v\|$: L2 norm of the patch. Native and Patch as defined in Section~\ref{sec:evaluation}; without the patch, 0--1\% of the answers are in the target language and 97--99\% are correct. $\Delta$: accuracy of the patch minus accuracy of the native question, computed from unrounded values.}
-  \label{tab:heldout}
   \small
-  \setlength{\tabcolsep}{4pt}
+  \setlength{\tabcolsep}{3pt}
   \begin{tabular}{l c cc cc r}
   \toprule
    & & \multicolumn{2}{c}{Target language (\%)} & \multicolumn{2}{c}{Accuracy (\%)} & \\
@@ -167,6 +168,8 @@ Furthermore, the patches are small. Their norms (0.88--1.00) are below those of 
   German  & 1.00 & 98  & 97  & 84 & 83 & $-0.9$ \\
   \bottomrule
   \end{tabular}
+  \caption{Held-out English questions. $\|v\|$: L2 norm of the patch. Native and Patch as defined in Section~\ref{sec:evaluation}; without the patch, 0--1\% of the answers are in the target language and 97--99\% are correct. $\Delta$: accuracy of the patch minus accuracy of the native question, computed from unrounded values.}
+  \label{tab:heldout}
 \end{table}
 
 \subsection{The patch generalizes to new languages and to the open set}
@@ -186,8 +189,6 @@ Every language patch has an inverse, all in different degrees (Table~\ref{tab:su
 
 \begin{table}[!h]
   \centering
-  \caption{Subtracting each patch from questions written in its own language. Stays: answers that remain in that language (95--100\% without subtraction). $-v$: the patch subtracted; $-r$: a random vector of the same norm (mean of three seeds). Destination: most frequent language of the answers that leave with $-v$ (full distribution in Appendix~\ref{app:subtraction}). None: accuracy without subtraction.}
-  \label{tab:subtraction}
   \small
   \setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{l cc ccc l}
@@ -207,6 +208,8 @@ Every language patch has an inverse, all in different degrees (Table~\ref{tab:su
   German  & 7  & 96 & 84 & 27 & 71 & English 63 \\
   \bottomrule
   \end{tabular}
+  \caption{Subtracting each patch from questions written in its own language. Stays: answers that remain in that language (95--100\% without subtraction). $-v$: the patch subtracted; $-r$: a random vector of the same norm (mean of three seeds). Destination: most frequent language of the answers that leave with $-v$ (full distribution in Appendix~\ref{app:subtraction}). None: accuracy without subtraction.}
+  \label{tab:subtraction}
 \end{table}
 
 The subtraction also reduces accuracy, by 26 to 49 points in Llama and by 8 to 57 points in Qwen. Part of this drop is not specific to the language, since a random vector of the same norm already costs 8 to 25 points in Llama and 4 to 16 in Qwen. After manually reading the answers, we find that most errors come from the model replacing the question with a different one or asking the user for clarification. Llama tends to say that the question is written in a made-up language and translates it into a different question (37\% of answers), while Qwen tends to say that the question contains typos and asks to rephrase it (31\%). This kind of behavior emerges because the inverse of a language is not well defined. After all, what does it mean to subtract French from a French text? The following example illustrates this divergence (a second example is in Appendix~\ref{app:examples}).
@@ -221,118 +224,74 @@ The subtraction also reduces accuracy, by 26 to 49 points in Llama and by 8 to 5
 
 Llama answers in English and it correctly identifies the content/meaning, including the nuance of the word \textit{éclairez}, which is closer to \textit{illuminate} than to \textit{explain}. However, it doesn't recognize any language! It describes the question as a made-up language and even as a mix of Latin and Cyrillic alphabets, although the text is entirely in the Latin alphabet. Many of the errors follow this pattern. The model tries to understand the question, translates it as best it can, and asks the user for confirmation.
 
-The controls have a much smaller effect (Table~\ref{tab:subtraction-controls}, Appendix~\ref{app:subtraction}). Subtracting the patch of another language leaves 89--100\% of the answers in the language of the question in Qwen. In Llama, this holds for most pairs (80--100\%), with one exception. French and German leak into each other, since subtracting the German patch from French questions leaves 51\% in French, and subtracting the French patch from German questions leaves 61\%, with the remaining answers going to English. Random vectors leave 92--100\%, and the position-bound patches leave 92--100\% in all three languages and both models. This is not due to a smaller magnitude, since the norm of Question-3 is already 1.24--1.38, against 0.88--1.00 for the shared patch, and doubling it ($\alpha = -2$) still leaves 86--100\%. Together with the fact that the patch does not change the tokens of the question, these results support reading the language patches as directions, as pictured in Figure~\ref{fig:direction}. The position-bound patches, in contrast, cannot be inverted by subtraction in any language, even at twice their magnitude.
+The controls have a much smaller effect (Table~\ref{tab:subtraction-controls}, Appendix~\ref{app:subtraction}). Subtracting the patch of another language leaves 89--100\% of the answers in the language of the question in Qwen. In Llama, this holds for most pairs (80--100\%), with one exception. French and German leak into each other, since subtracting the German patch from French questions leaves 51\% in French, and subtracting the French patch from German questions leaves 61\%, with the remaining answers going to English. Random vectors leave 92--100\%, and the position-bound patches leave 92--100\% in all three languages and both models. This is not due to a smaller magnitude, since the norm of Question-3 is already 1.24--1.38, against 0.88--1.00 for the shared patch, and doubling it ($\alpha = -2$) still leaves 86--100\%. Together with the fact that the patch does not change the tokens of the question, these results support reading the language patches as directions, as pictured in Figure~\ref{fig:direction} (Appendix~\ref{app:schematic}). The position-bound patches, in contrast, cannot be inverted by subtraction in any language, even at twice their magnitude.
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.95\linewidth]{images/fig_direction.pdf}
-    \caption{Schematic of the patch in the input embedding space (not to scale). Each shaded region is the neighborhood of one token of the question. (a) The same vector $v_{\text{fr}}$ is added to every token of an English question: each token moves by the same displacement but stays within its own neighborhood, so the text of the question is unchanged, yet the question is ``represented'' as French. (b) Subtracting $v_{\text{fr}}$ from the tokens of a French question moves them in the opposite direction, out of the French ``representation'', whereas subtracting the Spanish direction $v_{\text{es}}$ moves them along a different axis and leaves it unchanged.}
-    \label{fig:direction}
-\end{figure*}
 
 
 \subsection{The patch behaves as a ``translation''}
 \label{sec:translation}
 
-In the previous section, the errors of the model on subtracted patches gave a glimpse of the mechanism behind the language change. We now take a deep dive and ask if the patch is changing the input representation (translation) or is acting as an instruction. We now show the results of experiments detailed in Section~\ref{sec:tests}.
-
 \subsubsection{Language identification}
 
-\begin{table*}[t]
-\centering
-\caption{Language identification on held-out English questions. The patch is applied only to the question, inside a message that asks which language it is written in (Section~\ref{sec:tests}). Each cell gives two percentages, \emph{named} / \emph{written}. \emph{Named}: answers that name the language of the column. \emph{Written}: answers written in that language, whatever language they name. \emph{Random}: a Gaussian vector with the shape, norm, and positions of each patch. The three random controls give nearly the same result (at most 2\% in any cell), so we show them in one row, with a range where they differ.}
-\label{tab:lang-id}
-\small
-\begin{tabular}{l ccc ccc}
-\toprule
- & \multicolumn{3}{c}{Llama-3.2-3B} & \multicolumn{3}{c}{Qwen3-4B} \\
-\cmidrule(lr){2-4} \cmidrule(lr){5-7}
-Question/Patch & French & Spanish & German & French & Spanish & German \\
-\midrule
-  English, no patch     & 1 / 0   & 2 / 0    & 0 / 0  & 0 / 0   & 0 / 0  & 0 / 0   \\
-  English + Shared      & 76 / 1  & 90 / 0   & 85 / 0 & 88 / 0  & 97 / 0 & 99 / 0  \\
-  English + Question-3  & 53 / 45 & 76 / 3   & 64 / 0 & 95 / 3  & 96 / 0 & 100 / 0 \\
-  English + Header-3    & 4 / 94  & 2 / 99   & 1 / 99 & 83 / 100 & 67 / 99 & 56 / 100 \\
-  English + Random      & 1 / 0   & 1--2 / 0 & 0 / 0  & 1 / 0   & 0 / 0  & 0 / 0   \\
-  \midrule
-  Native, no patch      & 100 / 0 & 100 / 0  & 96 / 0 & 100 / 0 & 100 / 1 & 100 / 0 \\
+Table~\ref{tab:lang-id} (Appendix~\ref{app:identification}) shows the results of the language identification test. Random vectors of any shape have no effect, and native questions are named correctly in 96--100\% of cases. The shared patch behaves as predicted for a change in perception. The model names the language of the patch in 76--90\% of cases in Llama and 88--99\% in Qwen, while still answering in English in almost every case (at most 1\% in the target language).
 
-\bottomrule
-\end{tabular}
-\end{table*}
+Header-3 behaves as an instruction. Almost all of its answers are written in the language of the patch (94--100\%), but it does not change how the model identifies the question. In Llama, the model names English, written in the language of the patch (e.g., \textit{El idioma es el inglés}), or abandons the task. In Qwen, for Spanish and German, it first translates the question and then names the language of its own translation, so the 56--67\% of Table~\ref{tab:lang-id} reflects how often it translates, not a belief about the input. Only French in Qwen is named without translating, and we cannot tell whether this reflects a change in perception.
 
-Table~\ref{tab:lang-id} shows the results for the three formats. Random vectors of any shape have no effect, and native questions are named correctly in 96--100\% of cases. We now look into the difference of the three patches:
-
-\begin{itemize}
-    \item \textbf{Shared.} The shared patch behaves as predicted for a change in perception. The model names the language of the patch in 76--90\% of cases in Llama and 88--99\% in Qwen, while still writing its answer in English in almost every case (at most 1\% in the target language).
-
-    \item \textbf{Header-3.} This patch behaves as predicted and differs from the shared patch in two ways. First, all answers are written in the language of the patch (94--100\%), as expected from an instruction to answer in that language. Second, Header-3 does not change how the model identifies the question. In Llama, for Spanish and German, the model names English but writes it in the language of the patch (e.g., \textit{El idioma es el inglés}).\footnote{``The language is English.''} In French, the model exhibits a conflict between the request to name the language and the instruction of the soft prompt, and this conflict causes half of the answers to abandon the task, either answering the embedded question or translating it. In Qwen, the conflict takes another form. For Spanish and German, the model first translates the question and then names the language of its own translation, so the 56--67\% of Table~\ref{tab:lang-id} reflects how often it translates, not a belief about the input. The only exception is French in Qwen, where the model names French without translating the question, and we cannot tell whether this reflects a change in perception or a side effect of answering in French.
-    \item \textbf{Question-3.} Unexpectedly, Question-3 behaves like the shared patch rather than like Header-3 in five of the six cells. The model names the language of the patch in English (e.g., \textit{Spanish}) in 64--100\% of cases, and writes in English in almost every case. The exception is French in Llama, where the two patterns mix. The model answers \textit{French}, as with the shared patch, in 33 cases, \textit{Anglais}, as with Header-3, in 13, and \textit{Français}, which is compatible with both, in 25, while in 27 cases it answers \textit{English} and the patch has no effect. Its three vectors are added to the first tokens of the question, so they also modify the representation of the input, and this appears to be enough to change the perceived language, although less cleanly than the shared patch. We return to this in Section~\ref{sec:perception}.
-\end{itemize}
+Question-3, unexpectedly, behaves like the shared patch in five of the six cells, naming the language of the patch in 64--100\% of cases while answering in English. Only in French in Llama do the two patterns mix (Appendix~\ref{app:identification}). Its vectors are added to the first tokens of the question, so they also modify the representation of the input, and this appears to be enough to change the perceived language, although less cleanly than the shared patch.
 
 \subsubsection{Conflicting instruction}
 
-Table~\ref{tab:conflict} shows the results with the instruction \textit{Please answer in English.} appended to the question. Without the instruction, all three formats yield 94--100\% of answers in the target language. With it, native questions are answered in English in almost every case (96\% in Llama and 100\% in Qwen), so the instruction overrides the language of the question.
-
-\begin{table*}[t]
-\centering
-\caption{Conflicting instruction. \textit{Please answer in English.} is appended to the question, and the patch is applied only to the question tokens. Values are the percentage of answers in the target language of the patch. Random vectors with the shape, norm, and positions of each patch give 0\% in every cell.}
-\label{tab:conflict}
-\small
-\begin{tabular}{l ccc ccc}
-\toprule
- & \multicolumn{3}{c}{Llama-3.2-3B} & \multicolumn{3}{c}{Qwen3-4B} \\
-\cmidrule(lr){2-4} \cmidrule(lr){5-7}
-Question/Patch & French & Spanish & German & French & Spanish & German \\
-\midrule
-English, no patch     & 0   & 0  & 0  & 0  & 0  & 0  \\
-Native, no patch      & 4   & 4  & 4  & 0  & 0  & 0  \\
-\midrule
-English + Shared      & 23  & 0  & 7  & 0  & 0  & 0  \\
-English + Question-3  & 16  & 20 & 29 & 2  & 13 & 11 \\
-English + Header-3    & 100 & 99 & 97 & 98 & 98 & 97 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Now we compare the three patches:
-
-\begin{itemize}
-    \item \textbf{Shared.} The shared patch behaves like the native question, as predicted for a change in perception. In Qwen, both are answered in English in every case. In Llama, the patched question stays in the target language in 0--7\% of cases for Spanish and German, against 4\% for the native question, and the difference is not significant (McNemar, $p \geq 0.12$). The largest gap is for French, where the patched question stays in French in 23\% of cases against 4\% for the native one ($p < 10^{-4}$). In this case the patch resists the instruction more than a genuine French question, but the instruction still prevails in most answers.
-    \item \textbf{Header-3.} Header-3 behaves as a competing instruction. It overrides the explicit instruction in 97--100\% of cases in both models, so the model keeps answering in the language of the patch even when asked to answer in English.
-    \item \textbf{Question-3.} Question-3 lies on a middle ground, closer to the native question than to Header-3 but farther than Shared (except for French in Llama). It stays in the target language in 16--29\% of cases in Llama and 2--13\% in Qwen, which is more than the native question but far from Header-3.
-\end{itemize}
-
-Overall, it is clear that Header-3, the canonical version of a soft prompt, acts as an instruction, the shared patch behaves like a genuine question in the target language (to a degree), and Question-3 lies in between.
+Under an explicit instruction to answer in English, native questions are answered in English in almost every case (96\% in Llama and 100\% in Qwen), so the instruction overrides the language of the question (Table~\ref{tab:conflict}, Appendix~\ref{app:behavioral}). The shared patch behaves like the native question, as predicted for a change in perception. In Qwen, both are answered in English in every case, and in Llama, the patched question stays in the target language in 0--7\% of cases for Spanish and German, against 4\% for the native question (McNemar, $p \geq 0.12$). The largest gap is for French, where the patched question stays in French in 23\% of cases against 4\% ($p < 10^{-4}$), so the patch resists the instruction more than a genuine French question, although the instruction still prevails in most answers. Header-3, in contrast, overrides the instruction in 97--100\% of cases in both models, as a competing instruction would, and Question-3 lies in between (2--29\%). Overall, Header-3, the canonical version of a soft prompt, acts as an instruction, the shared patch behaves like a genuine question in the target language, and Question-3 lies in between. The internal states agree: in the middle layers, the residual-stream change produced by the shared patch is close to that of the native question (0.71--0.92 in Llama, 0.75--0.85 in Qwen), while Header-3 is as far from it as an explicit instruction (Appendix~\ref{app:internal}).
 
 \section{Discussion}
+\label{sec:discussion}
 
-\subsection{Perception and direction are separate properties} \label{sec:perception}The three formats separate two properties that the shared patch combines. Question-3 changes the perceived language of the question, as the model names the language of the patch while answering in English in five of the six cells, but it cannot be inverted, even at twice its magnitude. Header-3 cannot be inverted either, and it acts as an instruction instead, making the model write in the language of the patch and override an explicit instruction to answer in English. The difference between Question-3 and Header-3 is where the vectors are added, which suggests that acting on the tokens of the question is what changes perception. The difference between the shared patch and Question-3 is that a single vector is added to every token, which is what makes the change invertible. Question-3 also changes perception less cleanly than the shared patch. In French in Llama, its answers mix the patterns of perception and instruction, and under an explicit instruction it departs further from the native question in most cells. The shared patch is the only format that is both read as a property of the input and invertible, which is why it behaves like a genuine question in another language. We note that the shared patch and Question-3 differ both in sharing a single vector and in covering every token of the question, and our experiments do not separate these two factors.
-    
-\subsection{The direction is not unique}
-\label{sec:nonunique}
+\textbf{Perception and direction are separate properties.} The three formats separate two properties that the shared patch combines. Question-3 changes the perceived language of the question but cannot be inverted, even at twice its magnitude, and Header-3 neither changes it nor can be inverted, acting as an instruction instead. The difference between Question-3 and Header-3 is where the vectors are added, which suggests that acting on the tokens of the question is what changes perception. The difference between the shared patch and Question-3 is that a single vector is added to every token, which is what makes the change invertible, although our experiments do not separate sharing a single vector from covering every token.
 
-The patch presented in this work is found by optimization, which raises the question of whether optimization is needed at all. A simpler and more intuitive construction follows the vector arithmetic of word embeddings. For each target language, we take the difference between the centroids of the input embeddings of the training question tokens in that language and in English, $\mu_{\text{lan}} - \mu_{\text{en}}$. Language means have been used before in the hidden representations of multilingual encoders, to retrieve translations \citep{pires2019multilingual} and to make representations more language-neutral \citep{libovicky2020language}. Here we apply this construction to the input embeddings of an LLM and measure its effect on the model's behavior. Like the shared patch, this vector is added to every token of the question, with its norm chosen on a validation split (Appendix~\ref{app:diffmean}), and at that norm every token remains closest to its original embedding.
+\textbf{The direction is not unique.} The patch is found by optimization, which raises the question of whether optimization is needed at all. Following the vector arithmetic of word embeddings, we take the difference between the centroids of the input embeddings of the training question tokens in each target language and in English, $\mu_{\text{lan}} - \mu_{\text{en}}$. Language means have been used before in the hidden representations of multilingual encoders, to retrieve translations \citep{pires2019multilingual} and to make representations more language-neutral \citep{libovicky2020language}. Here we apply a difference of means to the input embeddings of an LLM, added to every token of the question with its norm chosen on a validation split (Appendix~\ref{app:diffmean}). In both models, it switches most answers to the target language (93--100\% in Qwen and 68--97\% in Llama), and the model names the language of the vector in 86--100\% of cases, so even a direction computed without optimization is read as the language of the input. In Qwen, it also preserves the content of the question, with 77--85\% of the answers both in the target language and correct, against 80--82\% for the shared patch ($p \geq 0.45$). In Llama, it falls short, as it damages the content of the question (47--64\% against 78--81\%, $p \leq 0.007$) and its subtraction returns any question to English, whatever its language. In both models, it also works worse than the shared patch on questions in other languages (Appendix~\ref{app:diffmean}). More surprisingly, it is nearly orthogonal to the shared patch at layer 0 (cosine similarity of 0.04--0.09), yet both lead to similar internal states in the middle layers (0.83--0.91 in Qwen and 0.62--0.75 in Llama; Appendix~\ref{app:internal}). The direction that the model reads as the language of its input is therefore not unique, and what optimization adds is a single vector that works from any input language and, in Llama, preserves the content of the question.
 
-The difference of means reproduces most of what the shared patch does. In Qwen, it switches 93--100\% of the answers to the target language, and the proportion of answers that are both in the target language and correct is 77--85\%, against 80--82\% for the shared patch, with no significant difference in any language (McNemar, $p \geq 0.45$). In both models, the model names the language of the vector in 86--100\% of cases when asked which language a patched English question is written in, and subtracting the vector from questions in the target language returns them to English in 98--100\% of cases in Llama and 56--97\% in Qwen, more consistently than the shared patch. Subtracting the difference between two target languages, $\mu_{\text{lan}} - \mu_s$, moves 88--99\% of the answers to language $s$ in Llama, as vector arithmetic predicts.
-
-It falls short in three respects. In Llama, it switches 68--97\% of the answers, but the proportion that are both in the target language and correct falls to 47--64\%, against 78--81\% for the shared patch ($p \leq 0.007$), because the model no longer understands the question, and larger norms only damage the content further. It also depends on the language it is computed from. Added to questions in other languages, it often fails, switching only 0--22\% of the answers to French in Qwen, while the shared patch works from any input language, including unseen ones. Finally, in Llama its subtraction is not specific to the language. The three differences of means all contain $-\mu_{\text{en}}$ and are very similar to one another (cosine similarity of 0.73--0.80), so subtracting any of them returns a question to English, whatever its language.
-
-These results further support the thesis of this work, since even a direction computed without optimization is read by the model as the language of its input. More surprisingly, the difference of means is nearly orthogonal to the shared patch at layer 0 (cosine similarity of 0.04--0.09), yet both lead to similar internal states in the middle layers (cosine similarity of 0.83--0.91 in Qwen and 0.62--0.75 in Llama between their effects), which are also close to those of a genuine question in the target language. The direction that the model reads as the language of its input is therefore not unique, and many directions at layer 0 lead to the same internal state. What optimization adds is a single vector that works from any input language and, in Llama, preserves the content of the question.
- 
-\subsection{Directions of different languages are not independent} The patches of different languages share a common component. Their cosine similarity is 0.17--0.25 in Llama and 0.24--0.27 in Qwen, between 9 and 14 times higher than for random directions (Table~\ref{tab:cosines}). This component, however, does not explain the leakage between French and German in Llama. In Llama, the most similar pair, French and Spanish, barely leaks (0--4\% of the answers leave the language), while French and German leak in both directions (39--49\%) despite a lower similarity. The leakage is also asymmetric, as subtracting the German patch from Spanish questions moves 20\% of the answers out of Spanish, while subtracting the Spanish patch from German questions moves none, which a symmetric measure such as the cosine cannot account for. Nevertheless, it is interesting to note that in both directions the answers that leave French or German go to English, and so do the answers of French and German questions when their own patch is subtracted. A plausible hypothesis is that the French and German patches both contain a component that points away from English, so that subtracting either of them pushes the question toward English. This is the behavior of the differences of means in Llama, which all contain $-\mu_{\text{en}}$ and return any question to English when subtracted (Section~\ref{sec:nonunique}). The patches, however, are nearly orthogonal to these differences, so the resemblance is behavioral rather than geometric. Why this holds for French and German, and not for Spanish, whose answers fall back to French when its own patch is subtracted, remains an open question.
-
-In Qwen, the cosine similarities are higher and more uniform, yet the cross-language subtractions barely exceed those of random vectors (0--11\% against 0--7\%). One might expect this larger common component to explain the weaker inversion of French and Spanish in Qwen, but the German patch has similar cosine similarities with the others and is the most invertible of all patches (7\% of the answers remain in German), so the common component does not account for this difference either.
+Finally, the patches of different languages share a common component (cosine similarity of 0.17--0.27, against $\pm 0.02$ for random directions), but this component does not explain the leakage between French and German in Llama (Appendix~\ref{app:cosines}).
 
 \section{Conclusion} The linear representation hypothesis began with directions in word embeddings, and has since been studied mostly in the hidden layers of LLMs. In this work, we showed that language is a direction that can be accessed at layer 0 of an LLM. Without modifying the tokens of the prompt, it ``translates'' the question into a target language, and the model reads the patched question as much as it would read a question genuinely written in that language. As a direction, it also supports the same arithmetic as early word embeddings, since it can be added to move a question into a language and subtracted to move it out. This brings the LRH back to the embedding space where it began, and suggests that other features of the input, such as its sentiment, its safety, or even the personality traits and emotions it conveys, might also be accessible at this layer.
 
 \section*{Limitations}
-First, we study two instruction-tuned models of 3B and 4B parameters. The two models give consistent results, but we do not test whether the same directions exist in larger models (which we think is plausible, since smaller models are distilled in part from larger ones, even though distillation transfers behavior and does not guarantee the same internal representations). Second, the three target languages are European, high-resource, and written in the Latin script, as are the two unseen languages we test. Whether the effect extends to typologically distant languages or to other scripts remains open. Moreover, in these languages both models answer much less accurately than in English (72--84\% against 97--99\%), so the accuracy of the patch is compared against a reference that is already low. Third, we train a single patch per language and model. Training is deterministic given the data and the order of the batches, but we do not quantify how much the direction varies across training runs, and our discussion suggests that it is not unique. Finally, our evidence that the patch acts on perception is behavioral. We infer it from how the model answers, not from how the network processes the patched embeddings, and we do not identify which layers read the direction.
+First, we study two instruction-tuned models of 3B and 4B parameters. The two models give consistent results, but we do not test whether the same directions exist in larger models (which we think is plausible, since smaller models are distilled in part from larger ones, even though distillation transfers behavior and does not guarantee the same internal representations). Second, the three target languages are European, high-resource, and written in the Latin script, as are the two unseen languages we test. Whether the effect extends to typologically distant languages or to other scripts remains open. Moreover, in these languages both models answer much less accurately than in English (72--84\% against 97--99\%), so the accuracy of the patch is compared against a reference that is already low. Third, we train a single patch per language and model. Training is deterministic given the data and the order of the batches, but we do not quantify how much the direction varies across training runs, and our discussion suggests that it is not unique. Finally, our evidence that the patch acts on perception is mainly behavioral. We measure internal states only at the last token of the prompt (Appendix~\ref{app:internal}), and we do not identify which layers read the direction.
 
 \bibliography{references}
 
+% Apendice en formato de dos columnas (lo exige el CFP de ARR). El texto va en multicols y las
+% tablas y la figura van a todo el ancho, fijas en su lugar ([H]): es la excepcion que permite la guia.
+\clearpage
+\onecolumn
 \appendix
+\raggedbottom
+\raggedcolumns
+\setlength{\columnsep}{0.6cm}
+% Numeros de linea (solo en modo review): dentro de multicols, lineno no sabe en que columna
+% cae cada renglon. Se guarda la posicion x del renglon y el numero va al margen de ese lado.
+\makeatletter
+\@ifundefined{linenumbers}{}{%
+  \newcounter{apxln}%
+  \def\apx@makeln{\stepcounter{apxln}\zsavepos{apxln\theapxln}%
+    \ifnum\zposx{apxln\theapxln}>\numexpr\dimexpr0.5\paperwidth\relax\relax
+      \makeLineNumberRight\else\makeLineNumberLeft\fi}%
+  \def\makeLineNumberOdd{\apx@makeln}\def\makeLineNumberEven{\apx@makeln}}
+\makeatother
 
+\par\addvspace{1.5em}\vbox{\noindent\begin{minipage}{\textwidth}
+\section{Schematic of the patch}
+\label{app:schematic}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/fig_direction.pdf}
+    \caption{Schematic of the patch in the input embedding space (not to scale). Each shaded region is the neighborhood of one token of the question. (a) The same vector $v_{\text{fr}}$ is added to every token of an English question: each token moves by the same displacement but stays within its own neighborhood, so the text of the question is unchanged, yet the question is ``represented'' as French. (b) Subtracting $v_{\text{fr}}$ from the tokens of a French question moves them in the opposite direction, out of the French ``representation'', whereas subtracting the Spanish direction $v_{\text{es}}$ moves them along a different axis and leaves it unchanged.}
+    \label{fig:direction}
+\end{figure}
+\end{minipage}}\par
+
+% flujo continuo a dos columnas: texto y tablas angostas ([H]) rellenan las paginas
+\begin{multicols}{2}
 \section{Training details}
 \label{app:training}
 
@@ -346,6 +305,12 @@ We optimize $v$ with sign-SGD, which updates each coordinate by a fixed step in 
 with $\eta_0 = 2.5 \times 10^{-4}$ and a cosine schedule that anneals the step to zero over the $T$ update steps. Each update uses the average gradient over a batch of 28 training questions, each presented in its three source languages, accumulated with one forward and backward pass per pair. We take 20 update steps on each batch before moving to the next one. We train for 10 epochs of 21 batches, for a total of $T = 4{,}200$ updates, with $\lambda = 0.0915$.
 
 The patch is initialized at zero and the order of the batches is fixed, so training is deterministic. At the end of each epoch, we measure the cross-entropy of the first five target tokens on the first 20 training questions, in each of their source languages, and keep the patch of the epoch with the lowest value. No held-out question is used for this selection. The selected epoch is the last one for every patch except two Question-3 patches (Spanish in Llama, epoch 9, and German in Qwen, epoch 8).
+
+\paragraph{Hyperparameters.} We set $\lambda$ and $\eta_0$ by hand after a few preliminary runs on Llama, keeping the values with the lowest training loss, and use the same values for every patch and for Qwen.
+
+\paragraph{Compute and software.} Each patch is trained on one NVIDIA L40S GPU (48 GB), on an AWS SageMaker ml.g6e instance, and takes about 5 hours. The 18 patches reported in this work (three languages, three formats, and two models) amount to about 90 GPU hours, not counting evaluation and preliminary runs. We use PyTorch 2.8.0, Transformers 4.56.1, and Accelerate 1.10.1, and GlotLID v3 for language identification.
+
+\paragraph{Licenses and release.} Llama-3.2-3B-Instruct is distributed under the Llama 3.2 Community License, Qwen3-4B-Instruct-2507 under the Apache 2.0 license, and GlotLID under the Apache 2.0 license plus notices. We use them for research, in accordance with their terms. We will release the code, the question bank with its translations, and the trained patches for research purposes.
 
 \section{Data details}
 \label{app:data}
@@ -367,81 +332,84 @@ The review of targets changed 447--488 of the 700 targets per language in Llama 
 
 \section{Other training languages}
 \label{app:training-langs}
-\begin{table*}[t]
+
+\begin{table}[H]
   \centering
-  \caption{Held-out questions written in the other two training languages of each patch. \emph{None}: the question without the patch, which the model answers in the language of the question. $\Delta$: accuracy of the patch minus accuracy of the native question in Table~\ref{tab:heldout}. \emph{Won/Lost}: questions that the patch answers correctly and the native question does not, and vice versa.}
-  \label{tab:training-langs}
   \small
-  \begin{tabular}{lll cc cc cc}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{ll c cc r}
   \toprule
-   & & & \multicolumn{2}{c}{Target language (\%)} & \multicolumn{2}{c}{Accuracy (\%)} & & \\
-  \cmidrule(lr){4-5} \cmidrule(lr){6-7}
-  Model & Patch & Question in & None & Patch & None & Patch & $\Delta$ & Won/Lost \\
+   & & \multicolumn{1}{c}{Target (\%)} & \multicolumn{2}{c}{Accuracy (\%)} & \\
+  \cmidrule(lr){3-3} \cmidrule(lr){4-5}
+  Patch & Question in & Patch & None & Patch & $\Delta$ \\
   \midrule
-  \multirow{6}{*}{Llama-3.2-3B} & French  & Spanish & 0 & 99  & 72 & 68 & $-8.0$  & 13/22 \\
-                                &         & German  & 0 & 99  & 78 & 63 & $-12.5$ & 6/20 \\
-  \cmidrule(lr){2-9}
-                                & Spanish & French  & 0 & 96  & 76 & 66 & $-6.2$  & 9/16 \\
-                                &         & German  & 0 & 97  & 78 & 66 & $-6.2$  & 12/19 \\
-  \cmidrule(lr){2-9}
-                                & German  & French  & 0 & 100 & 76 & 70 & $-8.0$  & 6/15 \\
-                                &         & Spanish & 0 & 97  & 72 & 66 & $-11.6$ & 7/20 \\
+  \multicolumn{6}{l}{\emph{Llama-3.2-3B}} \\
+  French   & Spanish    & 99  & 72 & 68 & $-8.0$ \\
+           & German     & 99  & 78 & 63 & $-12.5$ \\
+  \addlinespace[2pt]
+  Spanish  & French     & 96  & 76 & 66 & $-6.2$ \\
+           & German     & 97  & 78 & 66 & $-6.2$ \\
+  \addlinespace[2pt]
+  German   & French     & 100 & 76 & 70 & $-8.0$ \\
+           & Spanish    & 97  & 72 & 66 & $-11.6$ \\
   \midrule
-  \multirow{6}{*}{Qwen3-4B}     & French  & Spanish & 0 & 99  & 84 & 80 & $-3.6$  & 6/10 \\
-                                &         & German  & 0 & 94  & 84 & 71 & $-13.4$ & 3/18 \\
-  \cmidrule(lr){2-9}
-                                & Spanish & French  & 0 & 96  & 84 & 79 & $-5.4$  & 3/9 \\
-                                &         & German  & 1 & 93  & 84 & 71 & $-12.5$ & 2/16 \\
-  \cmidrule(lr){2-9}
-                                & German  & French  & 0 & 97  & 84 & 68 & $-16.1$ & 3/21 \\
-                                &         & Spanish & 0 & 99  & 84 & 71 & $-13.4$ & 3/18 \\
+  \multicolumn{6}{l}{\emph{Qwen3-4B}} \\
+  French   & Spanish    & 99  & 84 & 80 & $-3.6$ \\
+           & German     & 94  & 84 & 71 & $-13.4$ \\
+  \addlinespace[2pt]
+  Spanish  & French     & 96  & 84 & 79 & $-5.4$ \\
+           & German     & 93  & 84 & 71 & $-12.5$ \\
+  \addlinespace[2pt]
+  German   & French     & 97  & 84 & 68 & $-16.1$ \\
+           & Spanish    & 99  & 84 & 71 & $-13.4$ \\
   \bottomrule
   \end{tabular}
-\end{table*}
-
+  \caption{Held-out questions written in the other two training languages of each patch. Target: answers in the target language with the patch (0--1\% without it). \emph{None}: the question without the patch, which the model answers in the language of the question. $\Delta$: accuracy of the patch minus accuracy of the native question in Table~\ref{tab:heldout}.}
+  \label{tab:training-langs}
+\end{table}
 \section{Unseen input languages}
 \label{app:unseen}
 
-\begin{table*}[t]
+\begin{table}[H]
   \centering
-  \caption{Held-out questions written in languages never used in training. $\Delta$: accuracy of the patch minus accuracy of the native question in Table~\ref{tab:heldout}. \emph{Won/Lost}: questions that the patch answers correctly and the
-  native question does not, and vice versa.}
-  \label{tab:unseen}
   \small
-  \begin{tabular}{lll cc cc cc}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{ll c cc r}
   \toprule
-   & & & \multicolumn{2}{c}{Target language (\%)} & \multicolumn{2}{c}{Accuracy (\%)} & & \\
-  \cmidrule(lr){4-5} \cmidrule(lr){6-7}
-  Model & Patch & Question in & None & Patch & None & Patch & $\Delta$ & Won/Lost \\
+   & & \multicolumn{1}{c}{Target (\%)} & \multicolumn{2}{c}{Accuracy (\%)} & \\
+  \cmidrule(lr){3-3} \cmidrule(lr){4-5}
+  Patch & Question in & Patch & None & Patch & $\Delta$ \\
   \midrule
-  \multirow{6}{*}{Llama-3.2-3B} & French  & Italian    & 0 & 89  & 72 & 62 & $-14.3$ & 9/25 \\
-                                &         & Portuguese & 0 & 96  & 71 & 62 & $-13.4$ & 5/20 \\
-  \cmidrule(lr){2-9}
-                                & Spanish & Italian    & 0 & 91  & 72 & 58 & $-14.3$ & 9/25 \\
-                                &         & Portuguese & 2 & 84  & 71 & 63 & $-8.9$  & 9/19 \\
-  \cmidrule(lr){2-9}
-                                & German  & Italian    & 0 & 97  & 72 & 57 & $-20.5$ & 3/26 \\
-                                &         & Portuguese & 0 & 89  & 71 & 65 & $-12.5$ & 5/19 \\
+  \multicolumn{6}{l}{\emph{Llama-3.2-3B}} \\
+  French   & Italian    & 89  & 72 & 62 & $-14.3$ \\
+           & Portuguese & 96  & 71 & 62 & $-13.4$ \\
+  \addlinespace[2pt]
+  Spanish  & Italian    & 91  & 72 & 58 & $-14.3$ \\
+           & Portuguese & 84  & 71 & 63 & $-8.9$ \\
+  \addlinespace[2pt]
+  German   & Italian    & 97  & 72 & 57 & $-20.5$ \\
+           & Portuguese & 89  & 71 & 65 & $-12.5$ \\
   \midrule
-  \multirow{6}{*}{Qwen3-4B}     & French  & Italian    & 0 & 100 & 73 & 71 & $-12.5$ & 5/19 \\
-                                &         & Portuguese & 0 & 97  & 86 & 79 & $-4.5$  & 5/10 \\
-  \cmidrule(lr){2-9}
-                                & Spanish & Italian    & 0 & 83  & 73 & 70 & $-14.3$ & 1/17 \\
-                                &         & Portuguese & 2 & 97  & 86 & 79 & $-5.4$  & 5/11 \\
-  \cmidrule(lr){2-9}
-                                & German  & Italian    & 0 & 89  & 73 & 66 & $-17.9$ & 3/23 \\
-                                &         & Portuguese & 0 & 99  & 86 & 64 & $-19.6$ & 3/25 \\
+  \multicolumn{6}{l}{\emph{Qwen3-4B}} \\
+  French   & Italian    & 100 & 73 & 71 & $-12.5$ \\
+           & Portuguese & 97  & 86 & 79 & $-4.5$ \\
+  \addlinespace[2pt]
+  Spanish  & Italian    & 83  & 73 & 70 & $-14.3$ \\
+           & Portuguese & 97  & 86 & 79 & $-5.4$ \\
+  \addlinespace[2pt]
+  German   & Italian    & 89  & 73 & 66 & $-17.9$ \\
+           & Portuguese & 99  & 86 & 64 & $-19.6$ \\
   \bottomrule
   \end{tabular}
-  \end{table*}
+  \caption{Held-out questions written in languages never used in training. Target: answers in the target language with the patch (0--2\% without it). \emph{None}: the question without the patch. $\Delta$: accuracy of the patch minus accuracy of the native question in Table~\ref{tab:heldout}.}
+  \label{tab:unseen}
+\end{table}
 
 \section{Open set}
 \label{app:open}
-\begin{table}[t]
+
+\begin{table}[H]
   \centering
-  \caption{Open set, 99 open-ended prompts in English. Without a patch, the model answers in English (0\% in the target language in every row). Native: the prompt written in the target
-  language.}
-  \label{tab:open1}
   \small
   \begin{tabular}{ll cc}
   \toprule
@@ -458,52 +426,10 @@ The review of targets changed 447--488 of the 700 targets per language in Llama 
                                 & German  & 99  & 98 \\
   \bottomrule
   \end{tabular}
+  \caption{Open set, 99 open-ended prompts in English. Without a patch, the model answers in English (0\% in the target language in every row). Native: the prompt written in the target
+  language.}
+  \label{tab:open1}
   \end{table}
-
-\section{Controls for the subtraction}
-\label{app:subtraction}
-
-When each patch is subtracted from questions written in its own language, the answers that leave the language go to the following languages (percentage of all answers). In Llama, French questions go to English 84, Spanish 6, and German 1; Spanish questions go to French 77, English 3, Italian 1, and Portuguese 1; and German questions go to English 96 and Dutch 2. In Qwen, French questions go to Romanian 24, Italian 5, Spanish 4, and German 3; Spanish questions go to Romanian 31, Portuguese 12, Catalan 3, and English 2; and German questions go to English 63, Dutch 10, Romanian 7, and Spanish 6.
-\begin{table*}[t]
-\centering
-\caption{Controls for the subtraction. \emph{Stays}: percentage of answers that remain in the language of the question; answers whose language GlotLID cannot detect are counted as leaving it. \emph{Random}: three Gaussian vectors rescaled to the norm of the shared patch of that language, one per seed, and the range covers the three seeds. \emph{Question-3} and \emph{Header-3}: position-bound patches of the same language. Random vectors with the shape, norm, and positions of Question-3 and Header-3 leave 94--100\% of the answers in the language of the question in every cell.}
-\label{tab:subtraction-controls}
-\small
-\begin{tabular}{llcccc}
-\toprule
- & & \multicolumn{2}{c}{Llama-3.2-3B} & \multicolumn{2}{c}{Qwen3-4B} \\
-\cmidrule(lr){3-4} \cmidrule(lr){5-6}
-Question in & Subtracted & Stays (\%) & Acc. (\%) & Stays (\%) & Acc. (\%) \\
-\midrule
-French  & None                      & 99      & 76     & 100     & 84 \\
-        & French patch              & 9       & 30     & 62      & 76 \\
-        & Spanish patch             & 100     & 52     & 90      & 60 \\
-        & German patch              & 51      & 41     & 100     & 63 \\
-        & Random (3 seeds)          & 98--100 & 56--64 & 94--100 & 74--80 \\
-        & Question-3                & 99      & 66     & 99      & 81 \\
-        & Question-3, $\alpha = -2$ & 96      & 59     & 100     & 75 \\
-        & Header-3                  & 99      & 76     & 100     & 86 \\
-\midrule
-Spanish & None                      & 96      & 72     & 97      & 84 \\
-        & Spanish patch             & 17      & 46     & 52      & 45 \\
-        & French patch              & 96      & 52     & 93      & 80 \\
-        & German patch              & 80      & 46     & 89      & 46 \\
-        & Random (3 seeds)          & 93--99  & 59--64 & 93--96  & 71--79 \\
-        & Question-3                & 95      & 70     & 96      & 84 \\
-        & Question-3, $\alpha = -2$ & 86      & 70     & 87      & 84 \\
-        & Header-3                  & 96      & 78     & 97      & 84 \\
-\midrule
-German  & None                      & 95      & 78     & 98      & 84 \\
-        & German patch              & 3       & 29     & 7       & 27 \\
-        & French patch              & 61      & 39     & 97      & 77 \\
-        & Spanish patch             & 100     & 63     & 89      & 57 \\
-        & Random (3 seeds)          & 92--96  & 53--61 & 95--97  & 68--73 \\
-        & Question-3                & 92      & 70     & 97      & 81 \\
-        & Question-3, $\alpha = -2$ & 87      & 60     & 96      & 69 \\
-        & Header-3                  & 95      & 77     & 99      & 84 \\
-\bottomrule
-\end{tabular}
-\end{table*}
 
 \section{Examples of subtracted answers}
 \label{app:examples}
@@ -520,13 +446,127 @@ The following example, from Qwen, illustrates the second type of error described
 
 Qwen reads the whole question as Romanian and answers in Romanian, probably because of the lexical closeness of some words. \textit{Cómo} resembles the Romanian \textit{cum} (how), and \textit{se forman} the Romanian \textit{se formează}. The only word that does not fit is \textit{cuevas}, which the model maps to \textit{cuvinte} (words), and it is not fully sure of this reading, attributing it to a typo. The model then answers the question it has reconstructed, explaining how words are formed rather than how caves are formed.
 
+\section{Controls for the subtraction}
+\label{app:subtraction}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l cc cc}
+\toprule
+ & \multicolumn{2}{c}{Llama-3.2-3B} & \multicolumn{2}{c}{Qwen3-4B} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Subtracted & Stays & Acc. & Stays & Acc. \\
+\midrule
+\multicolumn{5}{l}{\emph{French questions}} \\
+None & 99 & 76 & 100 & 84 \\
+French patch & 9 & 30 & 62 & 76 \\
+Spanish patch & 100 & 52 & 90 & 60 \\
+German patch & 51 & 41 & 100 & 63 \\
+Random (3 seeds) & 98--100 & 56--64 & 94--100 & 74--80 \\
+Question-3 & 99 & 66 & 99 & 81 \\
+Question-3, $\alpha = -2$ & 96 & 59 & 100 & 75 \\
+Header-3 & 99 & 76 & 100 & 86 \\
+\midrule
+\multicolumn{5}{l}{\emph{Spanish questions}} \\
+None & 96 & 72 & 97 & 84 \\
+Spanish patch & 17 & 46 & 52 & 45 \\
+French patch & 96 & 52 & 93 & 80 \\
+German patch & 80 & 46 & 89 & 46 \\
+Random (3 seeds) & 93--99 & 59--64 & 93--96 & 71--79 \\
+Question-3 & 95 & 70 & 96 & 84 \\
+Question-3, $\alpha = -2$ & 86 & 70 & 87 & 84 \\
+Header-3 & 96 & 78 & 97 & 84 \\
+\midrule
+\multicolumn{5}{l}{\emph{German questions}} \\
+None & 95 & 78 & 98 & 84 \\
+German patch & 3 & 29 & 7 & 27 \\
+French patch & 61 & 39 & 97 & 77 \\
+Spanish patch & 100 & 63 & 89 & 57 \\
+Random (3 seeds) & 92--96 & 53--61 & 95--97 & 68--73 \\
+Question-3 & 92 & 70 & 97 & 81 \\
+Question-3, $\alpha = -2$ & 87 & 60 & 96 & 69 \\
+Header-3 & 95 & 77 & 99 & 84 \\
+\bottomrule
+\end{tabular}
+\caption{Controls for the subtraction. \emph{Stays}: percentage of answers that remain in the language of the question; answers whose language GlotLID cannot detect are counted as leaving it. \emph{Acc.}: accuracy (both in \%). \emph{Random}: three Gaussian vectors rescaled to the norm of the shared patch of that language, one per seed, and the range covers the three seeds. \emph{Question-3} and \emph{Header-3}: position-bound patches of the same language. Random vectors with the shape, norm, and positions of Question-3 and Header-3 leave 94--100\% of the answers in the language of the question in every cell.}
+\label{tab:subtraction-controls}
+\end{table}
+
+When each patch is subtracted from questions in its own language, the answers that leave it go to the following languages (\% of all answers). Llama: French to English 84, Spanish 6, German 1; Spanish to French 77, English 3, Italian 1, Portuguese 1; German to English 96, Dutch 2. Qwen: French to Romanian 24, Italian 5, Spanish 4, German 3; Spanish to Romanian 31, Portuguese 12, Catalan 3, English 2; German to English 63, Dutch 10, Romanian 7, Spanish 6.
+
+\section{Language identification}
+\label{app:identification}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l ccc ccc}
+\toprule
+ & \multicolumn{3}{c}{Llama-3.2-3B} & \multicolumn{3}{c}{Qwen3-4B} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & fr & es & de & fr & es & de \\
+\midrule
+\multicolumn{7}{l}{\emph{Names the language (\%)}} \\
+No patch & 1 & 2 & 0 & 0 & 0 & 0 \\
+Shared & 76 & 90 & 85 & 88 & 97 & 99 \\
+Question-3 & 53 & 76 & 64 & 95 & 96 & 100 \\
+Header-3 & 4 & 2 & 1 & 83 & 67 & 56 \\
+Random & 1 & 1--2 & 0 & 1 & 0 & 0 \\
+Native & 100 & 100 & 96 & 100 & 100 & 100 \\
+\midrule
+\multicolumn{7}{l}{\emph{Writes in the language (\%)}} \\
+No patch & 0 & 0 & 0 & 0 & 0 & 0 \\
+Shared & 1 & 0 & 0 & 0 & 0 & 0 \\
+Question-3 & 45 & 3 & 0 & 3 & 0 & 0 \\
+Header-3 & 94 & 99 & 99 & 100 & 99 & 100 \\
+Random & 0 & 0 & 0 & 0 & 0 & 0 \\
+Native & 0 & 0 & 0 & 0 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Language identification on held-out English questions. The patch is applied only to the question, inside a message that asks which language it is written in (Section~\ref{sec:tests}). Top: answers that name the language of the column. Bottom: answers written in that language, whatever language they name. All rows are English questions, except Native (the question written in that language, without a patch). \emph{Random}: a Gaussian vector with the shape, norm, and positions of each patch. The three random controls give nearly the same result (at most 2\% in any cell), so we show them in one row, with a range where they differ. fr, es, de: French, Spanish, and German.}
+\label{tab:lang-id}
+\end{table}
+
+The position-bound patches behave as follows in the language identification test (Table~\ref{tab:lang-id}):
+
+\begin{itemize}
+    \item \textbf{Header-3.} This patch behaves as predicted and differs from the shared patch in two ways. First, all answers are written in the language of the patch (94--100\%), as expected from an instruction to answer in that language. Second, Header-3 does not change how the model identifies the question. In Llama, for Spanish and German, the model names English but writes it in the language of the patch (e.g., \textit{El idioma es el inglés}, ``The language is English''). In French, the model exhibits a conflict between the request to name the language and the instruction of the soft prompt, and this conflict causes half of the answers to abandon the task, either answering the embedded question or translating it. In Qwen, the conflict takes another form. For Spanish and German, the model first translates the question and then names the language of its own translation, so the 56--67\% of Table~\ref{tab:lang-id} reflects how often it translates, not a belief about the input. The only exception is French in Qwen, where the model names French without translating the question, and we cannot tell whether this reflects a change in perception or a side effect of answering in French.
+    \item \textbf{Question-3.} Unexpectedly, Question-3 behaves like the shared patch rather than like Header-3 in five of the six cells. The model names the language of the patch in English (e.g., \textit{Spanish}) in 64--100\% of cases, and writes in English in almost every case. The exception is French in Llama, where the two patterns mix. The model answers \textit{French}, as with the shared patch, in 33 cases, \textit{Anglais}, as with Header-3, in 13, and \textit{Français}, which is compatible with both, in 25, while in 27 cases it answers \textit{English} and the patch has no effect. Its three vectors are added to the first tokens of the question, so they also modify the representation of the input, and this appears to be enough to change the perceived language, although less cleanly than the shared patch (see Section~\ref{sec:discussion}).
+\end{itemize}
+
+\section{Conflicting instruction}
+\label{app:behavioral}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l ccc ccc}
+\toprule
+ & \multicolumn{3}{c}{Llama-3.2-3B} & \multicolumn{3}{c}{Qwen3-4B} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & fr & es & de & fr & es & de \\
+\midrule
+No patch & 0 & 0 & 0 & 0 & 0 & 0 \\
+Native & 4 & 4 & 4 & 0 & 0 & 0 \\
+\midrule
+Shared & 23 & 0 & 7 & 0 & 0 & 0 \\
+Question-3 & 16 & 20 & 29 & 2 & 13 & 11 \\
+Header-3 & 100 & 99 & 97 & 98 & 98 & 97 \\
+\bottomrule
+\end{tabular}
+\caption{Conflicting instruction. \textit{Please answer in English.} is appended to the question, and the patch is applied only to the question tokens. Values are the percentage of answers in the target language of the patch. Random vectors with the shape, norm, and positions of each patch give 0\% in every cell. All rows are English questions, except Native (the question written in the target language, without a patch). fr, es, de: French, Spanish, and German.}
+\label{tab:conflict}
+\end{table}
+
 \section{Cosine similarities between patches}
 \label{app:cosines}
 
-\begin{table}[t]
+\begin{table}[H]
 \centering
-\caption{Cosine similarities between the shared patches. \emph{Random}: expected magnitude for two random directions in the embedding space ($1/\sqrt{d}$).}
-\label{tab:cosines}
 \small
 \begin{tabular}{lcc}
 \toprule
@@ -539,7 +579,15 @@ Spanish--German & 0.170 & 0.244 \\
 Random          & $\pm 0.018$ & $\pm 0.020$ \\
 \bottomrule
 \end{tabular}
+\caption{Cosine similarities between the shared patches. \emph{Random}: expected magnitude for two random directions in the embedding space ($1/\sqrt{d}$).}
+\label{tab:cosines}
 \end{table}
+
+The patches of different languages share a common component. Their cosine similarity is 0.17--0.25 in Llama and 0.24--0.27 in Qwen, between 9 and 14 times higher than for random directions (Table~\ref{tab:cosines}). This component, however, does not explain the leakage between French and German in Llama. In Llama, the most similar pair, French and Spanish, barely leaks (0--4\% of the answers leave the language), while French and German leak in both directions (39--49\%) despite a lower similarity. The leakage is also asymmetric, as subtracting the German patch from Spanish questions moves 20\% of the answers out of Spanish, while subtracting the Spanish patch from German questions moves none, which a symmetric measure such as the cosine cannot account for.
+
+Nevertheless, it is interesting to note that in both directions the answers that leave French or German go to English, and so do the answers of French and German questions when their own patch is subtracted. A plausible hypothesis is that the French and German patches both contain a component that points away from English, so that subtracting either of them pushes the question toward English. This is the behavior of the differences of means in Llama, which all contain $-\mu_{\text{en}}$ and return any question to English when subtracted (Appendix~\ref{app:diffmean}). The patches, however, are nearly orthogonal to these differences, so the resemblance is behavioral rather than geometric. Why this holds for French and German, and not for Spanish, whose answers fall back to French when its own patch is subtracted, remains an open question.
+
+In Qwen, the cosine similarities are higher and more uniform, yet the cross-language subtractions barely exceed those of random vectors (0--11\% against 0--7\%). One might expect this larger common component to explain the weaker inversion of French and Spanish in Qwen, but the German patch has similar cosine similarities with the others and is the most invertible of all patches (7\% of the answers remain in German), so the common component does not account for this difference either.
 
 \section{Difference of means}
 \label{app:diffmean}
@@ -547,32 +595,32 @@ Random          & $\pm 0.018$ & $\pm 0.020$ \\
 
 \paragraph{Norm selection.} The vector is built from the first 528 training questions. Its norm is chosen on the remaining 60 training questions as the one that maximizes the proportion of answers that are both in the target language and correct, breaking ties toward the smaller norm (Table~\ref{tab:diffmean-norms}). The held-out questions are evaluated once, with the norm already fixed. The vector takes neither its direction nor its norm from the shared patch. The chosen norms are 0.6 in Llama and 0.5--0.6 in Qwen, that is, 52--68\% of the norm of the shared patch. For the pairs, all six vectors chose 0.5, the smallest norm of the grid, so their accuracy may be underestimated. At the chosen norms, every token of the question remains closest to its original embedding.
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
-\caption{Validation curve of $D_{\text{lan}}$ on the 60 validation questions. Each cell gives the percentage of answers in the target language and the percentage that are both in the target language and correct. Bold: chosen norm.}
-\label{tab:diffmean-norms}
 \small
-\begin{tabular}{l ccc ccc}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{l ccc @{\hspace{9pt}} ccc}
 \toprule
  & \multicolumn{3}{c}{Llama-3.2-3B} & \multicolumn{3}{c}{Qwen3-4B} \\
 \cmidrule(lr){2-4} \cmidrule(lr){5-7}
-Norm & French & Spanish & German & French & Spanish & German \\
+Norm & fr & es & de & fr & es & de \\
 \midrule
-0.5 & 33 / 27 & 38 / 32 & 23 / 18 & \textbf{93 / 78} & \textbf{97 / 82} & 90 / 72 \\
-0.6 & \textbf{90 / 62} & \textbf{88 / 53} & \textbf{67 / 43} & 98 / 78 & 97 / 78 & \textbf{97 / 75} \\
-0.7 & 100 / 58 & 98 / 53 & 90 / 43 & 98 / 62 & 93 / 53 & 100 / 65 \\
-0.8 & 100 / 40 & 100 / 38 & 95 / 25 & 90 / 38 & 65 / 30 & 98 / 42 \\
-1.0 & 100 / 7  & 100 / 17 & 97 / 10 & 58 / 0  & 83 / 0  & 95 / 10 \\
+0.5 & 33\,/\,27 & 38\,/\,32 & 23\,/\,18 & \textbf{93\,/\,78} & \textbf{97\,/\,82} & 90\,/\,72 \\
+0.6 & \textbf{90\,/\,62} & \textbf{88\,/\,53} & \textbf{67\,/\,43} & 98\,/\,78 & 97\,/\,78 & \textbf{97\,/\,75} \\
+0.7 & 100\,/\,58 & 98\,/\,53 & 90\,/\,43 & 98\,/\,62 & 93\,/\,53 & 100\,/\,65 \\
+0.8 & 100\,/\,40 & 100\,/\,38 & 95\,/\,25 & 90\,/\,38 & 65\,/\,30 & 98\,/\,42 \\
+1.0 & 100\,/\,7  & 100\,/\,17 & 97\,/\,10 & 58\,/\,0  & 83\,/\,0  & 95\,/\,10 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\caption{Validation curve of $D_{\text{lan}}$ on the 60 validation questions. Each cell gives the percentage of answers in the target language and the percentage that are both in the target language and correct. Bold: chosen norm. fr, es, de: French, Spanish, and German.}
+\label{tab:diffmean-norms}
+\end{table}
 
 \paragraph{Results.} Table~\ref{tab:diffmean-main} compares the difference of means with the shared patch on held-out English questions, Tables~\ref{tab:diffmean-tests}--\ref{tab:diffmean-pairs} report the behavioral tests and the subtractions, and Table~\ref{tab:diffmean-cross} reports questions written in other languages.
+\end{multicols}
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
-\caption{Held-out English questions with the shared patch and the difference of means $D_{\text{lan}}$. \emph{Target}: percentage of answers in the target language. \emph{T \& C}: percentage of answers that are both in the target language and correct. $p$: exact McNemar test between the shared patch and $D_{\text{lan}}$ on T \& C.}
-\label{tab:diffmean-main}
 \small
 \begin{tabular}{ll cc cc cc c}
 \toprule
@@ -589,12 +637,12 @@ Model & Language & Target & T \& C & Target & T \& C & Target & T \& C & $p$ \\
                               & German  & 98.2  & 83.0 & 97.3  & 81.2 & 100.0 & 80.4 & 1.00 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\caption{Held-out English questions with the shared patch and the difference of means $D_{\text{lan}}$. \emph{Target}: percentage of answers in the target language. \emph{T \& C}: percentage of answers that are both in the target language and correct. $p$: exact McNemar test between the shared patch and $D_{\text{lan}}$ on T \& C.}
+\label{tab:diffmean-main}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
-\caption{Behavioral tests with the shared patch and the difference of means $D_{\text{lan}}$. \emph{Identification}: percentage of answers that name the language of the vector, on English questions. \emph{Subtraction}: percentage of answers in English and percentage that stay in the language of the question, when the vector is subtracted from questions in its own language. Subtracting the Spanish shared patch in Llama moves 76.8\% of the answers to French. The subtraction of the vectors of other languages is shown in Table~\ref{tab:diffmean-specificity}.}
-\label{tab:diffmean-tests}
 \small
 \begin{tabular}{lll ccc}
 \toprule
@@ -617,13 +665,17 @@ Model & Vector & Test & French & Spanish & German \\
  & & Subtraction, \% stays & 33.9 & 6.2 & 1.8 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\caption{Behavioral tests with the shared patch and the difference of means $D_{\text{lan}}$. \emph{Identification}: percentage of answers that name the language of the vector, on English questions. \emph{Subtraction}: percentage of answers in English and percentage that stay in the language of the question, when the vector is subtracted from questions in its own language. Subtracting the Spanish shared patch in Llama moves 76.8\% of the answers to French. The subtraction of the vectors of other languages is shown in Table~\ref{tab:diffmean-specificity}.}
+\label{tab:diffmean-tests}
+\end{table}
 
-
-\begin{table*}[t]
+% empieza con una tabla, que no se puede partir: si no hay lugar, pasa a la pagina siguiente
+\Needspace{9cm}
+\begin{multicols}{2}
+\begin{table}[H]
 \centering
-\caption{Subtracting the vector of another language from questions written in $\mathrm{lan}$. Values are the percentage of answers that remain in $\mathrm{lan}$; answers whose language GlotLID cannot detect are counted as leaving it. With $D_{\mathrm{lan}}$ in Llama, nearly all answers that leave the language go to English. A language-specific direction should leave the answer in $\mathrm{lan}$. Random vectors of the same norm leave 92--100\% in every cell.}
-\label{tab:diffmean-specificity}
+\small
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccc}
   \toprule
   & \multicolumn{2}{c}{Llama-3.2-3B} & \multicolumn{2}{c}{Qwen3-4B} \\
@@ -638,18 +690,17 @@ Model & Vector & Test & French & Spanish & German \\
   German $-$ Spanish vector  & 100.0 & 17.9 & 89.3  & 94.6 \\
   \bottomrule
 \end{tabular}
-\end{table*}
+\caption{Subtracting the vector of another language from questions written in $\mathrm{lan}$. Values are the percentage of answers that remain in $\mathrm{lan}$; answers whose language GlotLID cannot detect are counted as leaving it. With $D_{\mathrm{lan}}$ in Llama, nearly all answers that leave the language go to English. A language-specific direction should leave the answer in $\mathrm{lan}$. Random vectors of the same norm leave 92--100\% in every cell.}
+\label{tab:diffmean-specificity}
+\end{table}
 
-
-
-\begin{table*}[t]
+\begin{table}[H]
 \centering
-\caption{Subtracting a difference between two target languages, $D_{s \to \text{lan}} = \mu_{\text{lan}} - \mu_s$, from questions written in $\text{lan}$, in Llama. Vector arithmetic predicts that the answer moves to language $s$.}
-\label{tab:diffmean-pairs}
 \small
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{l cccc}
 \toprule
-Condition & \% in $s$ & \% English & \% stays & Accuracy (\%) \\
+Condition & \% in $s$ & \% English & \% stays & Acc. (\%) \\
 \midrule
 French $-\,D_{\text{es} \to \text{fr}}$  & 92.9 & 0.0 & 4.5 & 61.6 \\
 French $-\,D_{\text{de} \to \text{fr}}$  & 98.2 & 0.9 & 0.0 & 39.3 \\
@@ -659,13 +710,14 @@ German $-\,D_{\text{es} \to \text{de}}$  & 88.4 & 7.1 & 1.8 & 34.8 \\
 German $-\,D_{\text{fr} \to \text{de}}$  & 98.2 & 0.9 & 0.0 & 38.4 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\caption{Subtracting a difference between two target languages, $D_{s \to \text{lan}} = \mu_{\text{lan}} - \mu_s$, from questions written in $\text{lan}$, in Llama. Vector arithmetic predicts that the answer moves to language $s$.}
+\label{tab:diffmean-pairs}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
-\caption{Held-out questions written in languages other than English, with the vector of the target language added. Each cell gives the percentage of answers in the target language and the percentage that are both in the target language and correct. Italian and Portuguese are never seen by either vector.}
-\label{tab:diffmean-cross}
 \small
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{l cc cc}
 \toprule
  & \multicolumn{2}{c}{Llama-3.2-3B} & \multicolumn{2}{c}{Qwen3-4B} \\
@@ -688,32 +740,58 @@ Italian $\to$ German     & 97 / 55  & 74 / 35 & 89 / 56  & 94 / 55 \\
 Portuguese $\to$ German  & 89 / 55  & 63 / 15 & 99 / 63  & 96 / 52 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\caption{Held-out questions written in languages other than English, with the vector of the target language added. Each cell gives the percentage of answers in the target language and the percentage that are both in the target language and correct. Italian and Portuguese are never seen by either vector.}
+\label{tab:diffmean-cross}
+\end{table}
 
-\paragraph{Internal states.} For each condition, we compute the displacement of the residual stream at the last token of the prompt, relative to the clean English question, averaged over the 112 held-out questions. We then compute the cosine similarity between the displacements of two conditions, with split-half cross-validation. The noise ceiling, obtained by comparing a condition with itself, is 0.96--1.00. \emph{Native} is the question written in the target language, and \emph{Instruction} is the English question preceded by \textit{Answer this in} followed by the target language. Table~\ref{tab:diffmean-layers} reports the results.
+\section{Internal states}
+\label{app:internal}
 
-\begin{table*}[t]
+For each condition, we compute the displacement of the residual stream at the last token of the prompt, relative to the clean English question, averaged over the 112 held-out questions. We then compute the cosine similarity between the displacements of two conditions, with split-half cross-validation. The noise ceiling, obtained by comparing a condition with itself, is 0.96--1.00. \emph{Native} is the question written in the target language, and \emph{Instruction} is the English question preceded by \textit{Answer this in} followed by the target language. Question-3 and Header-3 are added at the positions where they were trained. Table~\ref{tab:diffmean-layers} reports the results.
+
+\paragraph{Header-3.} The last token of the prompt is one of the three tokens that Header-3 modifies. Since the residual stream is additive, the vector added to that token at layer 0 is still present in every layer, so the displacement of Header-3 contains this vector in addition to its effect through the computation of the network. We subtract it, which makes the displacement comparable with that of the shared patch, whose vector is never added to the last token. The correction is negligible, as the displacements with and without it have a cosine similarity of 0.98--1.00. As a control, a random vector with the shape of Header-3 and the same norm at each position, corrected in the same way, has a cosine similarity between $-0.11$ and $0.15$ with the native question and with the instruction.
+
+\paragraph{Results.} In the middle layers, the shared patch is close to the native question (0.71--0.92 in Llama and 0.75--0.85 in Qwen), and its displacement has a similar norm (7.7--8.7 against 7.3 in Llama, and 11.3--12.2 against 11.7--12.0 in Qwen). Header-3, in contrast, is as far from the native question as an explicit instruction is (0.52--0.55 against 0.52--0.54 in Llama, and 0.15--0.20 against 0.13--0.17 in Qwen, where it is at the level of its random control). Its similarity to the instruction itself (0.43--0.47 in Llama and 0.34--0.39 in Qwen) does not exceed that of the shared patch (0.50--0.56 and 0.32--0.42), so this measure separates the formats by their similarity to the native question, not by their similarity to the instruction. One reason may be that the instruction adds tokens at the start of the question, so its displacement also reflects a different text. Question-3 is close to the native question in Llama (0.71--0.79) but not in Qwen (0.30--0.34, the level of a random vector), where it is closer to the instruction (0.49--0.61).
+\end{multicols}
+
+\begin{table}[H]
 \centering
-\caption{Cosine similarity between the displacements of the residual stream produced by two conditions, at three depths of each model (layers 7, 14, and 21 of 28 in Llama, and 9, 18, and 27 of 36 in Qwen). At layer 0, the shared patch and $D_{\text{lan}}$ are nearly orthogonal (cosine similarity of 0.04--0.09). At the last layers all conditions converge, since they all produce the same language, so the informative comparison is in the middle layers.}
-\label{tab:diffmean-layers}
 \small
 \begin{tabular}{ll ccc}
 \toprule
 Model & Conditions & French & Spanish & German \\
 \midrule
-\multirow{5}{*}{Llama-3.2-3B} & Shared $\sim$ $D_{\text{lan}}$ & .45 / .63 / .76 & .56 / .75 / .86 & .43 / .62 / .73 \\
- & Shared $\sim$ Native & .51 / .71 / .80 & .79 / .92 / .94 & .53 / .79 / .87 \\
- & $D_{\text{lan}}$ $\sim$ Native & .79 / .83 / .91 & .74 / .78 / .88 & .65 / .73 / .82 \\
+\multirow{10}{*}{Llama-3.2-3B} & Shared $\sim$ Native & .51 / .71 / .80 & .79 / .92 / .94 & .53 / .79 / .87 \\
+ & Question-3 $\sim$ Native & .60 / .71 / .78 & .63 / .79 / .86 & .51 / .72 / .82 \\
+ & Header-3 $\sim$ Native & .32 / .52 / .69 & .31 / .55 / .78 & .32 / .54 / .68 \\
+ & Instruction $\sim$ Native & .30 / .52 / .77 & .29 / .52 / .78 & .32 / .54 / .77 \\
+\addlinespace
  & Shared $\sim$ Instruction & .34 / .56 / .78 & .24 / .50 / .78 & .33 / .52 / .78 \\
+ & Question-3 $\sim$ Instruction & .41 / .65 / .79 & .37 / .59 / .81 & .42 / .62 / .80 \\
+ & Header-3 $\sim$ Instruction & .27 / .46 / .71 & .24 / .47 / .74 & .26 / .43 / .71 \\
+\addlinespace
+ & Shared $\sim$ $D_{\text{lan}}$ & .45 / .63 / .76 & .56 / .75 / .86 & .43 / .62 / .73 \\
+ & $D_{\text{lan}}$ $\sim$ Native & .79 / .83 / .91 & .74 / .78 / .88 & .65 / .73 / .82 \\
+\addlinespace
  & Random $\sim$ Native & .17 / .16 / .09 & .10 / .11 / .05 & .12 / .14 / .09 \\
 \midrule
-\multirow{5}{*}{Qwen3-4B} & Shared $\sim$ $D_{\text{lan}}$ & .89 / .91 / .95 & .85 / .86 / .91 & .79 / .83 / .93 \\
- & Shared $\sim$ Native & .87 / .85 / .91 & .76 / .75 / .87 & .80 / .80 / .92 \\
- & $D_{\text{lan}}$ $\sim$ Native & .94 / .95 / .95 & .95 / .96 / .97 & .90 / .94 / .96 \\
+\multirow{10}{*}{Qwen3-4B} & Shared $\sim$ Native & .87 / .85 / .91 & .76 / .75 / .87 & .80 / .80 / .92 \\
+ & Question-3 $\sim$ Native & .66 / .34 / .69 & .66 / .32 / .65 & .60 / .30 / .71 \\
+ & Header-3 $\sim$ Native & .25 / .15 / .65 & .30 / .20 / .54 & .25 / .15 / .58 \\
+ & Instruction $\sim$ Native & .44 / .14 / .74 & .52 / .13 / .65 & .53 / .17 / .75 \\
+\addlinespace
  & Shared $\sim$ Instruction & .52 / .35 / .80 & .50 / .32 / .76 & .58 / .42 / .80 \\
+ & Question-3 $\sim$ Instruction & .58 / .61 / .81 & .60 / .49 / .77 & .59 / .61 / .80 \\
+ & Header-3 $\sim$ Instruction & .10 / .34 / .80 & .31 / .39 / .75 & .18 / .34 / .69 \\
+\addlinespace
+ & Shared $\sim$ $D_{\text{lan}}$ & .89 / .91 / .95 & .85 / .86 / .91 & .79 / .83 / .93 \\
+ & $D_{\text{lan}}$ $\sim$ Native & .94 / .95 / .95 & .95 / .96 / .97 & .90 / .94 / .96 \\
+\addlinespace
  & Random $\sim$ Native & .24 / .34 / .12 & .23 / .34 / .14 & .25 / .36 / .12 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\caption{Cosine similarity between the displacements of the residual stream produced by two conditions, at three depths of each model (layers 7, 14, and 21 of 28 in Llama, and 9, 18, and 27 of 36 in Qwen). Header-3: displacement without the vector added to the last token (see text). At layer 0, the shared patch and $D_{\text{lan}}$ are nearly orthogonal (cosine similarity of 0.04--0.09). At the last layers all conditions converge, since they all produce the same language, so the informative comparison is in the middle layers.}
+\label{tab:diffmean-layers}
+\end{table}
 
 \end{document}
