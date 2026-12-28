@@ -3,3 +3,6 @@
 
 # cache de activaciones: ~43 MB por condicion, se regenera con train_act_patch.py
 runs/_act_cache/
+
+# activaciones de probe_idioma.py (varios GB por modelo)
+algebra/runs/probe/*/acts/

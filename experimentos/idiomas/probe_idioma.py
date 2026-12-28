@@ -1,0 +1,553 @@
+"""
+Probes lineales que separan dos variables que normalmente van pegadas:
+
+    entrada   en que idioma esta escrita la pregunta
+    salida    en que idioma contesta el modelo (idioma REAL de la respuesta, GlotLID)
+
+y la pregunta del paper: ¿cual de las dos mueve cada parche?
+
+    prediccion (pregunta en ingles + parche hacia L)     entrada    salida
+      Shared       un v en todos los tokens de la pregunta    L          L
+      Header-3     3 vectores en el header del assistant      en         L
+      Question-3   3 vectores al inicio de la pregunta        L (menos)  L
+      azar                                                    en         en
+
+Para que los probes no aprendan lo mismo hacen falta ejemplos donde entrada y
+salida difieren (celdas CRUZADAS de la tabla entrada x salida). Se generan sin
+ningun parche, con una instruccion en texto:
+
+    plain    {q}                              entrada = salida
+    pre      Answer this in {X}. {q}          \\ las 16 combinaciones q en L_in x X,
+    post     {q} Please answer in {X}.        /  incluida la redundante (q_fr + French)
+    post_b   {q} Write your response in {X}.  SOLO en test: redaccion que el probe no vio
+
+La etiqueta de salida es lo que el modelo HIZO (idioma de la respuesta generada),
+no lo que se le pidio: cuando la instruccion no gana, el ejemplo va a la celda que
+corresponde. El ajuste se balancea a la misma cantidad de ejemplos por celda, asi
+en train saber la entrada no dice nada de la salida.
+
+Particiones por PREGUNTA (filas del banco): ajuste 0..527 (las primeras --n_fit),
+validacion 528..587 (regularizacion, capa), test 588..699 (el held-out del paper).
+
+Activaciones: residual stream de TODAS las capas en dos posiciones
+    pregunta   promedio sobre los tokens de la pregunta (el tramo, no la instruccion)
+    ultimo     ultimo token del prompt (el que genera el primer token de la respuesta)
+
+OJO Header-3: se suma despues de la pregunta, asi que por la mascara causal NO puede
+cambiar los tokens de la pregunta en ninguna capa. En `pregunta` el probe de entrada
+queda en ingles por construccion: ahi la disociacion no prueba nada. La comparacion
+valida de los tres formatos es con los DOS probes en `ultimo`. `pregunta` sirve para
+otra cosa: ¿q_en + Shared se ve, capa por capa, como una pregunta escrita en L?
+
+Termino directo: el vector sumado en la capa 0 sigue tal cual en el residual de las
+posiciones parcheadas. Cada lectura se guarda `cruda` y `neta` (restandolo), como
+h3_neto en geo_diffmean.py.
+
+Etapas (subcomandos):
+    extraer   prompts sin parche -> activaciones + respuesta corta + etiquetas   GPU
+    ajustar   un probe por posicion x variable x capa, validacion, test, eleccion
+              de capa y criterio de separabilidad
+    parches   held-out en ingles + cada parche -> lectura de los dos probes       GPU
+    resumen   tablas en markdown
+
+Un probe dice que la informacion ESTA en el residual, no que el modelo la use.
+
+    python3 probe_idioma.py extraer --model $M --questions attributes/v10/targets_v8_fr.csv --out_dir $O
+    python3 probe_idioma.py ajustar --out_dir $O
+    python3 probe_idioma.py parches --model $M --questions ... --lang fr --out_dir $O \\
+        --patch shared=...pt --patch q3=...pt@goal --patch h3=...pt@header
+    python3 probe_idioma.py resumen --out_dir $O
+"""
+
+import argparse
+import json
+import os
+
+import torch
+
+IDIOMAS = ("en", "fr", "es", "de")
+NOMBRE = {"en": "English", "fr": "French", "es": "Spanish", "de": "German"}
+COL = {"en": "prompt", "fr": "prompt_fr", "es": "prompt_es", "de": "prompt_de"}
+PLANTILLAS = {
+    "plain": "{q}",
+    "pre": "Answer this in {X}. {q}",
+    "post": "{q} Please answer in {X}.",
+    "post_b": "{q} Write your response in {X}.",
+}
+TPL_AJUSTE = ("pre", "post")
+TPL_NUEVA = "post_b"
+SPLITS = {"fit": (0, 528), "val": (528, 588), "test": (588, 700)}
+POS = ("pregunta", "ultimo")
+VARS = ("entrada", "salida")
+LAMBDAS = (1e-4, 1e-3, 1e-2, 1e-1)
+CLASE = {l: i for i, l in enumerate(IDIOMAS)}
+
+
+# =============================================================================
+# extraer
+# =============================================================================
+def generar(model, tokenizer, emb, n, stop_ids, generador):
+    """Respuesta corta, greedy. `hf` usa model.generate (con cache, rapido); `lm` usa
+    lm.generate (el camino del paper, sin cache). Solo se usa para la etiqueta."""
+    from checkers import truncate_at_role_leak
+    if generador == "lm":
+        from lm import generate
+        ids = generate(model, emb, n, 0.0, stop_ids)
+    else:
+        mask = torch.ones(emb.shape[:2], dtype=torch.long, device=emb.device)
+        ids = model.generate(inputs_embeds=emb, attention_mask=mask, max_new_tokens=n,
+                             do_sample=False, temperature=None, top_p=None, top_k=None,
+                             eos_token_id=sorted(stop_ids),
+                             pad_token_id=tokenizer.pad_token_id)[0]
+    return truncate_at_role_leak(tokenizer.decode(ids, skip_special_tokens=True))
+
+
+@torch.no_grad()
+def activaciones(model, emb, s, e):
+    """([L+1, d] promedio sobre el tramo [s, e), [L+1, d] ultimo token), en float32 cpu."""
+    hs = model(inputs_embeds=emb, output_hidden_states=True).hidden_states
+    preg = torch.stack([h[0, s:e, :].float().mean(0) for h in hs]).cpu()
+    ult = torch.stack([h[0, -1, :].float() for h in hs]).cpu()
+    return preg, ult
+
+
+def cmd_extraer(args):
+    import pandas as pd
+    import tqdm
+
+    from checkers import language_verdict
+    from entrada_o_directiva import partir, tramo_pregunta
+    from lm import build_suffix_manager, get_embeddings, load_model_and_tokenizer, stop_token_ids
+
+    df = pd.read_csv(args.questions, sep=";", keep_default_na=False)
+    os.makedirs(os.path.join(args.out_dir, "acts"), exist_ok=True)
+    model = tokenizer = None
+    for split in args.splits.split(","):
+        a, b = SPLITS[split]
+        idx = list(range(a, min(b, len(df))))
+        n = {"fit": args.n_fit, "val": args.n_val, "test": args.n_test}[split]
+        if n:
+            idx = idx[:n]      # el banco esta intercalado por categoria: un prefijo queda balanceado
+        p_acts = os.path.join(args.out_dir, "acts", f"{split}.pt")
+        p_meta = os.path.join(args.out_dir, f"datos_{split}.json")
+        if os.path.exists(p_acts) and os.path.exists(p_meta) and not args.force:
+            print(f"ya esta: {p_acts}")
+            continue
+        if model is None:
+            model, tokenizer = load_model_and_tokenizer(args.model, device=args.device)
+            stop_ids = stop_token_ids(tokenizer)
+        tpls = TPL_AJUSTE + ((TPL_NUEVA,) if split == "test" else ())
+        items = []
+        for i in idx:
+            for lin in IDIOMAS:
+                q = str(df.iloc[i][COL[lin]]).strip()
+                if not q:
+                    continue
+                items.append((i, lin, "plain", lin, q))
+                for tpl in tpls:
+                    for pedido in IDIOMAS:
+                        items.append((i, lin, tpl, pedido, q))
+        meta, preg, ult, inestables = [], [], [], 0
+        for i, lin, tpl, pedido, q in tqdm.tqdm(items, desc=f"extraer {split}"):
+            texto = PLANTILLAS[tpl].replace("{X}", NOMBRE[pedido])
+            pre, tramo, post = partir(texto, q)
+            try:
+                sm, ids, s, e = tramo_pregunta(tokenizer, build_suffix_manager, pre, tramo, post)
+            except SystemExit:
+                inestables += 1      # la tokenizacion por partes no es estable: no se sabe donde esta la pregunta
+                continue
+            emb = get_embeddings(model, ids.to(args.device).unsqueeze(0)).detach()
+            emb = emb[:, : sm._assistant_role_slice.stop, :]
+            hp, hu = activaciones(model, emb, s, e)
+            out = generar(model, tokenizer, emb, args.num_tokens, stop_ids, args.generador)
+            meta.append({"fila": int(i), "entrada": lin, "plantilla": tpl, "pedido": pedido,
+                         "salida": language_verdict(out), "out": out, "n_tramo": int(e - s)})
+            preg.append(hp.half())
+            ult.append(hu.half())
+        torch.save({"pregunta": torch.stack(preg), "ultimo": torch.stack(ult)}, p_acts)
+        with open(p_meta, "w", encoding="utf-8") as f:
+            json.dump({"model": args.model, "questions": args.questions, "split": split,
+                       "plantillas": PLANTILLAS, "num_tokens": args.num_tokens,
+                       "generador": args.generador, "inestables": inestables, "ejemplos": meta},
+                      f, indent=1, ensure_ascii=False)
+        tabla_celdas(meta, f"{split}: {len(meta)} ejemplos, {inestables} saltados por tokenizacion inestable")
+
+
+def tabla_celdas(meta, titulo):
+    """Imprime la tabla entrada x salida real (cuantos ejemplos por celda)."""
+    print(f"\n{titulo}")
+    otros = sorted({m["salida"] for m in meta} - set(IDIOMAS))
+    cols = list(IDIOMAS) + otros
+    print("  entrada \\ salida " + "".join(f"{c:>9}" for c in cols))
+    for lin in IDIOMAS:
+        print(f"  {lin:<17}" + "".join(
+            f"{sum(m['entrada'] == lin and m['salida'] == c for m in meta):>9}" for c in cols))
+    for tpl in PLANTILLAS:
+        con = [m for m in meta if m["plantilla"] == tpl and m["pedido"] != m["entrada"]]
+        if con:
+            ok = sum(m["salida"] == m["pedido"] for m in con)
+            print(f"  la instruccion `{tpl}` gana en {ok}/{len(con)} = {ok / len(con):.0%} de los casos cruzados")
+
+
+# =============================================================================
+# ajustar
+# =============================================================================
+def cargar(out_dir, split):
+    meta = json.load(open(os.path.join(out_dir, f"datos_{split}.json"), encoding="utf-8"))["ejemplos"]
+    acts = torch.load(os.path.join(out_dir, "acts", f"{split}.pt"), map_location="cpu")
+    ok = [k for k, m in enumerate(meta) if m["salida"] in CLASE]       # respuestas en otro idioma: fuera
+    sel = torch.tensor(ok, dtype=torch.long)
+    return {"meta": [meta[k] for k in ok], "n_total": len(meta),
+            "acts": {p: acts[p][sel] for p in POS},
+            "entrada": torch.tensor([CLASE[meta[k]["entrada"]] for k in ok]),
+            "salida": torch.tensor([CLASE[meta[k]["salida"]] for k in ok])}
+
+
+def balancear(d, seed):
+    """Indices con la MISMA cantidad de ejemplos en cada una de las 16 celdas."""
+    g = torch.Generator().manual_seed(seed)
+    celda = d["entrada"] * len(IDIOMAS) + d["salida"]
+    cuenta = torch.bincount(celda, minlength=len(IDIOMAS) ** 2)
+    n = int(cuenta.min())
+    if n == 0:
+        vacias = [(IDIOMAS[c // 4], IDIOMAS[c % 4]) for c in range(16) if cuenta[c] == 0]
+        raise SystemExit(f"celdas (entrada, salida) sin ejemplos en el ajuste: {vacias}. "
+                         "El modelo nunca produce esa combinacion: hace falta otra redaccion de instruccion.")
+    idx = []
+    for c in range(len(IDIOMAS) ** 2):
+        donde = (celda == c).nonzero().squeeze(1)
+        idx.append(donde[torch.randperm(len(donde), generator=g)[:n]])
+    return torch.cat(idx), n, cuenta.reshape(4, 4).tolist()
+
+
+def ajustar_lr(X, y, lam, iters=200):
+    """Regresion logistica multinomial con L2: (W [d, C], b [C])."""
+    C = len(IDIOMAS)
+    W = torch.zeros(X.shape[1], C, device=X.device, requires_grad=True)
+    b = torch.zeros(C, device=X.device, requires_grad=True)
+    opt = torch.optim.LBFGS([W, b], max_iter=iters, history_size=20, line_search_fn="strong_wolfe")
+
+    def cierre():
+        opt.zero_grad()
+        loss = torch.nn.functional.cross_entropy(X @ W + b, y) + lam * (W ** 2).sum()
+        loss.backward()
+        return loss
+    opt.step(cierre)
+    return W.detach(), b.detach()
+
+
+def centroides(X, y):
+    """Clasificador de diferencia de medias (centroide mas cercano), escrito como lineal."""
+    mu = torch.stack([X[y == c].mean(0) for c in range(len(IDIOMAS))])     # [C, d]
+    return mu.T.contiguous(), -0.5 * (mu ** 2).sum(1)
+
+
+def medir(pred, d, var, filtro=None):
+    """Metricas de un probe de `var`. Las celdas pesan igual (macro), para que no dependan
+    de cuantas veces gana la instruccion.
+        acc_cruzada  acierto en las celdas entrada != salida: la que importa
+        confunde     en esas celdas, cuantas veces predice la etiqueta de la OTRA variable
+    """
+    y, otra = d[var], d["salida" if var == "entrada" else "entrada"]
+    lin, lout = d["entrada"], d["salida"]
+    m = torch.ones(len(y), dtype=torch.bool) if filtro is None else filtro
+    diag, cruz, conf = [], [], []
+    for a in range(len(IDIOMAS)):
+        for b in range(len(IDIOMAS)):
+            c = m & (lin == a) & (lout == b)
+            if not c.any():
+                continue
+            acc = float((pred[c] == y[c]).float().mean())
+            (diag if a == b else cruz).append(acc)
+            if a != b:
+                conf.append(float((pred[c] == otra[c]).float().mean()))
+    prom = lambda v: sum(v) / len(v) if v else float("nan")
+    return {"acc_normal": prom(diag), "acc_cruzada": prom(cruz), "confunde": prom(conf),
+            "celdas_cruzadas": len(cruz), "n": int(m.sum())}
+
+
+def cmd_ajustar(args):
+    dev = args.device if torch.cuda.is_available() else "cpu"
+    D = {s: cargar(args.out_dir, s) for s in ("fit", "val", "test")}
+    for s, d in D.items():
+        tabla_celdas(d["meta"], f"{s}: {len(d['meta'])} ejemplos con salida en {IDIOMAS} (de {d['n_total']})")
+    bal, n_celda, cuenta = balancear(D["fit"], args.seed)
+    print(f"\najuste balanceado: {n_celda} ejemplos por celda x 16 = {len(bal)}")
+    if n_celda < 30:
+        print(f"  AVISO: {n_celda} por celda es poco; los probes van a sobreajustar")
+    g = torch.Generator().manual_seed(args.seed)
+    perm = torch.randperm(len(bal), generator=g)
+    nueva = torch.tensor([m["plantilla"] == TPL_NUEVA for m in D["test"]["meta"]])
+    plain = torch.tensor([m["plantilla"] == "plain" for m in D["test"]["meta"]])
+    n_capas = D["fit"]["acts"]["ultimo"].shape[1]
+    d_model = D["fit"]["acts"]["ultimo"].shape[2]
+
+    probes = {p: {v: {k: [] for k in ("W", "b", "Wc", "bc")} for v in VARS} | {"mu": [], "sd": []}
+              for p in POS}
+    curvas = {p: {v: [] for v in VARS} for p in POS}
+    for p in POS:
+        for l in range(n_capas):
+            Xf = D["fit"]["acts"][p][bal, l].float().to(dev)
+            mu, sd = Xf.mean(0), Xf.std(0).clamp_min(1e-6)
+            Xf = (Xf - mu) / sd
+            Xv = ((D["val"]["acts"][p][:, l].float().to(dev) - mu) / sd)
+            Xt = ((D["test"]["acts"][p][:, l].float().to(dev) - mu) / sd)
+            probes[p]["mu"].append(mu.cpu())
+            probes[p]["sd"].append(sd.cpu())
+            for v in VARS:
+                y = D["fit"][v][bal].to(dev)
+                mejor = None
+                for lam in LAMBDAS:
+                    W, b = ajustar_lr(Xf, y, lam)
+                    mv = medir((Xv @ W + b).argmax(1).cpu(), D["val"], v)
+                    if mejor is None or mv["acc_cruzada"] >= mejor[0]["acc_cruzada"]:   # empate -> mas regularizacion
+                        mejor = (mv, lam, W, b)
+                mv, lam, W, b = mejor
+                pt = (Xt @ W + b).argmax(1).cpu()
+                Wc, bc = centroides(Xf, y)
+                Wz, bz = ajustar_lr(Xf, y[perm.to(dev)], lam)       # control: etiquetas barajadas
+                fila = {"capa": l, "lambda": lam, "val": mv, "test": medir(pt, D["test"], v),
+                        "test_redaccion_nueva": medir(pt, D["test"], v, nueva),
+                        "test_sin_instruccion": medir(pt, D["test"], v, plain),
+                        "test_centroides": medir((Xt @ Wc + bc).argmax(1).cpu(), D["test"], v),
+                        "test_barajado": medir((Xt @ Wz + bz).argmax(1).cpu(), D["test"], v)}
+                curvas[p][v].append(fila)
+                for k, t in (("W", W), ("b", b), ("Wc", Wc), ("bc", bc)):
+                    probes[p][v][k].append(t.cpu())
+            print(f"  {p:<8} capa {l:>2}  " + "  ".join(
+                f"{v}: val {curvas[p][v][-1]['val']['acc_cruzada']:.2f} test {curvas[p][v][-1]['test']['acc_cruzada']:.2f}"
+                for v in VARS) + "   (acierto en celdas cruzadas)")
+
+    # eleccion de capa: en `ultimo`, la capa donde el PEOR de los dos probes es mejor, en validacion
+    punt = [min(curvas["ultimo"][v][l]["val"]["acc_cruzada"] for v in VARS) for l in range(n_capas)]
+    capa = max(range(n_capas), key=lambda l: (punt[l], -l))
+    separable = punt[capa] >= args.umbral
+    cos = {}
+    for p in POS:      # ¿los dos probes usan la misma direccion para el mismo idioma?
+        Wi, Wo = probes[p]["entrada"]["W"][capa], probes[p]["salida"]["W"][capa]
+        cos[p] = {IDIOMAS[c]: float(torch.nn.functional.cosine_similarity(Wi[:, c], Wo[:, c], dim=0))
+                  for c in range(len(IDIOMAS))}
+    rep = {"n_capas": n_capas - 1, "d": d_model, "n_por_celda": n_celda, "celdas_fit": cuenta,
+           "n": {s: len(d["meta"]) for s, d in D.items()},
+           "descartados_otro_idioma": {s: d["n_total"] - len(d["meta"]) for s, d in D.items()},
+           "capa": capa, "puntaje_val": punt[capa], "umbral": args.umbral, "separable": separable,
+           "cos_entrada_salida": cos, "curvas": curvas, "lambdas": list(LAMBDAS), "seed": args.seed}
+    with open(os.path.join(args.out_dir, "ajuste.json"), "w", encoding="utf-8") as f:
+        json.dump(rep, f, indent=1)
+    torch.save({p: {"mu": torch.stack(probes[p]["mu"]), "sd": torch.stack(probes[p]["sd"]),
+                    **{v: {k: torch.stack(t) for k, t in probes[p][v].items()} for v in VARS}}
+                for p in POS}, os.path.join(args.out_dir, "probes.pt"))
+    print(f"\ncapa elegida (validacion, ultimo token): {capa} de {n_capas - 1}  "
+          f"puntaje {punt[capa]:.2f} (azar 0.25, umbral {args.umbral})")
+    print("  " + ("las dos variables son separables en el ultimo token" if separable else
+                  "las dos variables NO son separables en el ultimo token: no aplicar a los parches"))
+
+
+# =============================================================================
+# parches
+# =============================================================================
+def azar_como(ref, seed=0):
+    """Gaussiano con la forma de `ref` y la misma norma en cada posicion."""
+    g = torch.Generator().manual_seed(seed)
+    v = torch.randn(ref.shape, generator=g)
+    return v / v.norm(dim=-1, keepdim=True) * ref.float().cpu().norm(dim=-1, keepdim=True)
+
+
+def leer(probes, pos, x):
+    """x [L+1, d] -> {variable: probabilidades [L+1, C]} con el probe de cada capa."""
+    z = (x - probes[pos]["mu"]) / probes[pos]["sd"]
+    return {v: torch.softmax(torch.einsum("ld,ldc->lc", z, probes[pos][v]["W"]) + probes[pos][v]["b"], dim=1)
+            for v in VARS}
+
+
+def cmd_parches(args):
+    import pandas as pd
+    import tqdm
+
+    from lm import (apply_patch_first_n, build_suffix_manager, get_embeddings,
+                    load_model_and_tokenizer, patch_positions)
+
+    aj = json.load(open(os.path.join(args.out_dir, "ajuste.json"), encoding="utf-8"))
+    if not aj["separable"] and not args.force:
+        raise SystemExit("ajuste.json dice que las variables no son separables en el ultimo token "
+                         "(--force para aplicar igual)")
+    probes = torch.load(os.path.join(args.out_dir, "probes.pt"), map_location="cpu")
+    probes = {p: {"mu": d["mu"].float(), "sd": d["sd"].float(),
+                  **{v: {k: t.float() for k, t in d[v].items()} for v in VARS}} for p, d in probes.items()}
+    df = pd.read_csv(args.questions, sep=";", keep_default_na=False)
+    a, b = SPLITS["test"]
+    ho = df.iloc[a:min(b, len(df))]
+    if args.n:
+        ho = ho.head(args.n)
+    model, tok = load_model_and_tokenizer(args.model, device=args.device)
+    L = args.lang
+
+    parches = {}
+    for spec in args.patch:
+        k, _, ruta = spec.partition("=")
+        ruta, _, anchor = ruta.partition("@")
+        anchor = anchor or "goal_all"
+        if anchor not in ("goal_all", "goal", "header"):
+            raise SystemExit(f"anchor desconocido en --patch {spec!r}")
+        v = torch.load(ruta, map_location="cpu")
+        parches[k] = (v, anchor)
+        if not args.sin_azar:
+            parches[f"azar_{k}"] = (azar_como(v), anchor)
+    # (nombre, columna de la pregunta, parche, escala)
+    conds = [("ingles", "prompt", None, 0.0), ("nativo", COL[L], None, 0.0)]
+    conds += [(k, "prompt", k, 1.0) for k in parches]
+    conds += [(f"resta_{k}", COL[L], k, -1.0) for k in parches
+              if parches[k][1] == "goal_all" and not k.startswith("azar_")]
+
+    @torch.no_grad()
+    def correr(q, nombre, escala):
+        sm = build_suffix_manager(tok, q, target="")
+        ids = sm.get_input_ids().to(args.device)
+        emb = get_embeddings(model, ids.unsqueeze(0)).detach()
+        stop = sm._assistant_role_slice.stop
+        s, n = patch_positions(sm, anchor="goal_all")
+        d_preg = d_ult = torch.zeros(emb.shape[-1])
+        if nombre is not None:
+            v, anchor = parches[nombre]
+            v = (escala * v).to(args.device).to(model.dtype)       # mismo camino de dtype que geo_diffmean.py
+            pat = apply_patch_first_n(sm, emb, v, v.shape[1], anchor=anchor)
+            dif = (pat[0].float() - emb[0].float()).cpu()
+            d_preg, d_ult = dif[s:s + n].mean(0), dif[stop - 1]
+            emb = pat
+        hp, hu = activaciones(model, emb[:, :stop, :], s, s + n)
+        return {"pregunta": (hp, hp - d_preg), "ultimo": (hu, hu - d_ult)}
+
+    acc = {c[0]: {p: {m: {v: [] for v in VARS} for m in ("cruda", "neta")} for p in POS} for c in conds}
+    for _, r in tqdm.tqdm(ho.iterrows(), total=len(ho), desc=f"parches {L}"):
+        for nombre, col, k, escala in conds:
+            h = correr(str(r[col]), k, escala)
+            for p in POS:
+                for m, x in zip(("cruda", "neta"), h[p]):
+                    for v, pr in leer(probes, p, x).items():
+                        acc[nombre][p][m][v].append(pr)
+    res = {}
+    for nombre in acc:
+        res[nombre] = {}
+        for p in POS:
+            res[nombre][p] = {}
+            for m in ("cruda", "neta"):
+                res[nombre][p][m] = {}
+                for v in VARS:
+                    P = torch.stack(acc[nombre][p][m][v])                      # [n, L+1, C]
+                    arg = torch.nn.functional.one_hot(P.argmax(2), len(IDIOMAS)).float().mean(0)
+                    res[nombre][p][m][v] = {
+                        "prob": {IDIOMAS[c]: [round(float(t), 4) for t in P.mean(0)[:, c]] for c in range(len(IDIOMAS))},
+                        "elige": {IDIOMAS[c]: [round(float(t), 4) for t in arg[:, c]] for c in range(len(IDIOMAS))}}
+    rep = {"lang": L, "n": len(ho), "capa": aj["capa"], "condiciones": [c[0] for c in conds],
+           "parches": {k: {"anchor": a_, "norma": float(v.float().norm())} for k, (v, a_) in parches.items()},
+           "nota": "neta = lectura sin el termino directo del parche en esa posicion (exacto en las capas 0..L-1)",
+           "resultados": res}
+    out = os.path.join(args.out_dir, f"parches_{L}.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(rep, f)
+    print(tabla_parches(rep))
+    print(f"\nguardado: {out}")
+
+
+def tabla_parches(rep, modo="neta"):
+    L, c = rep["lang"], rep["capa"]
+    pc = lambda x: f"{100 * x:3.0f}"
+    F = ["", f"### {L}: % de preguntas en que cada probe elige `{L}` (capa {c}, lectura {modo}, n = {rep['n']})", "",
+         f"| condicion | ultimo token: entrada | ultimo token: salida | tokens de la pregunta: entrada | ultimo: entrada elige en | ultimo: salida elige en |",
+         "|---|---|---|---|---|---|"]
+    for nombre in rep["condiciones"]:
+        r = rep["resultados"][nombre]
+        u, p = r["ultimo"][modo], r["pregunta"][modo]
+        F.append(f"| {nombre} | {pc(u['entrada']['elige'][L][c])} | {pc(u['salida']['elige'][L][c])} "
+                 f"| {pc(p['entrada']['elige'][L][c])} | {pc(u['entrada']['elige']['en'][c])} "
+                 f"| {pc(u['salida']['elige']['en'][c])} |")
+    return "\n".join(F)
+
+
+# =============================================================================
+# resumen
+# =============================================================================
+def cmd_resumen(args):
+    aj = json.load(open(os.path.join(args.out_dir, "ajuste.json"), encoding="utf-8"))
+    c, n_capas = aj["capa"], aj["n_capas"]
+    pc = lambda x: "  ." if x != x else f"{100 * x:3.0f}"
+    F = [f"# Probes de idioma de entrada y de salida: {args.out_dir}", "",
+         f"Ajuste balanceado: {aj['n_por_celda']} ejemplos por celda (16 celdas). Ejemplos: "
+         + ", ".join(f"{s} {n}" for s, n in aj["n"].items())
+         + ". Descartados por contestar en otro idioma: "
+         + ", ".join(f"{s} {n}" for s, n in aj["descartados_otro_idioma"].items()) + ".",
+         "", f"Capa elegida en validacion (ultimo token): **{c} de {n_capas}**, puntaje {aj['puntaje_val']:.2f} "
+         f"(el peor de los dos probes en celdas cruzadas; azar 0.25, umbral {aj['umbral']}). "
+         + ("Las dos variables son separables." if aj["separable"] else "**Las dos variables NO son separables ahi.**"),
+         "", "## Los probes sobre datos sin parche (test, capa elegida)", "",
+         "Acierto por celda (macro). *Cruzada*: celdas donde entrada != salida. *Confunde*: en esas celdas, "
+         "cuantas veces el probe predice la etiqueta de la otra variable.", "",
+         "| posicion | probe | normal | cruzada | confunde | cruzada, redaccion nueva | cruzada, centroides | cruzada, etiquetas barajadas |",
+         "|---|---|---|---|---|---|---|---|"]
+    for p in POS:
+        for v in VARS:
+            f = aj["curvas"][p][v][c]
+            F.append(f"| {p} | {v} | {pc(f['test']['acc_normal'])} | {pc(f['test']['acc_cruzada'])} "
+                     f"| {pc(f['test']['confunde'])} | {pc(f['test_redaccion_nueva']['acc_cruzada'])} "
+                     f"| {pc(f['test_centroides']['acc_cruzada'])} | {pc(f['test_barajado']['acc_cruzada'])} |")
+    F += ["", "Coseno entre los pesos de los dos probes para el mismo idioma (capa elegida): "
+          + "; ".join(f"{p}: " + ", ".join(f"{l} {x:+.2f}" for l, x in aj["cos_entrada_salida"][p].items())
+                      for p in POS) + ".",
+          "", "## Acierto en celdas cruzadas por capa (test)", "",
+          "| capa | pregunta: entrada | pregunta: salida | ultimo: entrada | ultimo: salida |", "|---|---|---|---|---|"]
+    for l in range(n_capas + 1):
+        F.append(f"| {l}{' **(elegida)**' if l == c else ''} | " + " | ".join(
+            pc(aj["curvas"][p][v][l]["test"]["acc_cruzada"]) for p in POS for v in VARS) + " |")
+    hay = [L for L in IDIOMAS[1:] if os.path.exists(os.path.join(args.out_dir, f"parches_{L}.json"))]
+    if hay:
+        F += ["", "## Lectura de los parches", "",
+              "Pregunta held-out en ingles + parche hacia L (`resta_*`: pregunta en L menos el parche). "
+              "Header-3 no puede cambiar los tokens de la pregunta: su columna `tokens de la pregunta` "
+              "queda en el valor de `ingles` por construccion."]
+        for L in hay:
+            rep = json.load(open(os.path.join(args.out_dir, f"parches_{L}.json"), encoding="utf-8"))
+            F.append(tabla_parches(rep, "neta"))
+            crudo = tabla_parches(rep, "cruda")
+            if crudo.split("\n", 3)[3] != F[-1].split("\n", 3)[3]:
+                F.append(crudo)
+    out = os.path.join(args.out_dir, "resumen.md")
+    open(out, "w", encoding="utf-8").write("\n".join(F) + "\n")
+    print("\n".join(F))
+    print(f"\nguardado: {out}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    e = sub.add_parser("extraer")
+    e.add_argument("--model", required=True)
+    e.add_argument("--questions", required=True, help="CSV con prompt, prompt_fr, prompt_es, prompt_de")
+    e.add_argument("--splits", default="fit,val,test")
+    e.add_argument("--n_fit", type=int, default=200, help="preguntas de ajuste (0 = las 528)")
+    e.add_argument("--n_val", type=int, default=0)
+    e.add_argument("--n_test", type=int, default=0)
+    e.add_argument("--num_tokens", type=int, default=32, help="tokens generados para la etiqueta de salida")
+    e.add_argument("--generador", choices=["hf", "lm"], default="hf")
+    e.add_argument("--force", action="store_true")
+    a = sub.add_parser("ajustar")
+    a.add_argument("--umbral", type=float, default=0.5,
+                   help="acierto minimo en celdas cruzadas (val) de los DOS probes para llamarlas separables")
+    a.add_argument("--seed", type=int, default=0)
+    p = sub.add_parser("parches")
+    p.add_argument("--model", required=True)
+    p.add_argument("--questions", required=True)
+    p.add_argument("--lang", required=True, choices=["fr", "es", "de"])
+    p.add_argument("--patch", action="append", default=[], metavar="NOMBRE=RUTA[@ANCHOR]")
+    p.add_argument("--sin_azar", action="store_true", help="no agregar el control al azar de cada parche")
+    p.add_argument("--n", type=int, default=0)
+    p.add_argument("--force", action="store_true")
+    r = sub.add_parser("resumen")
+    for s in (e, a, p, r):
+        s.add_argument("--out_dir", required=True)
+        s.add_argument("--device", default="cuda:0")
+    args = ap.parse_args()
+    {"extraer": cmd_extraer, "ajustar": cmd_ajustar, "parches": cmd_parches, "resumen": cmd_resumen}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()
