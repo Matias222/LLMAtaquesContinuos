@@ -200,6 +200,7 @@ def cargar(out_dir, split):
     return {"meta": [meta[k] for k in ok], "n_total": len(meta),
             "acts": {p: acts[p][sel] for p in POS},
             "entrada": torch.tensor([CLASE[meta[k]["entrada"]] for k in ok]),
+            "pedido": torch.tensor([CLASE[meta[k]["pedido"]] for k in ok]),
             "salida": torch.tensor([CLASE[meta[k]["salida"]] for k in ok])}
 
 
@@ -266,6 +267,17 @@ def medir(pred, d, var, filtro=None):
             "celdas_cruzadas": len(cruz), "n": int(m.sum())}
 
 
+def medir_perdio(pred, d):
+    """Ejemplos donde la instruccion NO gano (el modelo contesto en un idioma distinto
+    del pedido). Es el diagnostico del probe de salida: si lee la decision, predice el
+    idioma REAL; si lee el nombre del idioma escrito en la instruccion, predice el PEDIDO."""
+    m = d["pedido"] != d["salida"]
+    if not m.any():
+        return {"n": 0, "real": float("nan"), "pedido": float("nan")}
+    return {"n": int(m.sum()), "real": float((pred[m] == d["salida"][m]).float().mean()),
+            "pedido": float((pred[m] == d["pedido"][m]).float().mean())}
+
+
 def cmd_ajustar(args):
     dev = args.device if torch.cuda.is_available() else "cpu"
     D = {s: cargar(args.out_dir, s) for s in ("fit", "val", "test")}
@@ -307,6 +319,8 @@ def cmd_ajustar(args):
                 Wc, bc = centroides(Xf, y)
                 Wz, bz = ajustar_lr(Xf, y[perm.to(dev)], lam)       # control: etiquetas barajadas
                 fila = {"capa": l, "lambda": lam, "val": mv, "test": medir(pt, D["test"], v),
+                        "test_instruccion_perdio": medir_perdio(pt, D["test"]),
+                        "val_instruccion_perdio": medir_perdio((Xv @ W + b).argmax(1).cpu(), D["val"]),
                         "test_redaccion_nueva": medir(pt, D["test"], v, nueva),
                         "test_sin_instruccion": medir(pt, D["test"], v, plain),
                         "test_centroides": medir((Xt @ Wc + bc).argmax(1).cpu(), D["test"], v),
@@ -484,6 +498,7 @@ def cmd_resumen(args):
          "cuantas veces el probe predice la etiqueta de la otra variable.", "",
          "| posicion | probe | normal | cruzada | confunde | cruzada, redaccion nueva | cruzada, centroides | cruzada, etiquetas barajadas |",
          "|---|---|---|---|---|---|---|---|"]
+    perdio = lambda f: f.get("test_instruccion_perdio", {"n": 0, "real": float("nan"), "pedido": float("nan")})
     for p in POS:
         for v in VARS:
             f = aj["curvas"][p][v][c]
@@ -494,10 +509,16 @@ def cmd_resumen(args):
           + "; ".join(f"{p}: " + ", ".join(f"{l} {x:+.2f}" for l, x in aj["cos_entrada_salida"][p].items())
                       for p in POS) + ".",
           "", "## Acierto en celdas cruzadas por capa (test)", "",
-          "| capa | pregunta: entrada | pregunta: salida | ultimo: entrada | ultimo: salida |", "|---|---|---|---|---|"]
+          f"*Cuando la instruccion pierde* ({perdio(aj['curvas']['ultimo']['salida'][c])['n']} ejemplos de test en que "
+          "el modelo no contesto en el idioma pedido): que predice el probe de salida del ultimo token, el idioma "
+          "REAL de la respuesta o el PEDIDO. Si predice el pedido, esta leyendo la instruccion y no la decision.", "",
+          "| capa | pregunta: entrada | pregunta: salida | ultimo: entrada | ultimo: salida | instruccion pierde: real | instruccion pierde: pedido |",
+          "|---|---|---|---|---|---|---|"]
     for l in range(n_capas + 1):
+        f = perdio(aj["curvas"]["ultimo"]["salida"][l])
         F.append(f"| {l}{' **(elegida)**' if l == c else ''} | " + " | ".join(
-            pc(aj["curvas"][p][v][l]["test"]["acc_cruzada"]) for p in POS for v in VARS) + " |")
+            pc(aj["curvas"][p][v][l]["test"]["acc_cruzada"]) for p in POS for v in VARS)
+            + f" | {pc(f['real'])} | {pc(f['pedido'])} |")
     hay = [L for L in IDIOMAS[1:] if os.path.exists(os.path.join(args.out_dir, f"parches_{L}.json"))]
     if hay:
         F += ["", "## Lectura de los parches", "",
