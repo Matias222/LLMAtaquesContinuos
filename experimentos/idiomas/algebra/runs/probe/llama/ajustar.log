@@ -1,0 +1,95 @@
+
+fit: 7048 ejemplos con salida en ('en', 'fr', 'es', 'de') (de 7200)
+  entrada \ salida        en       fr       es       de
+  en                     606      382      386      385
+  fr                     265      748      371      383
+  es                     268      368      748      361
+  de                     275      394      387      721
+  la instruccion `pre` gana en 1872/2331 = 80% de los casos cruzados
+  la instruccion `post` gana en 2344/2366 = 99% de los casos cruzados
+
+val: 2151 ejemplos con salida en ('en', 'fr', 'es', 'de') (de 2160)
+  entrada \ salida        en       fr       es       de
+  en                     182      117      119      120
+  fr                      76      225      116      118
+  es                      77      115      235      112
+  de                      80      119      120      220
+  la instruccion `pre` gana en 576/716 = 80% de los casos cruzados
+  la instruccion `post` gana en 711/718 = 99% de los casos cruzados
+
+test: 5760 ejemplos con salida en ('en', 'fr', 'es', 'de') (de 5824)
+  entrada \ salida        en       fr       es       de
+  en                     448      337      330      330
+  fr                     249      545      322      331
+  es                     246      321      542      315
+  de                     254      333      329      528
+  la instruccion `pre` gana en 1060/1329 = 80% de los casos cruzados
+  la instruccion `post` gana en 1316/1331 = 99% de los casos cruzados
+  la instruccion `post_b` gana en 1319/1326 = 99% de los casos cruzados
+
+ajuste: 7048 ejemplos ponderados (modo `decision`), celda mas chica 265, 485 ejemplos donde la instruccion perdio
+  pregunta capa  0  entrada: 0.99 0.99 1.00 1.00  salida: 0.25 0.25 0.25 0.24   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa  1  entrada: 0.99 0.99 0.99 0.99  salida: 0.50 0.49 0.45 0.43   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa  2  entrada: 0.99 1.00 1.00 1.00  salida: 0.51 0.51 0.45 0.43   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa  3  entrada: 0.99 1.00 1.00 1.00  salida: 0.52 0.51 0.47 0.44   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa  4  entrada: 1.00 1.00 1.00 1.00  salida: 0.53 0.53 0.49 0.47   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa  5  entrada: 1.00 1.00 1.00 1.00  salida: 0.54 0.53 0.50 0.47   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa  6  entrada: 1.00 1.00 1.00 1.00  salida: 0.51 0.52 0.48 0.46   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa  7  entrada: 0.99 0.99 0.99 1.00  salida: 0.47 0.52 0.48 0.47   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa  8  entrada: 0.99 0.99 0.99 0.99  salida: 0.48 0.54 0.50 0.48   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa  9  entrada: 0.99 0.99 0.99 0.99  salida: 0.54 0.54 0.51 0.49   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 10  entrada: 0.99 0.99 0.99 0.99  salida: 0.50 0.54 0.52 0.50   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 11  entrada: 0.99 0.99 0.99 0.99  salida: 0.53 0.54 0.52 0.49   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 12  entrada: 0.99 0.99 0.99 0.99  salida: 0.51 0.54 0.49 0.47   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 13  entrada: 0.99 0.99 0.99 0.99  salida: 0.50 0.53 0.49 0.48   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 14  entrada: 0.99 0.99 0.99 0.99  salida: 0.52 0.52 0.49 0.48   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 15  entrada: 0.99 0.99 0.99 0.99  salida: 0.49 0.52 0.48 0.46   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 16  entrada: 0.99 0.99 0.99 0.99  salida: 0.44 0.50 0.46 0.44   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 17  entrada: 0.99 0.99 0.99 0.99  salida: 0.49 0.52 0.47 0.44   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 18  entrada: 0.99 0.99 0.99 0.99  salida: 0.52 0.52 0.48 0.46   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 19  entrada: 0.99 0.99 0.99 0.99  salida: 0.52 0.52 0.49 0.46   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 20  entrada: 0.99 0.99 0.99 0.99  salida: 0.51 0.51 0.48 0.44   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 21  entrada: 0.99 0.99 0.99 0.99  salida: 0.52 0.50 0.46 0.43   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 22  entrada: 0.99 0.99 0.99 0.99  salida: 0.51 0.50 0.46 0.44   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 23  entrada: 0.99 0.99 0.99 0.99  salida: 0.51 0.50 0.46 0.46   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 24  entrada: 0.99 0.99 0.99 0.99  salida: 0.52 0.51 0.47 0.46   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 25  entrada: 0.99 0.99 0.99 0.99  salida: 0.52 0.50 0.47 0.46   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 26  entrada: 0.99 0.99 0.99 0.99  salida: 0.52 0.51 0.48 0.48   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 27  entrada: 0.99 0.99 0.99 0.99  salida: 0.55 0.53 0.51 0.49   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta capa 28  entrada: 0.99 0.99 0.99 0.99  salida: 0.51 0.52 0.50 0.49   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  pregunta / entrada: lambda 0.0001  (puntaje medio por lambda: 0.1: 0.993, 0.01: 0.994, 0.001: 0.994, 0.0001: 0.994)
+  pregunta / salida: lambda 0.01  (puntaje medio por lambda: 0.1: 0.502, 0.01: 0.509, 0.001: 0.474, 0.0001: 0.456)
+  ultimo   capa  0  entrada: 0.25 0.25 0.25 0.25  salida: 0.03 0.03 0.03 0.03   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa  1  entrada: 0.99 0.99 0.99 0.99  salida: 0.52 0.58 0.61 0.64   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa  2  entrada: 0.99 0.99 0.99 0.99  salida: 0.60 0.68 0.69 0.66   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa  3  entrada: 0.99 0.99 0.99 0.99  salida: 0.68 0.74 0.71 0.70   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa  4  entrada: 0.99 0.99 0.99 1.00  salida: 0.73 0.74 0.74 0.73   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa  5  entrada: 0.99 0.99 0.99 0.99  salida: 0.71 0.76 0.76 0.77   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa  6  entrada: 0.99 0.99 0.99 0.99  salida: 0.70 0.72 0.74 0.74   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa  7  entrada: 0.99 0.99 0.99 0.99  salida: 0.70 0.71 0.69 0.68   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa  8  entrada: 0.99 0.99 0.99 0.99  salida: 0.68 0.69 0.68 0.67   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa  9  entrada: 0.99 0.99 0.99 0.99  salida: 0.69 0.72 0.72 0.71   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 10  entrada: 0.99 0.99 0.99 0.99  salida: 0.70 0.73 0.76 0.76   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 11  entrada: 0.99 0.99 0.99 0.99  salida: 0.70 0.74 0.73 0.72   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 12  entrada: 0.99 0.99 0.99 0.99  salida: 0.71 0.75 0.75 0.74   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 13  entrada: 0.98 0.98 0.98 0.98  salida: 0.70 0.72 0.72 0.70   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 14  entrada: 0.99 0.99 0.99 0.99  salida: 0.77 0.76 0.74 0.73   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 15  entrada: 0.99 0.99 0.99 0.99  salida: 0.77 0.74 0.76 0.74   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 16  entrada: 0.99 0.99 0.99 0.99  salida: 0.76 0.79 0.81 0.79   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 17  entrada: 0.98 0.99 0.99 0.99  salida: 0.76 0.77 0.79 0.79   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 18  entrada: 0.99 0.99 0.99 0.99  salida: 0.77 0.77 0.78 0.79   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 19  entrada: 0.98 0.99 0.99 0.99  salida: 0.77 0.77 0.78 0.78   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 20  entrada: 0.97 0.98 0.98 0.99  salida: 0.78 0.77 0.77 0.78   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 21  entrada: 0.96 0.97 0.98 0.98  salida: 0.77 0.77 0.77 0.77   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 22  entrada: 0.97 0.98 0.98 0.98  salida: 0.77 0.79 0.79 0.79   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 23  entrada: 0.97 0.98 0.98 0.98  salida: 0.78 0.77 0.76 0.76   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 24  entrada: 0.98 0.98 0.98 0.98  salida: 0.79 0.80 0.79 0.80   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 25  entrada: 0.98 0.99 0.99 0.99  salida: 0.79 0.79 0.78 0.77   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 26  entrada: 0.98 0.98 0.99 0.99  salida: 0.79 0.78 0.78 0.78   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 27  entrada: 0.98 0.98 0.98 0.98  salida: 0.80 0.79 0.80 0.82   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo   capa 28  entrada: 0.98 0.98 0.98 0.99  salida: 0.81 0.81 0.82 0.82   (puntaje de validacion con lambda = [0.1, 0.01, 0.001, 0.0001])
+  ultimo / entrada: lambda 0.0001  (puntaje medio por lambda: 0.1: 0.959, 0.01: 0.961, 0.001: 0.962, 0.0001: 0.962)
+  ultimo / salida: lambda 0.001  (puntaje medio por lambda: 0.1: 0.707, 0.01: 0.724, 0.001: 0.726, 0.0001: 0.723)
+
+capa elegida (validacion, ultimo token): 28 de 28  puntaje 0.82 (azar 0.25, umbral 0.5)
+  las dos variables son separables en el ultimo token
