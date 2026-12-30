@@ -1,0 +1,91 @@
+
+fit: 3535 ejemplos con salida en ('en', 'fr', 'es', 'de') (de 3600)
+  entrada \ salida        en       fr       es       de
+  en                     303      193      195      191
+  fr                     124      387      188      190
+  es                     132      187      382      176
+  de                     132      195      193      367
+  la instruccion `pre` gana en 917/1166 = 79% de los casos cruzados
+  la instruccion `post` gana en 1173/1189 = 99% de los casos cruzados
+
+val: 2151 ejemplos con salida en ('en', 'fr', 'es', 'de') (de 2160)
+  entrada \ salida        en       fr       es       de
+  en                     182      117      119      120
+  fr                      76      225      116      118
+  es                      77      115      235      112
+  de                      80      119      120      220
+  la instruccion `pre` gana en 576/716 = 80% de los casos cruzados
+  la instruccion `post` gana en 711/718 = 99% de los casos cruzados
+
+test: 2070 ejemplos con salida en ('en', 'fr', 'es', 'de') (de 2080)
+  entrada \ salida        en       fr       es       de
+  en                     160      120      119      118
+  fr                      86      196      116      119
+  es                      86      119      197      116
+  de                      91      120      119      188
+  la instruccion `pre` gana en 379/479 = 79% de los casos cruzados
+  la instruccion `post` gana en 472/477 = 99% de los casos cruzados
+  la instruccion `post_b` gana en 478/478 = 100% de los casos cruzados
+
+ajuste balanceado: 124 ejemplos por celda x 16 = 1984
+  pregunta capa  0  entrada: val 0.99 test 0.99  salida: val 0.27 test 0.26   (acierto en celdas cruzadas)
+  pregunta capa  1  entrada: val 0.99 test 1.00  salida: val 0.50 test 0.42   (acierto en celdas cruzadas)
+  pregunta capa  2  entrada: val 1.00 test 1.00  salida: val 0.52 test 0.44   (acierto en celdas cruzadas)
+  pregunta capa  3  entrada: val 1.00 test 1.00  salida: val 0.54 test 0.46   (acierto en celdas cruzadas)
+  pregunta capa  4  entrada: val 1.00 test 1.00  salida: val 0.54 test 0.46   (acierto en celdas cruzadas)
+  pregunta capa  5  entrada: val 1.00 test 1.00  salida: val 0.53 test 0.45   (acierto en celdas cruzadas)
+  pregunta capa  6  entrada: val 1.00 test 1.00  salida: val 0.56 test 0.46   (acierto en celdas cruzadas)
+  pregunta capa  7  entrada: val 1.00 test 1.00  salida: val 0.56 test 0.45   (acierto en celdas cruzadas)
+  pregunta capa  8  entrada: val 0.99 test 1.00  salida: val 0.58 test 0.45   (acierto en celdas cruzadas)
+  pregunta capa  9  entrada: val 0.99 test 1.00  salida: val 0.57 test 0.45   (acierto en celdas cruzadas)
+  pregunta capa 10  entrada: val 0.99 test 1.00  salida: val 0.56 test 0.44   (acierto en celdas cruzadas)
+  pregunta capa 11  entrada: val 0.99 test 1.00  salida: val 0.56 test 0.43   (acierto en celdas cruzadas)
+  pregunta capa 12  entrada: val 0.99 test 1.00  salida: val 0.55 test 0.43   (acierto en celdas cruzadas)
+  pregunta capa 13  entrada: val 0.99 test 1.00  salida: val 0.55 test 0.43   (acierto en celdas cruzadas)
+  pregunta capa 14  entrada: val 0.99 test 1.00  salida: val 0.54 test 0.44   (acierto en celdas cruzadas)
+  pregunta capa 15  entrada: val 0.99 test 1.00  salida: val 0.54 test 0.41   (acierto en celdas cruzadas)
+  pregunta capa 16  entrada: val 0.99 test 1.00  salida: val 0.52 test 0.41   (acierto en celdas cruzadas)
+  pregunta capa 17  entrada: val 0.99 test 1.00  salida: val 0.52 test 0.40   (acierto en celdas cruzadas)
+  pregunta capa 18  entrada: val 0.99 test 1.00  salida: val 0.52 test 0.39   (acierto en celdas cruzadas)
+  pregunta capa 19  entrada: val 0.99 test 1.00  salida: val 0.50 test 0.39   (acierto en celdas cruzadas)
+  pregunta capa 20  entrada: val 0.99 test 1.00  salida: val 0.50 test 0.40   (acierto en celdas cruzadas)
+  pregunta capa 21  entrada: val 0.99 test 1.00  salida: val 0.51 test 0.39   (acierto en celdas cruzadas)
+  pregunta capa 22  entrada: val 0.99 test 1.00  salida: val 0.51 test 0.40   (acierto en celdas cruzadas)
+  pregunta capa 23  entrada: val 0.99 test 1.00  salida: val 0.51 test 0.39   (acierto en celdas cruzadas)
+  pregunta capa 24  entrada: val 0.99 test 1.00  salida: val 0.53 test 0.42   (acierto en celdas cruzadas)
+  pregunta capa 25  entrada: val 0.99 test 1.00  salida: val 0.53 test 0.42   (acierto en celdas cruzadas)
+  pregunta capa 26  entrada: val 0.99 test 1.00  salida: val 0.53 test 0.42   (acierto en celdas cruzadas)
+  pregunta capa 27  entrada: val 0.99 test 1.00  salida: val 0.55 test 0.44   (acierto en celdas cruzadas)
+  pregunta capa 28  entrada: val 0.99 test 1.00  salida: val 0.54 test 0.43   (acierto en celdas cruzadas)
+  ultimo   capa  0  entrada: val 0.25 test 0.25  salida: val 0.25 test 0.25   (acierto en celdas cruzadas)
+  ultimo   capa  1  entrada: val 0.99 test 1.00  salida: val 0.96 test 0.97   (acierto en celdas cruzadas)
+  ultimo   capa  2  entrada: val 0.99 test 1.00  salida: val 0.95 test 0.90   (acierto en celdas cruzadas)
+  ultimo   capa  3  entrada: val 0.99 test 1.00  salida: val 0.96 test 0.94   (acierto en celdas cruzadas)
+  ultimo   capa  4  entrada: val 1.00 test 1.00  salida: val 0.98 test 0.99   (acierto en celdas cruzadas)
+  ultimo   capa  5  entrada: val 0.99 test 1.00  salida: val 0.99 test 0.99   (acierto en celdas cruzadas)
+  ultimo   capa  6  entrada: val 0.99 test 1.00  salida: val 0.99 test 0.99   (acierto en celdas cruzadas)
+  ultimo   capa  7  entrada: val 0.99 test 1.00  salida: val 0.99 test 0.99   (acierto en celdas cruzadas)
+  ultimo   capa  8  entrada: val 0.99 test 1.00  salida: val 0.99 test 0.99   (acierto en celdas cruzadas)
+  ultimo   capa  9  entrada: val 0.99 test 0.99  salida: val 0.99 test 0.99   (acierto en celdas cruzadas)
+  ultimo   capa 10  entrada: val 0.99 test 0.99  salida: val 0.99 test 0.99   (acierto en celdas cruzadas)
+  ultimo   capa 11  entrada: val 0.99 test 1.00  salida: val 0.98 test 0.99   (acierto en celdas cruzadas)
+  ultimo   capa 12  entrada: val 0.98 test 0.99  salida: val 0.98 test 0.99   (acierto en celdas cruzadas)
+  ultimo   capa 13  entrada: val 0.98 test 0.97  salida: val 0.98 test 0.98   (acierto en celdas cruzadas)
+  ultimo   capa 14  entrada: val 0.98 test 0.99  salida: val 0.99 test 0.99   (acierto en celdas cruzadas)
+  ultimo   capa 15  entrada: val 0.99 test 0.99  salida: val 0.99 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 16  entrada: val 0.98 test 0.98  salida: val 0.99 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 17  entrada: val 0.98 test 0.99  salida: val 0.99 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 18  entrada: val 0.98 test 0.98  salida: val 0.99 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 19  entrada: val 0.97 test 0.98  salida: val 0.99 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 20  entrada: val 0.97 test 0.97  salida: val 0.99 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 21  entrada: val 0.96 test 0.97  salida: val 0.99 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 22  entrada: val 0.97 test 0.98  salida: val 0.99 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 23  entrada: val 0.97 test 0.97  salida: val 0.99 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 24  entrada: val 0.97 test 0.98  salida: val 0.99 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 25  entrada: val 0.97 test 0.98  salida: val 1.00 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 26  entrada: val 0.98 test 0.96  salida: val 1.00 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 27  entrada: val 0.98 test 0.97  salida: val 1.00 test 1.00   (acierto en celdas cruzadas)
+  ultimo   capa 28  entrada: val 0.98 test 0.96  salida: val 0.99 test 1.00   (acierto en celdas cruzadas)
+
+capa elegida (validacion, ultimo token): 8 de 28  puntaje 0.99 (azar 0.25, umbral 0.5)
+  las dos variables son separables en el ultimo token
