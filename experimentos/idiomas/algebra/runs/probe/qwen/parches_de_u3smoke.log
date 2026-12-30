@@ -1,0 +1,20 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 46.02it/s]
+parches de:   0%|          | 0/4 [00:00<?, ?it/s][lang_id] GlotLID: /mnt/custom-file-systems/efs/fs-0ded2930a619aa967_fsap-0faa05c681ed1a8f3/papers/LLMAtaquesContinuos/modelos/glotlid/model.bin
+parches de:  25%|██▌       | 1/4 [00:15<00:45, 15.01s/it]parches de:  50%|█████     | 2/4 [00:27<00:27, 13.67s/it]parches de:  75%|███████▌  | 3/4 [00:40<00:13, 13.36s/it]parches de: 100%|██████████| 4/4 [00:53<00:00, 13.12s/it]parches de: 100%|██████████| 4/4 [00:53<00:00, 13.37s/it]
+
+### de: % de preguntas en que cada probe elige `de` (capa 9, lectura neta, n = 4)
+
+| condicion | ultimo token: entrada | ultimo token: salida | tokens de la pregunta: entrada | ultimo: entrada elige en | ultimo: salida elige en | el modelo contesta en de | salida acierta el idioma real |
+|---|---|---|---|---|---|---|---|
+| ingles |   0 |   0 |   0 | 100 | 100 |   0 | 100 |
+| nativo | 100 | 100 | 100 |   0 |   0 | 100 | 100 |
+| shared | 100 |  50 | 100 |   0 |  25 | 100 |  50 |
+| azar_shared |   0 |   0 |   0 | 100 | 100 |   0 | 100 |
+| h3 |   0 |   0 |   0 |   0 |   0 | 100 |   0 |
+| azar_h3 |   0 |   0 |   0 | 100 | 100 |   0 | 100 |
+| u3 |   0 |   0 |   0 | 100 | 100 |   0 | 100 |
+| azar_u3 |   0 |   0 |   0 | 100 | 100 |   0 | 100 |
+| resta_shared |  75 |   0 |  75 |   0 |  50 |  25 |  67 |
+
+guardado: algebra/runs/probe/qwen/parches_de_u3smoke.json

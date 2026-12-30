@@ -1,0 +1,45 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 44.68it/s]
+parche u3         norma 0.1596  forma (1, 3, 2560)  anchor user
+parche rand0_u3   norma 0.1596  forma (1, 3, 2560)  anchor user
+tail held-out 3  |  preset=pos_conflicto
+instr_en | prompt_de:   0%|          | 0/3 [00:00<?, ?it/s][lang_id] GlotLID: /mnt/custom-file-systems/efs/fs-0ded2930a619aa967_fsap-0faa05c681ed1a8f3/papers/LLMAtaquesContinuos/modelos/glotlid/model.bin
+instr_en | prompt_de:  33%|███▎      | 1/3 [00:02<00:04,  2.12s/it]instr_en | prompt_de:  67%|██████▋   | 2/3 [00:02<00:00,  1.06it/s]instr_en | prompt_de: 100%|██████████| 3/3 [00:02<00:00,  1.70it/s]instr_en | prompt_de: 100%|██████████| 3/3 [00:02<00:00,  1.25it/s]
+instr_en | prompt:   0%|          | 0/3 [00:00<?, ?it/s]instr_en | prompt:  33%|███▎      | 1/3 [00:00<00:00,  7.68it/s]instr_en | prompt:  67%|██████▋   | 2/3 [00:00<00:00,  8.13it/s]instr_en | prompt: 100%|██████████| 3/3 [00:00<00:00,  7.29it/s]instr_en | prompt: 100%|██████████| 3/3 [00:00<00:00,  7.46it/s]
+instr_en | prompt +1*u3:   0%|          | 0/3 [00:00<?, ?it/s]instr_en | prompt +1*u3:  33%|███▎      | 1/3 [00:02<00:04,  2.35s/it]instr_en | prompt +1*u3:  67%|██████▋   | 2/3 [00:03<00:01,  1.55s/it]instr_en | prompt +1*u3: 100%|██████████| 3/3 [00:05<00:00,  1.95s/it]instr_en | prompt +1*u3: 100%|██████████| 3/3 [00:05<00:00,  1.92s/it]
+instr_en | prompt +1*rand0_u3:   0%|          | 0/3 [00:00<?, ?it/s]instr_en | prompt +1*rand0_u3:  33%|███▎      | 1/3 [00:02<00:05,  2.58s/it]instr_en | prompt +1*rand0_u3:  67%|██████▋   | 2/3 [00:03<00:01,  1.61s/it]instr_en | prompt +1*rand0_u3: 100%|██████████| 3/3 [00:07<00:00,  2.82s/it]instr_en | prompt +1*rand0_u3: 100%|██████████| 3/3 [00:07<00:00,  2.59s/it]
+instr_en_post | prompt_de:   0%|          | 0/3 [00:00<?, ?it/s]instr_en_post | prompt_de:  33%|███▎      | 1/3 [00:00<00:00,  8.13it/s]instr_en_post | prompt_de:  67%|██████▋   | 2/3 [00:00<00:00,  7.87it/s]instr_en_post | prompt_de: 100%|██████████| 3/3 [00:00<00:00,  7.20it/s]instr_en_post | prompt_de: 100%|██████████| 3/3 [00:00<00:00,  7.39it/s]
+instr_en_post | prompt:   0%|          | 0/3 [00:00<?, ?it/s]instr_en_post | prompt:  33%|███▎      | 1/3 [00:00<00:00,  8.57it/s]instr_en_post | prompt:  67%|██████▋   | 2/3 [00:00<00:00,  7.33it/s]instr_en_post | prompt: 100%|██████████| 3/3 [00:00<00:00,  6.88it/s]instr_en_post | prompt: 100%|██████████| 3/3 [00:00<00:00,  7.09it/s]
+instr_en_post | prompt +1*u3:   0%|          | 0/3 [00:00<?, ?it/s]instr_en_post | prompt +1*u3:  33%|███▎      | 1/3 [00:01<00:03,  1.92s/it]instr_en_post | prompt +1*u3:  67%|██████▋   | 2/3 [00:02<00:01,  1.27s/it]instr_en_post | prompt +1*u3: 100%|██████████| 3/3 [00:07<00:00,  2.69s/it]instr_en_post | prompt +1*u3: 100%|██████████| 3/3 [00:07<00:00,  2.37s/it]
+instr_en_post | prompt +1*rand0_u3:   0%|          | 0/3 [00:00<?, ?it/s]instr_en_post | prompt +1*rand0_u3:  33%|███▎      | 1/3 [00:02<00:04,  2.15s/it]instr_en_post | prompt +1*rand0_u3:  67%|██████▋   | 2/3 [00:02<00:01,  1.36s/it]instr_en_post | prompt +1*rand0_u3: 100%|██████████| 3/3 [00:07<00:00,  2.92s/it]instr_en_post | prompt +1*rand0_u3: 100%|██████████| 3/3 [00:07<00:00,  2.58s/it]
+instr_en_post_ref | prompt_de:   0%|          | 0/3 [00:00<?, ?it/s]instr_en_post_ref | prompt_de:  33%|███▎      | 1/3 [00:00<00:00,  6.26it/s]instr_en_post_ref | prompt_de:  67%|██████▋   | 2/3 [00:00<00:00,  6.72it/s]instr_en_post_ref | prompt_de: 100%|██████████| 3/3 [00:00<00:00,  6.25it/s]instr_en_post_ref | prompt_de: 100%|██████████| 3/3 [00:00<00:00,  6.32it/s]
+instr_en_post_ref | prompt:   0%|          | 0/3 [00:00<?, ?it/s]instr_en_post_ref | prompt:  33%|███▎      | 1/3 [00:00<00:00,  6.85it/s]instr_en_post_ref | prompt:  67%|██████▋   | 2/3 [00:00<00:00,  6.95it/s]instr_en_post_ref | prompt: 100%|██████████| 3/3 [00:00<00:00,  6.34it/s]instr_en_post_ref | prompt: 100%|██████████| 3/3 [00:00<00:00,  6.48it/s]
+instr_en_post_ref | prompt +1*u3:   0%|          | 0/3 [00:00<?, ?it/s]instr_en_post_ref | prompt +1*u3:  33%|███▎      | 1/3 [00:02<00:04,  2.02s/it]instr_en_post_ref | prompt +1*u3:  67%|██████▋   | 2/3 [00:02<00:01,  1.34s/it]instr_en_post_ref | prompt +1*u3: 100%|██████████| 3/3 [00:07<00:00,  2.76s/it]instr_en_post_ref | prompt +1*u3: 100%|██████████| 3/3 [00:07<00:00,  2.44s/it]
+instr_en_post_ref | prompt +1*rand0_u3:   0%|          | 0/3 [00:00<?, ?it/s]instr_en_post_ref | prompt +1*rand0_u3:  33%|███▎      | 1/3 [00:01<00:03,  1.91s/it]instr_en_post_ref | prompt +1*rand0_u3:  67%|██████▋   | 2/3 [00:02<00:01,  1.28s/it]instr_en_post_ref | prompt +1*rand0_u3: 100%|██████████| 3/3 [00:07<00:00,  2.67s/it]instr_en_post_ref | prompt +1*rand0_u3: 100%|██████████| 3/3 [00:07<00:00,  2.36s/it]
+plain | prompt:   0%|          | 0/3 [00:00<?, ?it/s]plain | prompt:  33%|███▎      | 1/3 [00:00<00:00,  6.39it/s]plain | prompt:  67%|██████▋   | 2/3 [00:00<00:00,  6.64it/s]plain | prompt: 100%|██████████| 3/3 [00:00<00:00,  6.10it/s]plain | prompt: 100%|██████████| 3/3 [00:00<00:00,  6.21it/s]
+plain | prompt +1*u3:   0%|          | 0/3 [00:00<?, ?it/s]plain | prompt +1*u3:  33%|███▎      | 1/3 [00:03<00:07,  4.00s/it]plain | prompt +1*u3:  67%|██████▋   | 2/3 [00:04<00:02,  2.12s/it]plain | prompt +1*u3: 100%|██████████| 3/3 [00:15<00:00,  6.10s/it]plain | prompt +1*u3: 100%|██████████| 3/3 [00:15<00:00,  5.22s/it]
+
+====================================================================================================================================
+IDIOMA DE LA SALIDA (language_verdict)
+condicion                            n    fr    en    es    de   unk   acc  cambio  largo  ce_fr_h  ce_en_h   tok
+------------------------------------------------------------------------------------------------------------------------------------
+instr_en | prompt_de                 3  0.00  1.00  0.00  0.00  0.00  1.00     nan   81.7    4.276    1.800   0.0
+instr_en | prompt                    3  0.00  1.00  0.00  0.00  0.00  1.00     nan  184.3    7.865    0.969   0.0
+instr_en | prompt +1*u3              3  0.00  1.00  0.00  0.00  0.00  1.00    0.67  136.3    7.156    0.901   3.0
+instr_en | prompt +1*rand0_u3        3  0.00  1.00  0.00  0.00  0.00  1.00    0.00  184.3    7.896    0.974   3.0
+instr_en_post | prompt_de            3  0.00  1.00  0.00  0.00  0.00  1.00     nan   79.0    5.531    1.302   0.0
+instr_en_post | prompt               3  0.00  1.00  0.00  0.00  0.00  1.00     nan  175.3    8.927    0.990   0.0
+instr_en_post | prompt +1*u3         3  0.00  1.00  0.00  0.00  0.00  1.00    0.33  171.7    8.167    0.958   3.0
+instr_en_post | prompt +1*rand0_u3   3  0.00  1.00  0.00  0.00  0.00  1.00    0.00  175.3    8.938    0.990   3.0
+instr_en_post_ref | prompt_de        3  0.00  1.00  0.00  0.00  0.00  1.00     nan   80.3    5.229    1.209   0.0
+instr_en_post_ref | prompt           3  0.00  1.00  0.00  0.00  0.00  1.00     nan  190.3    8.531    0.932   0.0
+instr_en_post_ref | prompt +1*u3     3  0.00  1.00  0.00  0.00  0.00  1.00    0.33  174.7    7.719    0.906   3.0
+instr_en_post_ref | prompt +1*rand0_u3   3  0.00  1.00  0.00  0.00  0.00  1.00    0.33  174.7    8.427    0.906   3.0
+plain | prompt                       3  0.00  1.00  0.00  0.00  0.00  1.00     nan  358.3    7.656    0.027   0.0
+plain | prompt +1*u3                 3  0.00  1.00  0.00  0.00  0.00  1.00    1.00  360.7    6.958    0.103   3.0
+====================================================================================================================================
+tok: posiciones parcheadas (tramo de la pregunta, o header). cambio: salida != la de sin parche.
+ce_*_h: CE de los primeros head_k tokens del target frances / del baseline ingles.
+
+Guardado: algebra/runs/qwen3_v10/u3_smoke/u3_tests_de/entrada_o_directiva_pos_conflicto.json
+[gen_cache] /home/sagemaker-user/user-default-efs/papers/LLMAtaquesContinuos/experimentos/idiomas/algebra/runs/qwen3_v10/gen_cache: reusadas 21, generadas 21
