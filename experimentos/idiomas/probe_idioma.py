@@ -676,6 +676,29 @@ def tabla_capas(rep, n_capas, modo="neta", suf=""):
     return "\n".join(F)
 
 
+def tabla_tercios(rep, n_capas, modo="neta"):
+    """Promedio por tercio de la profundidad (capas 1..L, sin la capa 0). Resume la curva sin
+    depender de una capa suelta: la lectura de un parche puede saltar entre capas vecinas."""
+    L = rep["lang"]
+    pc = lambda x: f"{100 * x:3.0f}"
+    a, b = n_capas // 3, (2 * n_capas) // 3
+    tercios = [("capas 1-%d" % a, range(1, a + 1)), ("capas %d-%d" % (a + 1, b), range(a + 1, b + 1)),
+               ("capas %d-%d" % (b + 1, n_capas), range(b + 1, n_capas + 1))]
+    prom = lambda v, capas: sum(v[c] for c in capas) / len(capas)
+    F = ["", f"### {L}: promedio por tercio de la profundidad, ultimo token, lectura {modo} (n = {rep['n']})", "",
+         f"Cada celda: probe de entrada elige `{L}` / probe de salida elige `{L}` / el probe de salida acierta "
+         "el idioma en que el modelo contesto.", "",
+         f"| condicion | contesta en {L} | " + " | ".join(t for t, _ in tercios) + " |", "|---|---|---|---|---|"]
+    for nombre in rep["condiciones"]:
+        r = rep["resultados"][nombre]
+        u = r["ultimo"][modo]
+        ac = u["salida"].get("acierta_real")
+        F.append(f"| {nombre} | {pc(r['real'].get(L, 0.0)) if r.get('real') else '  .'} | " + " | ".join(
+            f"{pc(prom(u['entrada']['elige'][L], cs))} / {pc(prom(u['salida']['elige'][L], cs))} / "
+            + (pc(prom(ac, cs)) if ac else "  .") for _, cs in tercios) + " |")
+    return "\n".join(F)
+
+
 def tabla_curva(rep, n_capas, modo="neta"):
     """Curva completa por capa de las condiciones principales: entrada elige L / salida elige L
     en el ultimo token, y entrada elige L sobre los tokens de la pregunta."""
@@ -744,6 +767,9 @@ def cmd_resumen(args):
               "Header-3 no puede cambiar los tokens de la pregunta: su columna `tokens de la pregunta` "
               "queda en el valor de `ingles` por construccion."]
         reps = {L: json.load(open(os.path.join(args.out_dir, f"parches_{L}.json"), encoding="utf-8")) for L in hay}
+        for L in hay:
+            F.append(tabla_tercios(reps[L], n_capas))
+        F += ["", "## Por profundidad (L/4, L/2, 3L/4, ultima capa)"]
         for L in hay:
             F.append(tabla_capas(reps[L], n_capas))
         if all("entrada_c" in r["resultados"]["ingles"]["ultimo"]["neta"] for r in reps.values()):
