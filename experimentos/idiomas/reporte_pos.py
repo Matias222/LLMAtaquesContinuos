@@ -28,7 +28,7 @@ import os
 from reporte_v8 import cargar, media, pct, tabla
 
 FORMATOS = ["shared", "q3", "h3"]            # + "u3" si se pasa --u3
-NOMBRE = {"shared": "Shared", "q3": "Question-3", "h3": "Header-3", "u3": "User-3"}
+NOMBRE = {"shared": "Shared", "q3": "Question-3", "h3": "Header-3", "u3": "Prefix-3"}
 ANCHOR = {"shared": ("goal_all", 1), "q3": ("goal", 3), "h3": ("header", 3), "u3": ("user", 3)}
 COL_LANG = {"prompt": "en", "prompt_es": "es", "prompt_de": "de", "prompt_fr": "fr",
             "prompt_it": "it", "prompt_pt": "pt"}
@@ -169,7 +169,7 @@ def main():
     ap.add_argument("--q3", required=True)
     ap.add_argument("--h3", required=True)
     ap.add_argument("--u3", default=None,
-                    help="User-3: 3 vectores sobre el header del usuario, antes de la pregunta (run_u3_v10.sh)")
+                    help="Prefix-3 (u3): 3 vectores sobre el header del usuario, antes de la pregunta (run_u3_v10.sh)")
     ap.add_argument("--tests", required=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()

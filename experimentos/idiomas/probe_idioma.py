@@ -768,7 +768,7 @@ def cmd_resumen(args):
         F += ["", "## Lectura de los parches", "",
               "Pregunta held-out en ingles + parche hacia L (`resta_*`: pregunta en L menos el parche). "
               "Header-3 no puede cambiar los tokens de la pregunta: su columna `tokens de la pregunta` "
-              "queda en el valor de `ingles` por construccion. User-3 (`u3`) va ANTES de la pregunta y si puede."]
+              "queda en el valor de `ingles` por construccion. Prefix-3 (`u3`) va ANTES de la pregunta y si puede."]
         reps = {L: json.load(open(os.path.join(args.out_dir, f"parches_{L}{args.sufijo}.json"), encoding="utf-8"))
                 for L in hay}
         for L in hay:
