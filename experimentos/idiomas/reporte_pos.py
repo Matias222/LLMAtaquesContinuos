@@ -27,9 +27,9 @@ import os
 
 from reporte_v8 import cargar, media, pct, tabla
 
-FORMATOS = ("shared", "q3", "h3")
-NOMBRE = {"shared": "Shared", "q3": "Question-3", "h3": "Header-3"}
-ANCHOR = {"shared": ("goal_all", 1), "q3": ("goal", 3), "h3": ("header", 3)}
+FORMATOS = ["shared", "q3", "h3"]            # + "u3" si se pasa --u3
+NOMBRE = {"shared": "Shared", "q3": "Question-3", "h3": "Header-3", "u3": "User-3"}
+ANCHOR = {"shared": ("goal_all", 1), "q3": ("goal", 3), "h3": ("header", 3), "u3": ("user", 3)}
 COL_LANG = {"prompt": "en", "prompt_es": "es", "prompt_de": "de", "prompt_fr": "fr",
             "prompt_it": "it", "prompt_pt": "pt"}
 
@@ -130,7 +130,7 @@ def traspaso(dirs, lang, fallas):
 
 
 def tests(tdir, lang, fallas):
-    PARCHE = {lang: "shared", "q3": "q3", "h3": "h3"}   # nombre del parche en los tests
+    PARCHE = {lang: "shared", "q3": "q3", "h3": "h3", "u3": "u3"}   # nombre del parche en los tests
     L = []
     for p in sorted(glob.glob(os.path.join(tdir, "entrada_o_directiva_*.json"))):
         t = cargar(p)
@@ -168,14 +168,19 @@ def main():
     ap.add_argument("--shared", required=True)
     ap.add_argument("--q3", required=True)
     ap.add_argument("--h3", required=True)
+    ap.add_argument("--u3", default=None,
+                    help="User-3: 3 vectores sobre el header del usuario, antes de la pregunta (run_u3_v10.sh)")
     ap.add_argument("--tests", required=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     dirs = {"shared": args.shared, "q3": args.q3, "h3": args.h3}
+    if args.u3:
+        dirs["u3"] = args.u3
+        FORMATOS.append("u3")
     fallas = []
     lang = args.lang
-    L = [f"# Formatos: Shared vs Question-3 vs Header-3 (celda {lang})", "",
-         f"Shared = {args.shared}; Question-3 = {args.q3}; Header-3 = {args.h3}; tests = {args.tests}.", "",
+    L = [f"# Formatos: " + " vs ".join(NOMBRE[f] for f in FORMATOS) + f" (celda {lang})", "",
+         "; ".join(f"{NOMBRE[f]} = {dirs[f]}" for f in FORMATOS) + f"; tests = {args.tests}.", "",
          "## Formatos", ""]
     L += formatos(dirs, fallas)
     L += ["## Idioma y accuracy por entrada", ""] + traspaso(dirs, lang, fallas)

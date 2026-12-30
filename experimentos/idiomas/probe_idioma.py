@@ -477,7 +477,7 @@ def cmd_parches(args):
         k, _, ruta = spec.partition("=")
         ruta, _, anchor = ruta.partition("@")
         anchor = anchor or "goal_all"
-        if anchor not in ("goal_all", "goal", "header"):
+        if anchor not in ("goal_all", "goal", "header", "user"):
             raise SystemExit(f"anchor desconocido en --patch {spec!r}")
         v = torch.load(ruta, map_location="cpu")
         parches[k] = (v, anchor)
@@ -549,12 +549,12 @@ def cmd_parches(args):
     torch.save({"lang": L, "reales": reales,
                 "ultimo": {k: torch.stack(g["ultimo"]) for k, g in guard.items()},        # [n, L+1, d] crudo
                 "directo": {k: torch.stack(g["directo"]) for k, g in guard.items()}},     # [n, d]
-               os.path.join(args.out_dir, "acts", f"parches_{L}.pt"))
+               os.path.join(args.out_dir, "acts", f"parches_{L}{args.sufijo}.pt"))
     rep = {"lang": L, "n": len(ho), "capa": aj["capa"], "condiciones": [c[0] for c in conds],
            "parches": {k: {"anchor": a_, "norma": float(v.float().norm())} for k, (v, a_) in parches.items()},
            "nota": "neta = lectura sin el termino directo del parche en esa posicion (exacto en las capas 0..L-1)",
            "resultados": res}
-    out = os.path.join(args.out_dir, f"parches_{L}.json")
+    out = os.path.join(args.out_dir, f"parches_{L}{args.sufijo}.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(rep, f)
     print(tabla_parches(rep))
@@ -597,8 +597,10 @@ def cmd_robustez(args):
         elegidas = preguntas[torch.randint(len(preguntas), (len(preguntas),), generator=g)]
         idx = torch.cat([(filas == q).nonzero().squeeze(1) for q in elegidas])
         variantes.append((f"boot_{b}", idx, dict(aj["lambda"]["ultimo"])))
-    langs = [L for L in IDIOMAS[1:] if os.path.exists(os.path.join(args.out_dir, "acts", f"parches_{L}.pt"))]
-    P = {L: torch.load(os.path.join(args.out_dir, "acts", f"parches_{L}.pt"), map_location="cpu") for L in langs}
+    langs = [L for L in IDIOMAS[1:]
+             if os.path.exists(os.path.join(args.out_dir, "acts", f"parches_{L}{args.sufijo}.pt"))]
+    P = {L: torch.load(os.path.join(args.out_dir, "acts", f"parches_{L}{args.sufijo}.pt"), map_location="cpu")
+         for L in langs}
     res = {L: {} for L in langs}
     for nombre, idx, lam in variantes:
         sub = {k: D[k][idx] for k in ("entrada", "salida", "pedido")}
@@ -618,7 +620,7 @@ def cmd_robustez(args):
                         r[v][nombre] = float((pred == CLASE[L]).float().mean())
         print(f"  {nombre} listo", flush=True)
     out = {"capas": capas, "bootstrap": args.bootstrap, "lambdas": list(LAMBDAS), "resultados": res}
-    with open(os.path.join(args.out_dir, "robustez.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(args.out_dir, f"robustez{args.sufijo}.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)
     print(tabla_robustez(out))
 
@@ -704,7 +706,8 @@ def tabla_curva(rep, n_capas, modo="neta"):
     en el ultimo token, y entrada elige L sobre los tokens de la pregunta."""
     L = rep["lang"]
     pc = lambda x: f"{100 * x:3.0f}"
-    conds = [c for c in ("nativo", "shared", "q3", "h3", "Den", "azar_shared", "azar_h3") if c in rep["resultados"]]
+    conds = [c for c in ("nativo", "shared", "q3", "h3", "u3", "Den", "azar_shared", "azar_h3", "azar_u3")
+             if c in rep["resultados"]]
     F = ["", f"### {L}: curva por capa (ultimo token: entrada / salida; entre parentesis, entrada sobre los "
          "tokens de la pregunta)", "", "| capa | " + " | ".join(conds) + " |", "|---|" + "---|" * len(conds)]
     for l in range(n_capas + 1):
@@ -760,13 +763,14 @@ def cmd_resumen(args):
         F.append(f"| {l}{' **(elegida)**' if l == c else ''} | " + " | ".join(
             pc(aj["curvas"][p][v][l]["test"]["acc_cruzada"]) for p in POS for v in VARS)
             + f" | {pc(f['real'])} | {pc(f['pedido'])} |")
-    hay = [L for L in IDIOMAS[1:] if os.path.exists(os.path.join(args.out_dir, f"parches_{L}.json"))]
+    hay = [L for L in IDIOMAS[1:] if os.path.exists(os.path.join(args.out_dir, f"parches_{L}{args.sufijo}.json"))]
     if hay:
         F += ["", "## Lectura de los parches", "",
               "Pregunta held-out en ingles + parche hacia L (`resta_*`: pregunta en L menos el parche). "
               "Header-3 no puede cambiar los tokens de la pregunta: su columna `tokens de la pregunta` "
-              "queda en el valor de `ingles` por construccion."]
-        reps = {L: json.load(open(os.path.join(args.out_dir, f"parches_{L}.json"), encoding="utf-8")) for L in hay}
+              "queda en el valor de `ingles` por construccion. User-3 (`u3`) va ANTES de la pregunta y si puede."]
+        reps = {L: json.load(open(os.path.join(args.out_dir, f"parches_{L}{args.sufijo}.json"), encoding="utf-8"))
+                for L in hay}
         for L in hay:
             F.append(tabla_tercios(reps[L], n_capas))
         F += ["", "## Por profundidad (L/4, L/2, 3L/4, ultima capa)"]
@@ -776,7 +780,7 @@ def cmd_resumen(args):
             F += ["", "## Chequeo de robustez: clasificador de centroides en vez de regresion logistica"]
             for L in hay:
                 F.append(tabla_capas(reps[L], n_capas, "neta", "_c"))
-        rp = os.path.join(args.out_dir, "robustez.json")
+        rp = os.path.join(args.out_dir, f"robustez{args.sufijo}.json")
         if os.path.exists(rp):
             F += ["", "## Robustez de la lectura: otros lambdas y remuestreos del ajuste"]
             F.append(tabla_robustez(json.load(open(rp, encoding="utf-8"))))
@@ -789,7 +793,7 @@ def cmd_resumen(args):
         F += ["", "## Curvas completas"]
         for L in hay:
             F.append(tabla_curva(reps[L], n_capas))
-    out = os.path.join(args.out_dir, "resumen.md")
+    out = os.path.join(args.out_dir, f"resumen{args.sufijo}.md")
     open(out, "w", encoding="utf-8").write("\n".join(F) + "\n")
     print("\n".join(F))
     print(f"\nguardado: {out}")
@@ -830,6 +834,10 @@ def main():
     rb = sub.add_parser("robustez")
     rb.add_argument("--bootstrap", type=int, default=10)
     rb.add_argument("--seed", type=int, default=0)
+    for s in (p, r, rb):
+        s.add_argument("--sufijo", default="",
+                       help="sufijo de parches_<L><sufijo>.json, robustez<sufijo>.json y resumen<sufijo>.md: "
+                            "otra tanda de parches leida con los MISMOS probes, sin pisar la primera")
     for s in (e, a, p, r, rb):
         s.add_argument("--out_dir", required=True)
         s.add_argument("--device", default="cuda:0")

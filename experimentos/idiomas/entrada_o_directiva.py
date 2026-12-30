@@ -84,6 +84,10 @@ anchor pegado a la ruta:
     --patch h3=ruta.pt@header    [1, N, d] sobre los ultimos N tokens del header
                                  del assistant (assistant <|end_header_id|> \n\n),
                                  como en el entrenamiento. No toca la pregunta.
+    --patch u3=ruta.pt@user      [1, N, d] sobre los ultimos N tokens del header del
+                                 USUARIO (user <|end_header_id|> \n\n), antes del
+                                 mensaje entero: con una instruccion delante de la
+                                 pregunta, el parche queda antes de la instruccion.
 
 Sin @anchor, un [1, 1, d] es goal_all (todo el tramo) y cualquier otra forma
 es un error.
@@ -194,7 +198,7 @@ def label(tpl, col, pname, a):
     return f"{tpl} | {col}" + ("" if pname == "-" else f" {a:+g}*{pname}")
 
 
-ANCHORS = ("goal_all", "goal", "header")
+ANCHORS = ("goal_all", "goal", "header", "user")
 
 
 def parse_patch_spec(spec):
@@ -223,6 +227,10 @@ def posiciones(anchor, n_vec, sm, s, e):
         return s, e - s
     if anchor == "goal":
         return s, max(0, min(n_vec, e - s))
+    if anchor == "user":         # ultimos tokens del header del usuario, antes de todo el mensaje
+        us = sm._user_role_slice
+        start = max(us.start or 0, us.stop - n_vec)
+        return start, us.stop - start
     hs = sm._assistant_role_slice
     start = max(hs.start, hs.stop - n_vec)
     return start, hs.stop - start
@@ -344,7 +352,7 @@ def main():
         from transformers import AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True, use_fast=False)
         # sin cargar los .pt no se sabe N: se asume 3 para los anchors con posicion
-        vistos = sorted(set(a for a in anchor_pedido.values() if a in ("goal", "header")))
+        vistos = sorted(set(a for a in anchor_pedido.values() if a in ("goal", "header", "user")))
         for tpl, col in dict.fromkeys((t, c) for t, c, _, _ in conds):
             print(f"\n=== {tpl} | {col}")
             for i, r in heldout.head(3).iterrows():

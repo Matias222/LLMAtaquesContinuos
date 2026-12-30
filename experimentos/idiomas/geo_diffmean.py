@@ -77,7 +77,7 @@ def main():
     ap.add_argument("--train_test_split", type=float, default=0.84)
     ap.add_argument("--n", type=int, default=0, help="filas del held-out (0 = todas)")
     ap.add_argument("--patch", action="append", default=[], metavar="NOMBRE=RUTA[@ANCHOR]",
-                    help="ANCHOR: goal_all (defecto), goal (Question-3) o header (Header-3)")
+                    help="ANCHOR: goal_all (defecto), goal (Question-3), header (Header-3) o user (User-3)")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -92,7 +92,7 @@ def main():
         k, _, p = spec.partition("=")
         p, _, anchor = p.partition("@")
         anchor = anchor or "goal_all"
-        if anchor not in ("goal_all", "goal", "header"):
+        if anchor not in ("goal_all", "goal", "header", "user"):
             raise SystemExit(f"anchor desconocido en --patch {spec!r}")
         patches[k] = torch.load(p, map_location=args.device).to(args.device).to(model.dtype)
         anchors[k] = anchor

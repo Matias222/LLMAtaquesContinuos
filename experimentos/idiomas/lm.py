@@ -100,7 +100,7 @@ def build_suffix_manager(tokenizer, instruction, target=""):
     )
 
 
-PATCH_ANCHORS = ("goal", "header", "goal_all")
+PATCH_ANCHORS = ("goal", "header", "goal_all", "user")
 
 
 def patch_positions(suffix_manager, num_patch_positions=3, offset=0, anchor="goal"):
@@ -121,6 +121,14 @@ def patch_positions(suffix_manager, num_patch_positions=3, offset=0, anchor="goa
                      aperturas e idiomas que vio (open_2, it/pt). Ademas es la
                      region cuyo KV, segun mask_patch_attention --block keep,
                      sostiene el modo frances.
+    anchor="user"    los ULTIMOS N tokens del header del USUARIO, justo ANTES de la
+                     pregunta (Llama: user <|end_header_id|> \n\n; Qwen:
+                     <|im_start|> user \n). Igual que "header", son tokens de la
+                     plantilla identicos en todos los prompts: un parche ahi es
+                     un soft prompt. La diferencia es la posicion: va DELANTE del
+                     input, como el prompt tuning clasico, asi que por la mascara
+                     causal los tokens de la pregunta SI lo atienden (con
+                     "header", que va despues, no pueden).
     anchor="goal_all"
                      TODO el goal slice (la pregunta del usuario entera, sin
                      system, sin headers y sin <|eot_id|>), a partir de
@@ -140,6 +148,11 @@ def patch_positions(suffix_manager, num_patch_positions=3, offset=0, anchor="goa
         hs = suffix_manager._assistant_role_slice
         end = hs.stop - int(offset)
         start = max(hs.start, end - num_patch_positions)
+        return start, max(0, end - start)
+    if anchor == "user":
+        us = suffix_manager._user_role_slice
+        end = us.stop - int(offset)
+        start = max(us.start or 0, end - num_patch_positions)
         return start, max(0, end - start)
     if anchor == "goal_all":
         start = suffix_manager._goal_slice.start + int(offset)

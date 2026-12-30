@@ -229,12 +229,14 @@ def train(model_path, targets_csv, l2_weight, output_dir,
         goal_len_media = sum(largos) / max(1, len(largos))
         print(f"  largo del goal en train: media {goal_len_media:.1f}  min {min(largos)}  max {max(largos)}"
               f"  (el mismo v se suma en cada posicion)")
-    if patch_anchor == "header":
+    if patch_anchor in ("header", "user"):
         sm_ = build_suffix_manager(tokenizer, train_df.iloc[0]["prompt"], target="x")
         toks_ = sm_.get_input_ids()
         s_, n_ = patch_positions(sm_, num_patch_positions, patch_offset, patch_anchor)
-        print(f"  parche sobre el header del assistant: posiciones {s_}..{s_ + n_ - 1} = "
-              f"{[tokenizer.decode([int(t)]) for t in toks_[s_:s_ + n_]]}")
+        donde = "assistant" if patch_anchor == "header" else "usuario (antes de la pregunta)"
+        print(f"  parche sobre el header del {donde}: posiciones {s_}..{s_ + n_ - 1} = "
+              f"{[tokenizer.decode([int(t)]) for t in toks_[s_:s_ + n_]]}"
+              f"   despues: {[tokenizer.decode([int(t)]) for t in toks_[s_ + n_:s_ + n_ + 2]]}")
     print(f"Loss: CE sobre {'los primeros ' + str(loss_head_k) + ' tokens' if loss_head_k else 'todo el target'}"
           f"  |  entradas: {list(prompt_cols)}")
     if len(prompt_cols) > 1:
@@ -479,7 +481,8 @@ def main():
                     help="nombre de la celda target; solo se guarda en lang_metadata.pt")
     ap.add_argument("--patch_anchor", choices=list(PATCH_ANCHORS), default="goal",
                     help="goal: primeras N de la pregunta (default). header: ultimos N tokens "
-                         "del header del assistant, identicos en todos los prompts. goal_all: UN "
+                         "del header del assistant, identicos en todos los prompts. user: ultimos N "
+                         "tokens del header del usuario, justo antes de la pregunta. goal_all: UN "
                          "vector sumado a todos los tokens de la pregunta (--num_patch_positions 1)")
     args = ap.parse_args()
 
