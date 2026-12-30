@@ -33,6 +33,7 @@ case "$(basename "$MODEL")" in
   *[Qq]wen*) FAM=qwen;  RUN=algebra/runs/qwen3_v10; TDIR=attributes/qwen3 ;;
   *)         FAM=llama; RUN=algebra/runs/v10;       TDIR=attributes/v10 ;;
 esac
+STAGES_PEDIDO="${STAGES:-}"
 STAGES="${STAGES:-extraer ajustar parches resumen}"
 LANGS="${LANGS:-fr es de}"
 N_FIT="${N_FIT:-200}"; N_VAL=0; N_TEST=0; N_PARCHES=0
@@ -42,7 +43,8 @@ O=algebra/runs/probe/$FAM
 Q=$TDIR/targets_v8_fr.csv          # las preguntas (prompt, prompt_fr/es/de) son las mismas en las tres celdas
 EXTRA=()
 if [[ "${PILOTO:-0}" == "1" ]]; then
-  O=${O}_piloto; N_FIT=100; N_TEST=40; STAGES="${STAGES/parches/}"
+  O=${O}_piloto; N_FIT=100; N_TEST=40
+  [[ -n "$STAGES_PEDIDO" ]] || STAGES="extraer ajustar resumen"     # con STAGES explicito se respeta
   echo "### PILOTO: 100 preguntas de ajuste, 40 de test, sin parches -> $O"
 fi
 if [[ "${SMOKE:-0}" == "1" ]]; then

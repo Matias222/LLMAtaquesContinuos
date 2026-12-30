@@ -221,8 +221,33 @@ def balancear(d, seed):
     return torch.cat(idx), n, cuenta.reshape(4, 4).tolist()
 
 
-def ajustar_lr(X, y, lam, iters=200):
-    """Regresion logistica multinomial con L2: (W [d, C], b [C])."""
+MIN_PERDIO = 10
+
+
+def pesos(d, modo):
+    """Peso de cada ejemplo del ajuste (suman 1). Las 16 celdas entrada x salida pesan igual.
+    modo `decision`: ademas, dentro de cada celda normal (entrada = salida) pesan igual los
+    ejemplos donde la instruccion PERDIO (pedido != salida) y el resto (sin instruccion o
+    instruccion redundante). Sin eso son pocos y el probe de salida puede acertar leyendo el
+    nombre del idioma escrito en la instruccion en vez de la decision."""
+    lin, sal, ped = d["entrada"], d["salida"], d["pedido"]
+    w = torch.zeros(len(lin))
+    for a in range(len(IDIOMAS)):
+        for b in range(len(IDIOMAS)):
+            c = (lin == a) & (sal == b)
+            if not c.any():
+                continue
+            per = c & (ped != sal)
+            if modo == "decision" and a == b and int(per.sum()) >= MIN_PERDIO:
+                w[per] = 0.5 / per.sum()
+                w[c & ~per] = 0.5 / (c & ~per).sum()
+            else:
+                w[c] = 1.0 / c.sum()
+    return w / w.sum()
+
+
+def ajustar_lr(X, y, lam, w, iters=200):
+    """Regresion logistica multinomial con L2 y pesos por ejemplo: (W [d, C], b [C])."""
     C = len(IDIOMAS)
     W = torch.zeros(X.shape[1], C, device=X.device, requires_grad=True)
     b = torch.zeros(C, device=X.device, requires_grad=True)
@@ -230,16 +255,18 @@ def ajustar_lr(X, y, lam, iters=200):
 
     def cierre():
         opt.zero_grad()
-        loss = torch.nn.functional.cross_entropy(X @ W + b, y) + lam * (W ** 2).sum()
+        ce = torch.nn.functional.cross_entropy(X @ W + b, y, reduction="none")
+        loss = (w * ce).sum() + lam * (W ** 2).sum()
         loss.backward()
         return loss
     opt.step(cierre)
     return W.detach(), b.detach()
 
 
-def centroides(X, y):
+def centroides(X, y, w):
     """Clasificador de diferencia de medias (centroide mas cercano), escrito como lineal."""
-    mu = torch.stack([X[y == c].mean(0) for c in range(len(IDIOMAS))])     # [C, d]
+    mu = torch.stack([(w[y == c, None] * X[y == c]).sum(0) / w[y == c].sum()
+                      for c in range(len(IDIOMAS))])                       # [C, d]
     return mu.T.contiguous(), -0.5 * (mu ** 2).sum(1)
 
 
@@ -278,17 +305,29 @@ def medir_perdio(pred, d):
             "pedido": float((pred[m] == d["pedido"][m]).float().mean())}
 
 
+def puntaje(m, perdio=None):
+    """Criterio de validacion: acierto en celdas cruzadas y, si se pasa `perdio` (probe de
+    salida), tambien el acierto sobre el idioma real cuando la instruccion perdio."""
+    v = [m["acc_cruzada"]]
+    if perdio is not None and perdio["n"] >= MIN_PERDIO:
+        v.append(perdio["real"])
+    return min(v)
+
+
 def cmd_ajustar(args):
     dev = args.device if torch.cuda.is_available() else "cpu"
     D = {s: cargar(args.out_dir, s) for s in ("fit", "val", "test")}
     for s, d in D.items():
         tabla_celdas(d["meta"], f"{s}: {len(d['meta'])} ejemplos con salida en {IDIOMAS} (de {d['n_total']})")
-    bal, n_celda, cuenta = balancear(D["fit"], args.seed)
-    print(f"\najuste balanceado: {n_celda} ejemplos por celda x 16 = {len(bal)}")
+    _, n_celda, cuenta = balancear(D["fit"], args.seed)      # aborta si hay celdas vacias
+    w = pesos(D["fit"], args.pesos).to(dev)
+    n_perdio = int((D["fit"]["pedido"] != D["fit"]["salida"]).sum())
+    print(f"\najuste: {len(w)} ejemplos ponderados (modo `{args.pesos}`), celda mas chica {n_celda}, "
+          f"{n_perdio} ejemplos donde la instruccion perdio")
     if n_celda < 30:
-        print(f"  AVISO: {n_celda} por celda es poco; los probes van a sobreajustar")
+        print(f"  AVISO: {n_celda} en la celda mas chica es poco; los probes van a sobreajustar")
     g = torch.Generator().manual_seed(args.seed)
-    perm = torch.randperm(len(bal), generator=g)
+    perm = torch.randperm(len(w), generator=g)
     nueva = torch.tensor([m["plantilla"] == TPL_NUEVA for m in D["test"]["meta"]])
     plain = torch.tensor([m["plantilla"] == "plain" for m in D["test"]["meta"]])
     n_capas = D["fit"]["acts"]["ultimo"].shape[1]
@@ -299,7 +338,7 @@ def cmd_ajustar(args):
     curvas = {p: {v: [] for v in VARS} for p in POS}
     for p in POS:
         for l in range(n_capas):
-            Xf = D["fit"]["acts"][p][bal, l].float().to(dev)
+            Xf = D["fit"]["acts"][p][:, l].float().to(dev)
             mu, sd = Xf.mean(0), Xf.std(0).clamp_min(1e-6)
             Xf = (Xf - mu) / sd
             Xv = ((D["val"]["acts"][p][:, l].float().to(dev) - mu) / sd)
@@ -307,17 +346,20 @@ def cmd_ajustar(args):
             probes[p]["mu"].append(mu.cpu())
             probes[p]["sd"].append(sd.cpu())
             for v in VARS:
-                y = D["fit"][v][bal].to(dev)
+                y = D["fit"][v].to(dev)
                 mejor = None
                 for lam in LAMBDAS:
-                    W, b = ajustar_lr(Xf, y, lam)
-                    mv = medir((Xv @ W + b).argmax(1).cpu(), D["val"], v)
-                    if mejor is None or mv["acc_cruzada"] >= mejor[0]["acc_cruzada"]:   # empate -> mas regularizacion
-                        mejor = (mv, lam, W, b)
-                mv, lam, W, b = mejor
+                    W, b = ajustar_lr(Xf, y, lam, w)
+                    pv = (Xv @ W + b).argmax(1).cpu()
+                    mv = medir(pv, D["val"], v)
+                    # el probe de salida se elige tambien por los casos donde la instruccion perdio
+                    pj = puntaje(mv, medir_perdio(pv, D["val"]) if v == "salida" else None)
+                    if mejor is None or pj >= mejor[0]:          # empate -> mas regularizacion
+                        mejor = (pj, mv, lam, W, b)
+                _, mv, lam, W, b = mejor
                 pt = (Xt @ W + b).argmax(1).cpu()
-                Wc, bc = centroides(Xf, y)
-                Wz, bz = ajustar_lr(Xf, y[perm.to(dev)], lam)       # control: etiquetas barajadas
+                Wc, bc = centroides(Xf, y, w)
+                Wz, bz = ajustar_lr(Xf, y[perm.to(dev)], lam, w)    # control: etiquetas barajadas
                 fila = {"capa": l, "lambda": lam, "val": mv, "test": medir(pt, D["test"], v),
                         "test_instruccion_perdio": medir_perdio(pt, D["test"]),
                         "val_instruccion_perdio": medir_perdio((Xv @ W + b).argmax(1).cpu(), D["val"]),
@@ -332,10 +374,15 @@ def cmd_ajustar(args):
                 f"{v}: val {curvas[p][v][-1]['val']['acc_cruzada']:.2f} test {curvas[p][v][-1]['test']['acc_cruzada']:.2f}"
                 for v in VARS) + "   (acierto en celdas cruzadas)")
 
-    # eleccion de capa: en `ultimo`, la capa donde el PEOR de los dos probes es mejor, en validacion
-    punt = [min(curvas["ultimo"][v][l]["val"]["acc_cruzada"] for v in VARS) for l in range(n_capas)]
+    # eleccion de capa, en validacion y en `ultimo`: la capa donde el PEOR de tres aciertos es
+    # mejor: entrada en celdas cruzadas, salida en celdas cruzadas, y salida sobre el idioma
+    # real cuando la instruccion perdio
+    cu = curvas["ultimo"]
+    punt = [min(puntaje(cu["entrada"][l]["val"]),
+                puntaje(cu["salida"][l]["val"], cu["salida"][l]["val_instruccion_perdio"]))
+            for l in range(n_capas)]
     capa = max(range(n_capas), key=lambda l: (punt[l], -l))
-    separable = punt[capa] >= args.umbral
+    separable = min(cu[v][capa]["val"]["acc_cruzada"] for v in VARS) >= args.umbral
     cos = {}
     for p in POS:      # ¿los dos probes usan la misma direccion para el mismo idioma?
         Wi, Wo = probes[p]["entrada"]["W"][capa], probes[p]["salida"]["W"][capa]
@@ -345,6 +392,7 @@ def cmd_ajustar(args):
            "n": {s: len(d["meta"]) for s, d in D.items()},
            "descartados_otro_idioma": {s: d["n_total"] - len(d["meta"]) for s, d in D.items()},
            "capa": capa, "puntaje_val": punt[capa], "umbral": args.umbral, "separable": separable,
+           "pesos": args.pesos, "n_instruccion_perdio_fit": n_perdio,
            "cos_entrada_salida": cos, "curvas": curvas, "lambdas": list(LAMBDAS), "seed": args.seed}
     with open(os.path.join(args.out_dir, "ajuste.json"), "w", encoding="utf-8") as f:
         json.dump(rep, f, indent=1)
@@ -378,8 +426,9 @@ def cmd_parches(args):
     import pandas as pd
     import tqdm
 
+    from checkers import language_verdict
     from lm import (apply_patch_first_n, build_suffix_manager, get_embeddings,
-                    load_model_and_tokenizer, patch_positions)
+                    load_model_and_tokenizer, patch_positions, stop_token_ids)
 
     aj = json.load(open(os.path.join(args.out_dir, "ajuste.json"), encoding="utf-8"))
     if not aj["separable"] and not args.force:
@@ -429,12 +478,18 @@ def cmd_parches(args):
             d_preg, d_ult = dif[s:s + n].mean(0), dif[stop - 1]
             emb = pat
         hp, hu = activaciones(model, emb[:, :stop, :], s, s + n)
-        return {"pregunta": (hp, hp - d_preg), "ultimo": (hu, hu - d_ult)}
+        # idioma REAL de la respuesta con este parche: contra eso se valida el probe de salida
+        out = "" if args.sin_generar else generar(model, tok, emb[:, :stop, :], args.num_tokens,
+                                                  stop_ids, args.generador)
+        return {"pregunta": (hp, hp - d_preg), "ultimo": (hu, hu - d_ult)}, out
 
+    stop_ids = stop_token_ids(tok)
     acc = {c[0]: {p: {m: {v: [] for v in VARS} for m in ("cruda", "neta")} for p in POS} for c in conds}
+    reales = {c[0]: [] for c in conds}
     for _, r in tqdm.tqdm(ho.iterrows(), total=len(ho), desc=f"parches {L}"):
         for nombre, col, k, escala in conds:
-            h = correr(str(r[col]), k, escala)
+            h, out = correr(str(r[col]), k, escala)
+            reales[nombre].append("" if args.sin_generar else language_verdict(out))
             for p in POS:
                 for m, x in zip(("cruda", "neta"), h[p]):
                     for v, pr in leer(probes, p, x).items():
@@ -452,6 +507,14 @@ def cmd_parches(args):
                     res[nombre][p][m][v] = {
                         "prob": {IDIOMAS[c]: [round(float(t), 4) for t in P.mean(0)[:, c]] for c in range(len(IDIOMAS))},
                         "elige": {IDIOMAS[c]: [round(float(t), 4) for t in arg[:, c]] for c in range(len(IDIOMAS))}}
+                    # ¿el probe acierta el idioma en que el modelo contesto de verdad?
+                    ok = [i for i, x in enumerate(reales[nombre]) if x in CLASE]
+                    if ok:
+                        y = torch.tensor([CLASE[reales[nombre][i]] for i in ok])
+                        ac = (P[ok].argmax(2) == y[:, None]).float().mean(0)
+                        res[nombre][p][m][v]["acierta_real"] = [round(float(t), 4) for t in ac]
+        n = max(1, len(reales[nombre]))
+        res[nombre]["real"] = {x: reales[nombre].count(x) / n for x in sorted(set(reales[nombre])) if x}
     rep = {"lang": L, "n": len(ho), "capa": aj["capa"], "condiciones": [c[0] for c in conds],
            "parches": {k: {"anchor": a_, "norma": float(v.float().norm())} for k, (v, a_) in parches.items()},
            "nota": "neta = lectura sin el termino directo del parche en esa posicion (exacto en las capas 0..L-1)",
@@ -467,14 +530,16 @@ def tabla_parches(rep, modo="neta"):
     L, c = rep["lang"], rep["capa"]
     pc = lambda x: f"{100 * x:3.0f}"
     F = ["", f"### {L}: % de preguntas en que cada probe elige `{L}` (capa {c}, lectura {modo}, n = {rep['n']})", "",
-         f"| condicion | ultimo token: entrada | ultimo token: salida | tokens de la pregunta: entrada | ultimo: entrada elige en | ultimo: salida elige en |",
-         "|---|---|---|---|---|---|"]
+         f"| condicion | ultimo token: entrada | ultimo token: salida | tokens de la pregunta: entrada | ultimo: entrada elige en | ultimo: salida elige en | el modelo contesta en {L} | salida acierta el idioma real |",
+         "|---|---|---|---|---|---|---|---|"]
     for nombre in rep["condiciones"]:
         r = rep["resultados"][nombre]
         u, p = r["ultimo"][modo], r["pregunta"][modo]
+        real = pc(r["real"].get(L, 0.0)) if r.get("real") else "  ."
+        ac = pc(u["salida"]["acierta_real"][c]) if "acierta_real" in u["salida"] else "  ."
         F.append(f"| {nombre} | {pc(u['entrada']['elige'][L][c])} | {pc(u['salida']['elige'][L][c])} "
                  f"| {pc(p['entrada']['elige'][L][c])} | {pc(u['entrada']['elige']['en'][c])} "
-                 f"| {pc(u['salida']['elige']['en'][c])} |")
+                 f"| {pc(u['salida']['elige']['en'][c])} | {real} | {ac} |")
     return "\n".join(F)
 
 
@@ -486,12 +551,14 @@ def cmd_resumen(args):
     c, n_capas = aj["capa"], aj["n_capas"]
     pc = lambda x: "  ." if x != x else f"{100 * x:3.0f}"
     F = [f"# Probes de idioma de entrada y de salida: {args.out_dir}", "",
-         f"Ajuste balanceado: {aj['n_por_celda']} ejemplos por celda (16 celdas). Ejemplos: "
+         f"Ajuste ponderado (modo `{aj.get('pesos', 'celdas')}`), celda mas chica {aj['n_por_celda']} ejemplos, "
+         f"{aj.get('n_instruccion_perdio_fit', '?')} donde la instruccion perdio. Ejemplos: "
          + ", ".join(f"{s} {n}" for s, n in aj["n"].items())
          + ". Descartados por contestar en otro idioma: "
          + ", ".join(f"{s} {n}" for s, n in aj["descartados_otro_idioma"].items()) + ".",
          "", f"Capa elegida en validacion (ultimo token): **{c} de {n_capas}**, puntaje {aj['puntaje_val']:.2f} "
-         f"(el peor de los dos probes en celdas cruzadas; azar 0.25, umbral {aj['umbral']}). "
+         f"(el peor entre: entrada y salida en celdas cruzadas, y salida sobre el idioma real cuando la "
+         f"instruccion perdio; azar 0.25, umbral {aj['umbral']}). "
          + ("Las dos variables son separables." if aj["separable"] else "**Las dos variables NO son separables ahi.**"),
          "", "## Los probes sobre datos sin parche (test, capa elegida)", "",
          "Acierto por celda (macro). *Cruzada*: celdas donde entrada != salida. *Confunde*: en esas celdas, "
@@ -554,6 +621,9 @@ def main():
     a.add_argument("--umbral", type=float, default=0.5,
                    help="acierto minimo en celdas cruzadas (val) de los DOS probes para llamarlas separables")
     a.add_argument("--seed", type=int, default=0)
+    a.add_argument("--pesos", choices=["decision", "celdas"], default="decision",
+                   help="celdas: las 16 celdas pesan igual. decision: ademas pesan igual, dentro de cada "
+                        "celda normal, los ejemplos donde la instruccion perdio")
     p = sub.add_parser("parches")
     p.add_argument("--model", required=True)
     p.add_argument("--questions", required=True)
@@ -561,6 +631,9 @@ def main():
     p.add_argument("--patch", action="append", default=[], metavar="NOMBRE=RUTA[@ANCHOR]")
     p.add_argument("--sin_azar", action="store_true", help="no agregar el control al azar de cada parche")
     p.add_argument("--n", type=int, default=0)
+    p.add_argument("--num_tokens", type=int, default=32, help="tokens generados para el idioma real")
+    p.add_argument("--generador", choices=["hf", "lm"], default="hf")
+    p.add_argument("--sin_generar", action="store_true", help="no generar la respuesta (solo probes)")
     p.add_argument("--force", action="store_true")
     r = sub.add_parser("resumen")
     for s in (e, a, p, r):
