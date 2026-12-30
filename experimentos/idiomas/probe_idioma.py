@@ -246,11 +246,15 @@ def pesos(d, modo):
     return w / w.sum()
 
 
-def ajustar_lr(X, y, lam, w, iters=200):
-    """Regresion logistica multinomial con L2 y pesos por ejemplo: (W [d, C], b [C])."""
+def ajustar_lr(X, y, lam, w, iters=100, init=None):
+    """Regresion logistica multinomial con L2 y pesos por ejemplo: (W [d, C], b [C]).
+    `init`: (W, b) desde donde arrancar (la solucion del lambda anterior)."""
     C = len(IDIOMAS)
-    W = torch.zeros(X.shape[1], C, device=X.device, requires_grad=True)
-    b = torch.zeros(C, device=X.device, requires_grad=True)
+    if init is None:
+        W = torch.zeros(X.shape[1], C, device=X.device, requires_grad=True)
+        b = torch.zeros(C, device=X.device, requires_grad=True)
+    else:
+        W, b = init[0].clone().requires_grad_(True), init[1].clone().requires_grad_(True)
     opt = torch.optim.LBFGS([W, b], max_iter=iters, history_size=20, line_search_fn="strong_wolfe")
 
     def cierre():
@@ -333,10 +337,17 @@ def cmd_ajustar(args):
     n_capas = D["fit"]["acts"]["ultimo"].shape[1]
     d_model = D["fit"]["acts"]["ultimo"].shape[2]
 
+    # Un solo lambda por (posicion, variable), comun a todas las capas: el que da el mejor puntaje
+    # de validacion promediado sobre las capas. Con un lambda distinto por capa, capas vecinas
+    # quedaban con probes de regularizacion muy distinta y su lectura fuera de distribucion (los
+    # parches) saltaba de una capa a la siguiente.
+    lams = sorted(LAMBDAS, reverse=True)
     probes = {p: {v: {k: [] for k in ("W", "b", "Wc", "bc")} for v in VARS} | {"mu": [], "sd": []}
               for p in POS}
     curvas = {p: {v: [] for v in VARS} for p in POS}
+    lam_elegido = {p: {} for p in POS}
     for p in POS:
+        guard = {v: [] for v in VARS}
         for l in range(n_capas):
             Xf = D["fit"]["acts"][p][:, l].float().to(dev)
             mu, sd = Xf.mean(0), Xf.std(0).clamp_min(1e-6)
@@ -347,32 +358,40 @@ def cmd_ajustar(args):
             probes[p]["sd"].append(sd.cpu())
             for v in VARS:
                 y = D["fit"][v].to(dev)
-                mejor = None
-                for lam in LAMBDAS:
-                    W, b = ajustar_lr(Xf, y, lam, w)
+                cand, ini = {}, None
+                for lam in lams:                                   # de mas a menos regularizacion, en caliente
+                    W, b = ajustar_lr(Xf, y, lam, w, init=ini)
+                    ini = (W, b)
                     pv = (Xv @ W + b).argmax(1).cpu()
-                    mv = medir(pv, D["val"], v)
-                    # el probe de salida se elige tambien por los casos donde la instruccion perdio
-                    pj = puntaje(mv, medir_perdio(pv, D["val"]) if v == "salida" else None)
-                    if mejor is None or pj >= mejor[0]:          # empate -> mas regularizacion
-                        mejor = (pj, mv, lam, W, b)
-                _, mv, lam, W, b = mejor
-                pt = (Xt @ W + b).argmax(1).cpu()
+                    # el probe de salida se juzga tambien por los casos donde la instruccion perdio
+                    pj = puntaje(medir(pv, D["val"], v), medir_perdio(pv, D["val"]) if v == "salida" else None)
+                    cand[lam] = {"W": W.cpu(), "b": b.cpu(), "pv": pv, "pt": (Xt @ W + b).argmax(1).cpu(), "pj": pj}
                 Wc, bc = centroides(Xf, y, w)
-                Wz, bz = ajustar_lr(Xf, y[perm.to(dev)], lam, w)    # control: etiquetas barajadas
-                fila = {"capa": l, "lambda": lam, "val": mv, "test": medir(pt, D["test"], v),
-                        "test_instruccion_perdio": medir_perdio(pt, D["test"]),
-                        "val_instruccion_perdio": medir_perdio((Xv @ W + b).argmax(1).cpu(), D["val"]),
-                        "test_redaccion_nueva": medir(pt, D["test"], v, nueva),
-                        "test_sin_instruccion": medir(pt, D["test"], v, plain),
-                        "test_centroides": medir((Xt @ Wc + bc).argmax(1).cpu(), D["test"], v),
-                        "test_barajado": medir((Xt @ Wz + bz).argmax(1).cpu(), D["test"], v)}
-                curvas[p][v].append(fila)
-                for k, t in (("W", W), ("b", b), ("Wc", Wc), ("bc", bc)):
-                    probes[p][v][k].append(t.cpu())
+                Wz, bz = ajustar_lr(Xf, y[perm.to(dev)], lams[len(lams) // 2], w)    # control: etiquetas barajadas
+                guard[v].append({"cand": cand, "Wc": Wc.cpu(), "bc": bc.cpu(),
+                                 "pt_c": (Xt @ Wc + bc).argmax(1).cpu(), "pt_z": (Xt @ Wz + bz).argmax(1).cpu()})
             print(f"  {p:<8} capa {l:>2}  " + "  ".join(
-                f"{v}: val {curvas[p][v][-1]['val']['acc_cruzada']:.2f} test {curvas[p][v][-1]['test']['acc_cruzada']:.2f}"
-                for v in VARS) + "   (acierto en celdas cruzadas)")
+                f"{v}: " + " ".join(f"{guard[v][-1]['cand'][lam]['pj']:.2f}" for lam in lams) for v in VARS)
+                + f"   (puntaje de validacion con lambda = {lams})", flush=True)
+        for v in VARS:
+            media = {lam: sum(g["cand"][lam]["pj"] for g in guard[v]) / n_capas for lam in lams}
+            lam = max(lams, key=lambda x: (round(media[x], 4), x))       # empate -> mas regularizacion
+            lam_elegido[p][v] = lam
+            print(f"  {p} / {v}: lambda {lam}  (puntaje medio por lambda: "
+                  + ", ".join(f"{x}: {media[x]:.3f}" for x in lams) + ")")
+            for l, g in enumerate(guard[v]):
+                c = g["cand"][lam]
+                curvas[p][v].append({
+                    "capa": l, "lambda": lam, "val": medir(c["pv"], D["val"], v), "test": medir(c["pt"], D["test"], v),
+                    "test_instruccion_perdio": medir_perdio(c["pt"], D["test"]),
+                    "val_instruccion_perdio": medir_perdio(c["pv"], D["val"]),
+                    "test_redaccion_nueva": medir(c["pt"], D["test"], v, nueva),
+                    "test_sin_instruccion": medir(c["pt"], D["test"], v, plain),
+                    "test_centroides": medir(g["pt_c"], D["test"], v),
+                    "test_centroides_instruccion_perdio": medir_perdio(g["pt_c"], D["test"]),
+                    "test_barajado": medir(g["pt_z"], D["test"], v)})
+                for k, t in (("W", c["W"]), ("b", c["b"]), ("Wc", g["Wc"]), ("bc", g["bc"])):
+                    probes[p][v][k].append(t)
 
     # eleccion de capa, en validacion y en `ultimo`: la capa donde el PEOR de tres aciertos es
     # mejor: entrada en celdas cruzadas, salida en celdas cruzadas, y salida sobre el idioma
@@ -392,7 +411,7 @@ def cmd_ajustar(args):
            "n": {s: len(d["meta"]) for s, d in D.items()},
            "descartados_otro_idioma": {s: d["n_total"] - len(d["meta"]) for s, d in D.items()},
            "capa": capa, "puntaje_val": punt[capa], "umbral": args.umbral, "separable": separable,
-           "pesos": args.pesos, "n_instruccion_perdio_fit": n_perdio,
+           "pesos": args.pesos, "n_instruccion_perdio_fit": n_perdio, "lambda": lam_elegido,
            "cos_entrada_salida": cos, "curvas": curvas, "lambdas": list(LAMBDAS), "seed": args.seed}
     with open(os.path.join(args.out_dir, "ajuste.json"), "w", encoding="utf-8") as f:
         json.dump(rep, f, indent=1)
@@ -415,11 +434,19 @@ def azar_como(ref, seed=0):
     return v / v.norm(dim=-1, keepdim=True) * ref.float().cpu().norm(dim=-1, keepdim=True)
 
 
+LECTURAS = VARS + tuple(v + "_c" for v in VARS)      # _c: el clasificador de centroides
+
+
 def leer(probes, pos, x):
-    """x [L+1, d] -> {variable: probabilidades [L+1, C]} con el probe de cada capa."""
+    """x [L+1, d] -> {lectura: probabilidades [L+1, C]} con el probe de cada capa. `entrada` y
+    `salida` son la regresion logistica; `entrada_c` y `salida_c`, el clasificador de centroides
+    (diferencia de medias), que no tiene hiperparametros y sirve de chequeo de robustez."""
     z = (x - probes[pos]["mu"]) / probes[pos]["sd"]
-    return {v: torch.softmax(torch.einsum("ld,ldc->lc", z, probes[pos][v]["W"]) + probes[pos][v]["b"], dim=1)
-            for v in VARS}
+    out = {}
+    for v in VARS:
+        out[v] = torch.softmax(torch.einsum("ld,ldc->lc", z, probes[pos][v]["W"]) + probes[pos][v]["b"], dim=1)
+        out[v + "_c"] = torch.softmax(torch.einsum("ld,ldc->lc", z, probes[pos][v]["Wc"]) + probes[pos][v]["bc"], dim=1)
+    return out
 
 
 def cmd_parches(args):
@@ -484,7 +511,7 @@ def cmd_parches(args):
         return {"pregunta": (hp, hp - d_preg), "ultimo": (hu, hu - d_ult)}, out
 
     stop_ids = stop_token_ids(tok)
-    acc = {c[0]: {p: {m: {v: [] for v in VARS} for m in ("cruda", "neta")} for p in POS} for c in conds}
+    acc = {c[0]: {p: {m: {v: [] for v in LECTURAS} for m in ("cruda", "neta")} for p in POS} for c in conds}
     reales = {c[0]: [] for c in conds}
     for _, r in tqdm.tqdm(ho.iterrows(), total=len(ho), desc=f"parches {L}"):
         for nombre, col, k, escala in conds:
@@ -501,7 +528,7 @@ def cmd_parches(args):
             res[nombre][p] = {}
             for m in ("cruda", "neta"):
                 res[nombre][p][m] = {}
-                for v in VARS:
+                for v in LECTURAS:
                     P = torch.stack(acc[nombre][p][m][v])                      # [n, L+1, C]
                     arg = torch.nn.functional.one_hot(P.argmax(2), len(IDIOMAS)).float().mean(0)
                     res[nombre][p][m][v] = {
@@ -540,6 +567,55 @@ def tabla_parches(rep, modo="neta"):
         F.append(f"| {nombre} | {pc(u['entrada']['elige'][L][c])} | {pc(u['salida']['elige'][L][c])} "
                  f"| {pc(p['entrada']['elige'][L][c])} | {pc(u['entrada']['elige']['en'][c])} "
                  f"| {pc(u['salida']['elige']['en'][c])} | {real} | {ac} |")
+    return "\n".join(F)
+
+
+def profundidades(n_capas, elegida):
+    """Capas en las que se resumen los parches: L/4, L/2 y 3L/4 (las de la tabla de estados
+    internos del paper, fijadas antes de este experimento), la ultima y la elegida."""
+    return sorted({n_capas // 4, n_capas // 2, (3 * n_capas) // 4, n_capas, elegida})
+
+
+def tabla_capas(rep, n_capas, modo="neta", suf=""):
+    """Por condicion y por profundidad, en el ULTIMO token: % en que el probe de entrada elige L /
+    % en que el probe de salida elige L / % en que el probe de salida acierta el idioma real."""
+    L = rep["lang"]
+    pc = lambda x: "  ." if x is None else f"{100 * x:3.0f}"
+    capas = profundidades(n_capas, rep["capa"])
+    F = ["", f"### {L}: por profundidad, ultimo token, lectura {modo}"
+         + (", clasificador de centroides" if suf else "") + f" (n = {rep['n']})", "",
+         f"Cada celda: probe de entrada elige `{L}` / probe de salida elige `{L}` / el probe de salida acierta "
+         "el idioma en que el modelo contesto.", "",
+         f"| condicion | contesta en {L} | " + " | ".join(
+             f"capa {c}" + (" (elegida)" if c == rep["capa"] else "") for c in capas) + " |",
+         "|---|---|" + "---|" * len(capas)]
+    for nombre in rep["condiciones"]:
+        r = rep["resultados"][nombre]
+        u = r["ultimo"][modo]
+        if "entrada" + suf not in u:
+            continue
+        ac = u["salida" + suf].get("acierta_real")
+        F.append(f"| {nombre} | {pc(r['real'].get(L, 0.0)) if r.get('real') else '  .'} | " + " | ".join(
+            f"{pc(u['entrada' + suf]['elige'][L][c])} / {pc(u['salida' + suf]['elige'][L][c])} / {pc(ac[c] if ac else None)}"
+            for c in capas) + " |")
+    return "\n".join(F)
+
+
+def tabla_curva(rep, n_capas, modo="neta"):
+    """Curva completa por capa de las condiciones principales: entrada elige L / salida elige L
+    en el ultimo token, y entrada elige L sobre los tokens de la pregunta."""
+    L = rep["lang"]
+    pc = lambda x: f"{100 * x:3.0f}"
+    conds = [c for c in ("nativo", "shared", "q3", "h3", "Den", "azar_shared", "azar_h3") if c in rep["resultados"]]
+    F = ["", f"### {L}: curva por capa (ultimo token: entrada / salida; entre parentesis, entrada sobre los "
+         "tokens de la pregunta)", "", "| capa | " + " | ".join(conds) + " |", "|---|" + "---|" * len(conds)]
+    for l in range(n_capas + 1):
+        fila = []
+        for c in conds:
+            r = rep["resultados"][c]
+            fila.append(f"{pc(r['ultimo'][modo]['entrada']['elige'][L][l])} / {pc(r['ultimo'][modo]['salida']['elige'][L][l])}"
+                        f" ({pc(r['pregunta'][modo]['entrada']['elige'][L][l])})")
+        F.append(f"| {l} | " + " | ".join(fila) + " |")
     return "\n".join(F)
 
 
@@ -592,12 +668,22 @@ def cmd_resumen(args):
               "Pregunta held-out en ingles + parche hacia L (`resta_*`: pregunta en L menos el parche). "
               "Header-3 no puede cambiar los tokens de la pregunta: su columna `tokens de la pregunta` "
               "queda en el valor de `ingles` por construccion."]
+        reps = {L: json.load(open(os.path.join(args.out_dir, f"parches_{L}.json"), encoding="utf-8")) for L in hay}
         for L in hay:
-            rep = json.load(open(os.path.join(args.out_dir, f"parches_{L}.json"), encoding="utf-8"))
-            F.append(tabla_parches(rep, "neta"))
-            crudo = tabla_parches(rep, "cruda")
-            if crudo.split("\n", 3)[3] != F[-1].split("\n", 3)[3]:
-                F.append(crudo)
+            F.append(tabla_capas(reps[L], n_capas))
+        if all("entrada_c" in r["resultados"]["ingles"]["ultimo"]["neta"] for r in reps.values()):
+            F += ["", "## Chequeo de robustez: clasificador de centroides en vez de regresion logistica"]
+            for L in hay:
+                F.append(tabla_capas(reps[L], n_capas, "neta", "_c"))
+        F += ["", "## Capa elegida, con mas detalle"]
+        for L in hay:
+            F.append(tabla_parches(reps[L], "neta"))
+        F += ["", "## Lectura cruda (sin restar el termino directo del parche)"]
+        for L in hay:
+            F.append(tabla_capas(reps[L], n_capas, "cruda"))
+        F += ["", "## Curvas completas"]
+        for L in hay:
+            F.append(tabla_curva(reps[L], n_capas))
     out = os.path.join(args.out_dir, "resumen.md")
     open(out, "w", encoding="utf-8").write("\n".join(F) + "\n")
     print("\n".join(F))
