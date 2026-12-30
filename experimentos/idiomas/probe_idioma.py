@@ -508,14 +508,17 @@ def cmd_parches(args):
         # idioma REAL de la respuesta con este parche: contra eso se valida el probe de salida
         out = "" if args.sin_generar else generar(model, tok, emb[:, :stop, :], args.num_tokens,
                                                   stop_ids, args.generador)
-        return {"pregunta": (hp, hp - d_preg), "ultimo": (hu, hu - d_ult)}, out
+        return {"pregunta": (hp, hp - d_preg), "ultimo": (hu, hu - d_ult)}, out, d_ult
 
     stop_ids = stop_token_ids(tok)
     acc = {c[0]: {p: {m: {v: [] for v in LECTURAS} for m in ("cruda", "neta")} for p in POS} for c in conds}
     reales = {c[0]: [] for c in conds}
+    guard = {c[0]: {"ultimo": [], "directo": []} for c in conds}     # para `robustez`: otros probes, sin GPU
     for _, r in tqdm.tqdm(ho.iterrows(), total=len(ho), desc=f"parches {L}"):
         for nombre, col, k, escala in conds:
-            h, out = correr(str(r[col]), k, escala)
+            h, out, d_ult = correr(str(r[col]), k, escala)
+            guard[nombre]["ultimo"].append(h["ultimo"][0].half())
+            guard[nombre]["directo"].append(d_ult.half())
             reales[nombre].append("" if args.sin_generar else language_verdict(out))
             for p in POS:
                 for m, x in zip(("cruda", "neta"), h[p]):
@@ -542,6 +545,11 @@ def cmd_parches(args):
                         res[nombre][p][m][v]["acierta_real"] = [round(float(t), 4) for t in ac]
         n = max(1, len(reales[nombre]))
         res[nombre]["real"] = {x: reales[nombre].count(x) / n for x in sorted(set(reales[nombre])) if x}
+    os.makedirs(os.path.join(args.out_dir, "acts"), exist_ok=True)
+    torch.save({"lang": L, "reales": reales,
+                "ultimo": {k: torch.stack(g["ultimo"]) for k, g in guard.items()},        # [n, L+1, d] crudo
+                "directo": {k: torch.stack(g["directo"]) for k, g in guard.items()}},     # [n, d]
+               os.path.join(args.out_dir, "acts", f"parches_{L}.pt"))
     rep = {"lang": L, "n": len(ho), "capa": aj["capa"], "condiciones": [c[0] for c in conds],
            "parches": {k: {"anchor": a_, "norma": float(v.float().norm())} for k, (v, a_) in parches.items()},
            "nota": "neta = lectura sin el termino directo del parche en esa posicion (exacto en las capas 0..L-1)",
@@ -567,6 +575,73 @@ def tabla_parches(rep, modo="neta"):
         F.append(f"| {nombre} | {pc(u['entrada']['elige'][L][c])} | {pc(u['salida']['elige'][L][c])} "
                  f"| {pc(p['entrada']['elige'][L][c])} | {pc(u['entrada']['elige']['en'][c])} "
                  f"| {pc(u['salida']['elige']['en'][c])} | {real} | {ac} |")
+    return "\n".join(F)
+
+
+def cmd_robustez(args):
+    """¿La lectura de los parches depende del probe concreto? En las profundidades del resumen
+    y en el ultimo token, se reajustan los dos probes (a) con cada lambda de la grilla y (b) con
+    remuestreos bootstrap de las PREGUNTAS del ajuste (al lambda elegido), y se vuelve a leer
+    cada parche con cada uno. Usa las activaciones que guarda `parches`: no corre el modelo."""
+    dev = args.device if torch.cuda.is_available() else "cpu"
+    aj = json.load(open(os.path.join(args.out_dir, "ajuste.json"), encoding="utf-8"))
+    D = cargar(args.out_dir, "fit")
+    capas = profundidades(aj["n_capas"], aj["capa"])
+    filas = torch.tensor([m["fila"] for m in D["meta"]])
+    preguntas = filas.unique()
+    g = torch.Generator().manual_seed(args.seed)
+    # variantes: (nombre, indices de ejemplos, {variable: lambda})
+    todo = torch.arange(len(filas))
+    variantes = [(f"lambda_{lam}", todo, {v: lam for v in VARS}) for lam in LAMBDAS]
+    for b in range(args.bootstrap):
+        elegidas = preguntas[torch.randint(len(preguntas), (len(preguntas),), generator=g)]
+        idx = torch.cat([(filas == q).nonzero().squeeze(1) for q in elegidas])
+        variantes.append((f"boot_{b}", idx, dict(aj["lambda"]["ultimo"])))
+    langs = [L for L in IDIOMAS[1:] if os.path.exists(os.path.join(args.out_dir, "acts", f"parches_{L}.pt"))]
+    P = {L: torch.load(os.path.join(args.out_dir, "acts", f"parches_{L}.pt"), map_location="cpu") for L in langs}
+    res = {L: {} for L in langs}
+    for nombre, idx, lam in variantes:
+        sub = {k: D[k][idx] for k in ("entrada", "salida", "pedido")}
+        w = pesos(sub, aj.get("pesos", "decision")).to(dev)
+        for c in capas:
+            Xf = D["acts"]["ultimo"][idx, c].float().to(dev)
+            mu, sd = Xf.mean(0), Xf.std(0).clamp_min(1e-6)
+            Xf = (Xf - mu) / sd
+            Wb = {v: ajustar_lr(Xf, sub[v].to(dev), lam[v], w) for v in VARS}
+            for L in langs:
+                for cond, H in P[L]["ultimo"].items():
+                    x = H[:, c].float() - P[L]["directo"][cond].float()      # lectura neta, como en `parches`
+                    z = (x.to(dev) - mu) / sd
+                    r = res[L].setdefault(cond, {}).setdefault(str(c), {v: {} for v in VARS})
+                    for v in VARS:
+                        pred = (z @ Wb[v][0] + Wb[v][1]).argmax(1).cpu()
+                        r[v][nombre] = float((pred == CLASE[L]).float().mean())
+        print(f"  {nombre} listo", flush=True)
+    out = {"capas": capas, "bootstrap": args.bootstrap, "lambdas": list(LAMBDAS), "resultados": res}
+    with open(os.path.join(args.out_dir, "robustez.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1)
+    print(tabla_robustez(out))
+
+
+def tabla_robustez(rb):
+    """Por condicion y profundidad: % en que el probe elige L, como [minimo-maximo] sobre los
+    remuestreos bootstrap y, entre parentesis, sobre los lambdas de la grilla."""
+    pc = lambda x: f"{100 * x:.0f}"
+    F = []
+    for L, res in rb["resultados"].items():
+        for v in VARS:
+            F += ["", f"### {L}: probe de {v} elige `{L}`, ultimo token. Rango sobre {rb['bootstrap']} remuestreos "
+                  "bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)", "",
+                  "| condicion | " + " | ".join(f"capa {c}" for c in rb["capas"]) + " |",
+                  "|---|" + "---|" * len(rb["capas"])]
+            for cond, porcapa in res.items():
+                celdas = []
+                for c in rb["capas"]:
+                    d = porcapa[str(c)][v]
+                    bo = [x for k, x in d.items() if k.startswith("boot_")]
+                    la = [x for k, x in d.items() if k.startswith("lambda_")]
+                    celdas.append((f"{pc(min(bo))}-{pc(max(bo))}" if bo else ".") + f" ({pc(min(la))}-{pc(max(la))})")
+                F.append(f"| {cond} | " + " | ".join(celdas) + " |")
     return "\n".join(F)
 
 
@@ -675,6 +750,10 @@ def cmd_resumen(args):
             F += ["", "## Chequeo de robustez: clasificador de centroides en vez de regresion logistica"]
             for L in hay:
                 F.append(tabla_capas(reps[L], n_capas, "neta", "_c"))
+        rp = os.path.join(args.out_dir, "robustez.json")
+        if os.path.exists(rp):
+            F += ["", "## Robustez de la lectura: otros lambdas y remuestreos del ajuste"]
+            F.append(tabla_robustez(json.load(open(rp, encoding="utf-8"))))
         F += ["", "## Capa elegida, con mas detalle"]
         for L in hay:
             F.append(tabla_parches(reps[L], "neta"))
@@ -722,11 +801,15 @@ def main():
     p.add_argument("--sin_generar", action="store_true", help="no generar la respuesta (solo probes)")
     p.add_argument("--force", action="store_true")
     r = sub.add_parser("resumen")
-    for s in (e, a, p, r):
+    rb = sub.add_parser("robustez")
+    rb.add_argument("--bootstrap", type=int, default=10)
+    rb.add_argument("--seed", type=int, default=0)
+    for s in (e, a, p, r, rb):
         s.add_argument("--out_dir", required=True)
         s.add_argument("--device", default="cuda:0")
     args = ap.parse_args()
-    {"extraer": cmd_extraer, "ajustar": cmd_ajustar, "parches": cmd_parches, "resumen": cmd_resumen}[args.cmd](args)
+    {"extraer": cmd_extraer, "ajustar": cmd_ajustar, "parches": cmd_parches, "resumen": cmd_resumen,
+     "robustez": cmd_robustez}[args.cmd](args)
 
 
 if __name__ == "__main__":
