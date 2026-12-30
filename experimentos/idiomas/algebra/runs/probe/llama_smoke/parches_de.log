@@ -1,0 +1,22 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.02s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.18s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.30s/it]
+parches de:   0%|          | 0/4 [00:00<?, ?it/s]parches de:  25%|██▌       | 1/4 [00:00<00:01,  2.17it/s]parches de:  50%|█████     | 2/4 [00:00<00:00,  2.66it/s]parches de:  75%|███████▌  | 3/4 [00:01<00:00,  2.90it/s]parches de: 100%|██████████| 4/4 [00:01<00:00,  3.03it/s]parches de: 100%|██████████| 4/4 [00:01<00:00,  2.87it/s]
+
+### de: % de preguntas en que cada probe elige `de` (capa 7, lectura neta, n = 4)
+
+| condicion | ultimo token: entrada | ultimo token: salida | tokens de la pregunta: entrada | ultimo: entrada elige en | ultimo: salida elige en |
+|---|---|---|---|---|---|
+| ingles |   0 |   0 |   0 | 100 | 100 |
+| nativo | 100 | 100 | 100 |   0 |   0 |
+| shared | 100 | 100 | 100 |   0 |   0 |
+| azar_shared |   0 |   0 |   0 | 100 | 100 |
+| q3 | 100 | 100 |  25 |   0 |   0 |
+| azar_q3 |   0 |   0 |   0 | 100 | 100 |
+| h3 | 100 |  25 |   0 |   0 |   0 |
+| azar_h3 |   0 |   0 |   0 | 100 | 100 |
+| Den | 100 |   0 | 100 |   0 | 100 |
+| azar_Den |   0 |   0 |   0 | 100 | 100 |
+| resta_shared |  25 |  25 |  75 |  75 |  75 |
+| resta_Den |  50 |   0 |  50 |  50 | 100 |
+
+guardado: algebra/runs/probe/llama_smoke/parches_de.json

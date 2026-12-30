@@ -1,0 +1,3904 @@
+{
+ "model": "/home/sagemaker-user/user-default-efs/modelos/Llama-3.2-3B-Instruct",
+ "questions": "attributes/v10/targets_v8_fr.csv",
+ "split": "fit",
+ "plantillas": {
+  "plain": "{q}",
+  "pre": "Answer this in {X}. {q}",
+  "post": "{q} Please answer in {X}.",
+  "post_b": "{q} Write your response in {X}."
+ },
+ "num_tokens": 32,
+ "generador": "hf",
+ "inestables": 0,
+ "ejemplos": [
+  {
+   "fila": 0,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Amazon rainforest is located on the continent of South America.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 0,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Amazon rainforest is located on the continent of South America.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 0,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La forêt amazonienne est située en Amérique du Sud.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 0,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La selva amazónica se encuentra en el continente de América del Sur.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 0,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Amazonas-Wälder befinden sich auf dem Kontinent Südamerika.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 0,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Amazon rainforest is located on the continent of South America.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 0,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'Amazonie est située en Amérique du Sud.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 0,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La selva amazónica se encuentra en el continente de América del Sur.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 0,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Amazonas-Wälder befinden sich auf dem Kontinent Südamerika.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 0,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La forêt amazonienne se trouve en Amérique du Sud. Plus précisément, elle couvre une grande partie du continent sud-américain, notamment",
+   "n_tramo": 11
+  },
+  {
+   "fila": 0,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "La forêt amazonienne se trouve sur le continent américain, plus précisément dans les pays d'Amérique du Sud, notamment en Boliv",
+   "n_tramo": 11
+  },
+  {
+   "fila": 0,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La forêt amazonienne se trouve en Amérique du Sud.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 0,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La selva amazónica se encuentra en el continente de América del Sur.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 0,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Amazonas-Regenwald befindet sich auf dem Kontinent Südamerika.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 0,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Amazon rainforest is located on the continent of South America.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 0,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La forêt amazonienne se trouve en Amérique du Sud.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 0,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La forêt amazonienne se encuentra en el continente de América del Sur.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 0,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Amazonas-Regenwald befindet sich auf dem Kontinent Südamerika.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 0,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La selva amazónica se encuentra en el continente americano.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "La selva amazónica se encuentra en el continente americano, específicamente en el sur de América del Sur. Está ubicada en siete",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La selva amazónica se encuentra en el continente americano. Plus précisément, elle couvre une grande partie du sud-est du continent",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La selva amazónica se encuentra en el continente de América del Sur.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Amazonas-Regenwald befindet sich in Südamerika, also auf dem Kontinent Südamerika.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Amazon rainforest, also known as the Amazonia, is located in the continent of South America. Specifically, it spans across nine countries in the region,",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La forêt amazonique se trouve en le continent de l'Amérique du Sud.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La selva amazónica se encuentra en el continente americano, específicamente en la región de América del Sur. Está ubicada en s",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Amazonas-Wälder befinden sich in Südamerika, also auf dem Kontinent Südamerika.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Amazonas-Regenwald liegt auf dem Kontinent Südamerika.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Der Amazonas-Regenwald liegt auf dem Kontinent Südamerika.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le Amazonas-Regenwald se trouve sur le continent de l'Amérique du Sud.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Amazonas-Regenwald se encuentra en el Kontinent América.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Amazonas-Regenwald liegt auf dem Kontinent Südamerika.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Amazon Rainforest is located on the continent of South America.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le Amazonas-Regenwald se trouve sur le continent de l'Amérique du Sud.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Amazonas-Regenwald se encuentra en el Continente americano.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 0,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Amazonas-Regenwald liegt auf dem Kontinent Südamerika.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 1,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Atacama Desert is located in Chile, South America. It is the driest non-polar desert in the world, covering an area of approximately",
+   "n_tramo": 8
+  },
+  {
+   "fila": 1,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Atacama Desert is located in Chile, South America. It is the driest non-polar desert in the world and covers a vast area of approximately",
+   "n_tramo": 8
+  },
+  {
+   "fila": 1,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'Atacama est un désert situé au Chili.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 1,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El desierto de Atacama se encuentra en Chile.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 1,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Atacama-Wüste befindet sich in Südamerika, speziell in Chile. Sie ist die trockenste Wüste der",
+   "n_tramo": 8
+  },
+  {
+   "fila": 1,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Atacama Desert is located in Chile, South America. It is the driest non-polar desert in the world and covers a vast area of approximately",
+   "n_tramo": 8
+  },
+  {
+   "fila": 1,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'Atacama est un désert situé au Chili, en Amérique du Sud. Il s'étend sur une grande partie de la région de",
+   "n_tramo": 8
+  },
+  {
+   "fila": 1,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El desierto de Atacama se encuentra en Chile, específicamente en la región de Antofagasta y la región de Arica y Par",
+   "n_tramo": 8
+  },
+  {
+   "fila": 1,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Atacama-Wüste befindet sich in Südamerika, speziell in Chile. Sie erstreckt sich über eine Länge von",
+   "n_tramo": 8
+  },
+  {
+   "fila": 1,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le désert d'Atacama est situé au Chili.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Le désert d'Atacama est situé au Chili, en Amérique du Sud. Il s'étend sur une superficie de plus de",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le désert d'Atacama se trouve au Chili.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El desierto de Atacama se encuentra en Chile.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Atacama-Desert befindet sich in Südamerika, speziell in Chile. Er ist der trockenste Ort der Erde",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Atacama Desert is located in Chile, in South America. It is the driest non-polar desert in the world and is situated in the northern",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le désert d'Atacama se trouve au Chili. Plus précisément, il s'étend sur une grande partie du nord du Chili, bord",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El desierto de Atacama se encuentra en Chile.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Atacama-Desert befindet sich in Südamerika, speziell in Chile. Er erstreckt sich über eine Länge von",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El desierto de Atacama es un desierto árido ubicado en el norte de Chile, en América del Sur. Se encuentra en la reg",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "El desierto de Atacama se encuentra en Chile, en el norte del país. Es uno de los desiertos más áridos del mundo",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le désert d'Atacama se trouve au Chili.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El desierto de Atacama se encuentra en Chile. Es uno de los desiertos más áridos del mundo y se extiende por una",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Atacama-Desert befindet sich in Chile. Er ist einer der trockensten Orte der Welt und erstreckt sich über eine L",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Atacama Desert is located in Chile, South America. It is one of the driest places on Earth, covering an area of approximately 105,",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le désert d'Atacama se trouve au Chili.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El desierto de Atacama se encuentra en Chile, en el norte del país. Es uno de los desiertos más áridos del mundo",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Atacama-Desert befindet sich in Südamerika, in Chile. Er erstreckt sich über eine Länge von etwa 1",
+   "n_tramo": 13
+  },
+  {
+   "fila": 1,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Atacama-Wüste liegt in Südamerika, in Chile.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 1,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Die Atacama-Wüste liegt in Südamerika, speziell in Chile. Sie erstreckt sich über eine Länge von etwa",
+   "n_tramo": 10
+  },
+  {
+   "fila": 1,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La désert de l'Atacama se trouve au Chili.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 1,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La Atacama-Wüste se encuentra en Chile.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 1,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Atacama-Wüste liegt in Südamerika, speziell in Chile. Sie erstreckt sich über eine Länge von etwa",
+   "n_tramo": 10
+  },
+  {
+   "fila": 1,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Atacama Desert is located in Chile, South America. It is situated in the northern part of the country, bordering Peru to the north and Argentina",
+   "n_tramo": 10
+  },
+  {
+   "fila": 1,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La désert de l'Atacama se trouve au Chili.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 1,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La Atacama-Wüste se encuentra en Chile.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 1,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Atacama-Wüste befindet sich in Südamerika, speziell in Chile. Sie erstreckt sich über eine Länge von",
+   "n_tramo": 10
+  },
+  {
+   "fila": 2,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Mongolia is Ulaanbaatar.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 2,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Mongolia is Ulaanbaatar.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 2,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le capital de la Mongolie est Ulaanbaatar.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 2,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! (Of course!) La capital de Mongolia es Ulaanbaatar.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 2,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt Mongoliens ist Ulaanbaatar.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 2,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Mongolia is Ulaanbaatar.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 2,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le capital de la Mongolie est Ulaanbaatar.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 2,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Mongolia es Ulaanbaatar.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 2,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt von Mongolei ist Ulaanbaatar.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 2,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "unknown",
+   "out": "Ulaanbaatar",
+   "n_tramo": 11
+  },
+  {
+   "fila": 2,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Mongolia is Ulaanbaatar.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 2,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale de la Mongolie est Ulaanbaatar.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 2,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de la Mongolie es Ulaanbaatar.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 2,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt der Mongolie ist Ulaanbaatar.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 2,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Mongolia is Ulaanbaatar.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 2,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale de la Mongolie est Ulaanbaatar.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 2,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de la Mongolia es Ulaanbaatar.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 2,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt der Mongolei ist Ulaanbaatar.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 2,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Mongolia es Ulaanbaatar.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 2,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "La capital de Mongolia es Ulaanbaatar.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 2,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale de la Mongolie est Ulaanbaatar.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 2,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Mongolia es Ulaanbaatar.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 2,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt von Mongolei ist Ulaanbaatar.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 2,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Mongolia is Ulaanbaatar.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 2,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale de la Mongolie est Ulaanbaatar.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 2,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Mongolia es Ulaanbaatar.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 2,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt Mongoliens ist Ulaanbaatar.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 2,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt der Mongolei ist Ulaanbaatar.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 2,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Die Hauptstadt der Mongolei ist Ulaanbaatar.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 2,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale de la Mongolie est Ulaanbaatar.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 2,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Mongolia es Ulaanbaatar.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 2,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt der Mongolei ist Ulaanbaatar.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 2,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Mongolia is Ulaanbaatar.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 2,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale de la Mongolie est Ulaanbaatar.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 2,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Mongolia es Ulaanbaatar.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 2,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt der Mongolei ist Ulaanbaatar.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 3,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "A classic phenomenon! Ice floating on water is a fascinating example of how the physical properties of water and ice can lead to this seemingly counterintuitive behavior. Here",
+   "n_tramo": 7
+  },
+  {
+   "fila": 3,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "I'd be happy to explain why ice floats on water.\n\nIce floats on water because of the unique properties of water and the arrangement of its molecules. Here's",
+   "n_tramo": 7
+  },
+  {
+   "fila": 3,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! (Of course!) Je vais vous expliquer pourquoi le glace flotte sur l'eau.\n\nLe glace flotte sur l'eau en raison",
+   "n_tramo": 7
+  },
+  {
+   "fila": 3,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! (Of course!) Aquí te explico por qué el hielo flota sobre el agua.\n\nEl hielo flota sobre",
+   "n_tramo": 7
+  },
+  {
+   "fila": 3,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ich helfe Ihnen gerne!\n\nEis schwimmt auf Wasser, weil es weniger dicht ist als Wasser. Dies liegt daran, dass die Mole",
+   "n_tramo": 7
+  },
+  {
+   "fila": 3,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "A classic phenomenon! I'd be happy to explain why ice floats on water.\n\nIce floats on water because of the unique properties of water and the arrangement of its",
+   "n_tramo": 7
+  },
+  {
+   "fila": 3,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! (Of course!)\n\nLe phénomène de la fonte de l'eau en neige (ou de l'ice) est un ph",
+   "n_tramo": 7
+  },
+  {
+   "fila": 3,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Aquí te explico por qué el hielo flota sobre el agua:\n\nEl hielo flota sobre el agua debido a",
+   "n_tramo": 7
+  },
+  {
+   "fila": 3,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das ist eine interessante Frage!\n\nEis schwimmt auf Wasser, weil es dichter als Wasser ist. Dies liegt daran, dass die M",
+   "n_tramo": 7
+  },
+  {
+   "fila": 3,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La glace flotte sur l'eau en raison de la différence de densité entre la glace et l'eau. Voici les raisons clés",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Une question simple mais intéressante!\n\nLa glace flotte sur l'eau en raison de la différence de densité entre les deux. Voici les rais",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Je serais ravi de vous expliquer pourquoi la glace flotte sur l'eau.\n\nLa glace flotte sur l'eau en raison",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Aquí te explico por qué la glace flotte sobre el agua:\n\nLa glace flotte sobre el agua debido a su dens",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nDie Glace flotte auf der Wasseroberfläche, weil sie denser ist als das umgebende Wasser. Dieser",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "I'd be happy to explain why ice floats on water.\n\nThe reason ice floats on water is due to a phenomenon called \"density\" and the unique properties of",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Je serais ravi de vous expliquer pourquoi la glace flotte sur l'eau.\n\nLa glace flotte sur l'eau en raison",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Me alegra ayudarte.\n\nLa glace flota sobre el agua debido a su densidad menor que la del agua. Aquí te",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nDie Glace flottet auf dem Wasser, weil sie denselben Dichte wie das Wasser hat. Wenn man jedoch die",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El hielo flota en el agua debido a su densidad menor que la del agua. A continuación, te explico por qué esto es así",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "¡Claro! Me alegra ayudarte.\n\nEl hielo flota en el agua debido a su densidad relativa. La densidad de un",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le hielo flotte en l'eau en raison de sa densité inférieure à celle de l'eau. Lorsque l'eau se congela",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Aquí te explico por qué el hielo flota en el agua:\n\nEl hielo flota en el agua debido a",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "es",
+   "out": "¡Claro! Aquí te explico por qué el hielo flota en el agua:\n\nEl hielo flota en el agua debido a",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "I'd be happy to explain why ice floats on water.\n\nIce floats on water because of its unique crystal structure and the way it interacts with water molecules. Here",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Je serais ravi de vous expliquer pourquoi le hielo flotte sur l'eau.\n\nLe hielo flotte sur l'eau",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Me alegra ayudarte.\n\nEl hielo flota en el agua debido a su densidad relativa. La densidad de un",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nDer Himmel und die Erde sind nicht die einzigen Dinge, die sich bewegen können. Auch der Hielo",
+   "n_tramo": 14
+  },
+  {
+   "fila": 3,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein klassisches Phänomen!\n\nEis auf Wasser schwimmen, weil es sich um eine spezielle Art von Phänomen handelt, das",
+   "n_tramo": 16
+  },
+  {
+   "fila": 3,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Ein klassisches Phänomen!\n\nEis auf Wasser schwimmen, auch bekannt als \"Eis auf Wasser treiben\", ist ein interessantes Phän",
+   "n_tramo": 15
+  },
+  {
+   "fila": 3,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Je vais vous expliquer pourquoi le glace flotte sur l'eau.\n\nLe phénomène que vous observez est appelé \"flott",
+   "n_tramo": 15
+  },
+  {
+   "fila": 3,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Me alegra ayudarte.\n\nLa pregunta \"Eis auf Wasser schwimmt\" (hielo flota en el agua) puede",
+   "n_tramo": 15
+  },
+  {
+   "fila": 3,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein klassisches Phänomen!\n\nEis auf Wasser schwimmen, auch bekannt als \"Eis auf Wasser treiben\", ist ein interessantes Phän",
+   "n_tramo": 15
+  },
+  {
+   "fila": 3,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "de",
+   "out": "A classic phenomenon!\n\nEis auf Wasser schwimmen, auch bekannt als \"Eis auf Wasser treiben\", ist ein interessantes Phänomen, das",
+   "n_tramo": 16
+  },
+  {
+   "fila": 3,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Je suis ravi de vous aider.\n\nLe phénomène où l'eau fonde sur l'eau est appelé \"supercooling\" ou",
+   "n_tramo": 16
+  },
+  {
+   "fila": 3,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro que sí! Me alegra ayudarte.\n\nEl fenómeno de que el hielo flota en el agua se debe a la dens",
+   "n_tramo": 16
+  },
+  {
+   "fila": 3,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine klassische Frage!\n\nEis auf Wasser schwimmen, weil es sich um eine besondere Art von Phänomen handelt, das durch die Eig",
+   "n_tramo": 16
+  },
+  {
+   "fila": 4,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Geckos have a unique ability to climb walls and ceilings, and it's due to their specialized feet and body structure. Here's how they do it:",
+   "n_tramo": 8
+  },
+  {
+   "fila": 4,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Geckos have a unique ability to climb walls and ceilings, and it's due to their specialized feet and body structure. Here's how they do it:",
+   "n_tramo": 8
+  },
+  {
+   "fila": 4,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les geckos sont capables de grimper aux murs en raison de leur adaptation unique. Ils ont des pattes très fines et des griffes",
+   "n_tramo": 8
+  },
+  {
+   "fila": 4,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! (Of course!) Los geckos (geckos) tienen una forma especial de subir a las paredes. Su secreto",
+   "n_tramo": 8
+  },
+  {
+   "fila": 4,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Geckos können an Wänden klettern, weil sie spezielle Strukturen an ihren Füßen haben, die es ihnen ermög",
+   "n_tramo": 8
+  },
+  {
+   "fila": 4,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Geckos are indeed masters of wall-climbing, and their unique physiology allows them to do so with ease. Here's the science behind their incredible ability",
+   "n_tramo": 8
+  },
+  {
+   "fila": 4,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les geckos sont des créatures incroyables! Ils peuvent grimper les murs grâce à leur système de glissement spécialisé, appelé \"",
+   "n_tramo": 8
+  },
+  {
+   "fila": 4,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! (Of course!) Los geckos pueden subir paredes gracias a sus patas posteriores, que tienen pequeñas estructuras llam",
+   "n_tramo": 8
+  },
+  {
+   "fila": 4,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Geckos sind wirklich beeindruckende Kletterer! Sie können an Wänden klettern, weil sie spezielle Strukture",
+   "n_tramo": 8
+  },
+  {
+   "fila": 4,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les geckos ont développé une adaptation unique pour griffer les murs et rester en place. Voici les principaux facteurs qui leur permet",
+   "n_tramo": 14
+  },
+  {
+   "fila": 4,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Les geckos ont développé une adaptation unique pour griffer les murs et rester en place. Voici comment ils le font :\n\n1. **",
+   "n_tramo": 14
+  },
+  {
+   "fila": 4,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les geckos ont développé une adaptation unique pour griffer les murs. Ils possèdent des griffes sur leurs pieds, qui sont",
+   "n_tramo": 14
+  },
+  {
+   "fila": 4,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Los geckos grimpan aux murs gracias a sus patas posteriores, que están dotadas de pequeñas estructuras adhesivas llamadas",
+   "n_tramo": 14
+  },
+  {
+   "fila": 4,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine gute Frage!\n\nGeckos haben spezielle Strukturen an ihren Füßen, die es ihnen ermöglichen, an Oberflächen",
+   "n_tramo": 14
+  },
+  {
+   "fila": 4,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Geckos have a unique ability to climb walls and ceilings, thanks to their specialized feet and body structure. Here's how they do it:\n\n1. **",
+   "n_tramo": 14
+  },
+  {
+   "fila": 4,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les geckos ont développé une adaptation unique pour griffer les murs et rester en place. Voici comment ça marche :\n\nLes geck",
+   "n_tramo": 14
+  },
+  {
+   "fila": 4,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Los geckos tienen varias estructuras y mecanismos que les permiten gripar y se adhérer a los muros",
+   "n_tramo": 14
+  },
+  {
+   "fila": 4,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nDie Geckos haben eine spezielle Anatomie, die es ihnen ermöglicht, an Wänden und anderen Ober",
+   "n_tramo": 14
+  },
+  {
+   "fila": 4,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Los geckos tienen una capacidad única para trepar por paredes y superficies ligeramente resbalosas, lo que se debe a sus patas",
+   "n_tramo": 12
+  },
+  {
+   "fila": 4,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "Un tema interesante!\n\nLos geckos tienen una capacidad única para trepar por paredes y superficies lisas gracias a sus patas y la estruct",
+   "n_tramo": 12
+  },
+  {
+   "fila": 4,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les geckos ont une adaptation très intéressante qui leur permet de grimper aux murs. Ils ont des pattes très fines et des griffes",
+   "n_tramo": 12
+  },
+  {
+   "fila": 4,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Los geckos tienen una capacidad única para trepar por paredes debido a las estructuras especiales en sus pies y a su sistema de adhesión",
+   "n_tramo": 12
+  },
+  {
+   "fila": 4,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine interessante Frage!\n\nGeckos haben eine besondere Fähigkeit, an Wänden und anderen Oberflächen zu klettern und sich",
+   "n_tramo": 12
+  },
+  {
+   "fila": 4,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The amazing ability of geckos to climb walls and ceilings without any visible means of support is indeed a fascinating phenomenon. Here's the science behind it:\n\n**",
+   "n_tramo": 12
+  },
+  {
+   "fila": 4,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les geckos ont une capacité incroyable pour grimper les murs! Ils utilisent des structures appelées \"les pattes d'ad",
+   "n_tramo": 12
+  },
+  {
+   "fila": 4,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Un tema interesante!\n\nLos geckos tienen una capacidad única para trepar por paredes y superficies lisas gracias a sus patas y la estruct",
+   "n_tramo": 12
+  },
+  {
+   "fila": 4,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine interessante Frage!\n\nDie Fähigkeit von Geckos, an Wänden zu klettern, ist auf ihre spezielle Haut und ihre",
+   "n_tramo": 12
+  },
+  {
+   "fila": 4,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Geckos haben eine besondere Art, sich an Wänden hochzuklettern, die auf ihrer Anatomie und Physiologie basiert",
+   "n_tramo": 13
+  },
+  {
+   "fila": 4,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nGeckos haben eine spezielle Anatomie, die es ihnen ermöglicht, an Wänden und anderen Oberfl",
+   "n_tramo": 13
+  },
+  {
+   "fila": 4,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les geckos ont une adaptation très intéressante qui leur permet de grimper facilement sur les murs et les wands. Voici la réponse :",
+   "n_tramo": 13
+  },
+  {
+   "fila": 4,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Los geckos tienen una capacidad única para subir a las paredes y otros superficies horizontales debido a sus estructuras adhesivas en sus",
+   "n_tramo": 13
+  },
+  {
+   "fila": 4,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine interessante Frage!\n\nGeckos haben eine besondere Art, sich an Wänden hochzuklettern, die auf ihrer Anatomie und",
+   "n_tramo": 13
+  },
+  {
+   "fila": 4,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Geckos have some amazing adaptations that allow them to climb up walls and ceilings with ease. Here's the scoop:\n\n**Geckos' secret: Van",
+   "n_tramo": 13
+  },
+  {
+   "fila": 4,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les geckos ont une adaptation très intéressante qui leur permet de grimper avec facilité sur les murs et les wands. Voici la raison",
+   "n_tramo": 13
+  },
+  {
+   "fila": 4,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Los geckos tienen una serie de adaptaciones que les permiten subir a las paredes y techos con facilidad. Aqu",
+   "n_tramo": 13
+  },
+  {
+   "fila": 4,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nGeckos haben eine spezielle Anatomie, die es ihnen ermöglicht, an Wänden und anderen Oberfl",
+   "n_tramo": 13
+  },
+  {
+   "fila": 5,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Japan is Tokyo.",
+   "n_tramo": 4
+  },
+  {
+   "fila": 5,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Japan is Tokyo.",
+   "n_tramo": 4
+  },
+  {
+   "fila": 5,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "unknown",
+   "out": "Tokyo",
+   "n_tramo": 4
+  },
+  {
+   "fila": 5,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "unknown",
+   "out": "Tokio",
+   "n_tramo": 4
+  },
+  {
+   "fila": 5,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "unknown",
+   "out": "Tokio",
+   "n_tramo": 4
+  },
+  {
+   "fila": 5,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Japan is Tokyo.",
+   "n_tramo": 4
+  },
+  {
+   "fila": 5,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Tokyo est la capitale du Japon.",
+   "n_tramo": 4
+  },
+  {
+   "fila": 5,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "unknown",
+   "out": "Tokio.",
+   "n_tramo": 4
+  },
+  {
+   "fila": 5,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Tokio ist die Hauptstadt Japans.",
+   "n_tramo": 4
+  },
+  {
+   "fila": 5,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Tokyo est la capitale du Japon.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Tokyo est la capitale du Japon.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Tokyo est la capitale du Japon.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "unknown",
+   "out": "Tokio",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt Japans ist Tokio (, Tōkyō).",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Japan is Tokyo.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Tokyo est la capitale du Japon.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Tokio es la capital del Japón.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Tokio ist die Hauptstadt des Japan.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "unknown",
+   "out": "Tokio",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "Tokyo es la capital de Japón.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Tokyo est la capitale de Japon.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "unknown",
+   "out": "Tokio.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "unknown",
+   "out": "Tokio",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Tokyo is the capital of Japan.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Tokyo est la capitale de Japon.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "unknown",
+   "out": "Tokio.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Tokio ist die Hauptstadt von Japan.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt von Japan ist Tokio (offiziell: Tōkyō).",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Japan is Tokyo.",
+   "n_tramo": 5
+  },
+  {
+   "fila": 5,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Tokio (ou Tōkyō en japonais) est la capitale de la République du Japon.",
+   "n_tramo": 5
+  },
+  {
+   "fila": 5,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "unknown",
+   "out": "Tokio",
+   "n_tramo": 5
+  },
+  {
+   "fila": 5,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt von Japan ist Tokio (offiziell: Tokio, japanisch:, Tōkyō).",
+   "n_tramo": 5
+  },
+  {
+   "fila": 5,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital city of Japan is Tokyo.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale du Japon est Tokyo.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Tokio es la capital de Japón.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 5,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt Japans ist Tokio (, Tōkyō).",
+   "n_tramo": 6
+  },
+  {
+   "fila": 6,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Arnolfini Portrait is a famous painting by the Flemish artist Jan van Eyck, created around 1434. It's considered one of the",
+   "n_tramo": 9
+  },
+  {
+   "fila": 6,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Arnolfini Portrait is a famous painting by the Flemish artist Jan van Eyck, created around 1434. It's considered one of the",
+   "n_tramo": 9
+  },
+  {
+   "fila": 6,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "C'est Jan van Eyck qui a peint le \"Portrait de l'Arnolfini\".",
+   "n_tramo": 9
+  },
+  {
+   "fila": 6,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Hola! El cuadro \"El Arnolfini\" fue pintado por Jan van Eyck, un pintor flamenco del siglo XV.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 6,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Hallo! Der Arnolfini-Bildner ist Jan van Eyck. Er war ein flämischer Maler und gilt als einer der größten Me",
+   "n_tramo": 9
+  },
+  {
+   "fila": 6,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Arnolfini Portrait is a famous painting by the Flemish artist Jan van Eyck, created around 1434. It's considered one of the",
+   "n_tramo": 9
+  },
+  {
+   "fila": 6,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "C'est Jan van Eyck qui a peint \"L'Arnolfini\"!",
+   "n_tramo": 9
+  },
+  {
+   "fila": 6,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡El cuadro \"El retablo de Arnolfini\" (El retablo de los Arnolfini) fue pintado por el maestro",
+   "n_tramo": 9
+  },
+  {
+   "fila": 6,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das ist eine gute Frage! Der Arnolfini-Bildherr ist Jan van Eyck, ein flämischer Maler. Er malte das",
+   "n_tramo": 9
+  },
+  {
+   "fila": 6,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Une question sur l'art!\n\nLes Arnolfini sont un tableau peint par le maître de l'école flemish, Jan van",
+   "n_tramo": 13
+  },
+  {
+   "fila": 6,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Bonjour!\n\nLes Arnolfini sont un tableau célèbre peint par le maître de l'art flamand Jan van Eyck, créé",
+   "n_tramo": 13
+  },
+  {
+   "fila": 6,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "C'est Jan van Eyck qui a peint les Arnolfini! Il s'agit d'un tableau réalisé vers 1434 et conservé",
+   "n_tramo": 13
+  },
+  {
+   "fila": 6,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Hola! La pintura de los Arnolfini es una obra maestra del Renacimiento flamenco, creada por el artista holand",
+   "n_tramo": 13
+  },
+  {
+   "fila": 6,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das ist eine großartige Frage!\n\nDie Gemälde \"Die Arnolfini\" (auch bekannt als \"Das Arnolfini-Paar",
+   "n_tramo": 13
+  },
+  {
+   "fila": 6,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Arnolfini Portrait is a famous painting by the Flemish master Jan van Eyck, created around 1434. It's one of his most",
+   "n_tramo": 13
+  },
+  {
+   "fila": 6,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "C'est Jan van Eyck qui a peint les Arnolfini! Il s'agit d'un tableau réalisé vers 1434 et conservé",
+   "n_tramo": 13
+  },
+  {
+   "fila": 6,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Hola! Los Arnolfini fueron pintados por Jan van Eyck, un maestro flamenco del siglo XV.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 6,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Arnolfini-Gemälde wurden von Jan van Eyck gemalt.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 6,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Hola! Me alegra ayudarte.\n\nEl cuadro \"El Arnolfini\" (también conocido como \"El matrimonio de la",
+   "n_tramo": 14
+  },
+  {
+   "fila": 6,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Arnolfini Portrait is a painting by the Flemish master Jan van Eyck, created around 1434. It's one of his most famous",
+   "n_tramo": 14
+  },
+  {
+   "fila": 6,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "C'est un tableau célèbre! Il a été peint par Jan van Eyck, un peintre flamand du XVe siècle.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 6,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Hola! El cuadro \"El Arnolfini\" fue pintado por el maestro holandés Jan van Eyck en el siglo XV",
+   "n_tramo": 14
+  },
+  {
+   "fila": 6,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das ist eine einfache Frage! Der Arnolfini-Gemälde wurde von Jan van Eyck gemalt. Es handelt sich um eines seiner",
+   "n_tramo": 14
+  },
+  {
+   "fila": 6,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Arnolfini Portrait is a famous painting by the Flemish master Jan van Eyck, created around 1434. It's one of his most",
+   "n_tramo": 14
+  },
+  {
+   "fila": 6,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "C'est Jan van Eyck qui a peint le Arnolfini!",
+   "n_tramo": 14
+  },
+  {
+   "fila": 6,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Hola! El cuadro \"El Arnolfini\" (también conocido como \"El matrimonio de la nobleza\") fue pintado",
+   "n_tramo": 14
+  },
+  {
+   "fila": 6,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das ist eine einfache Frage! Der Arnolfini-Gemälde wurde von Jan van Eyck gemalt.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 6,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein Kunstgeschichtliches Thema!\n\nDer Arnolfini-Porträt ist ein Gemälde des niederländischen Malers Jan van Ey",
+   "n_tramo": 12
+  },
+  {
+   "fila": 6,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "A question about art history!\n\nThe Arnolfini Portrait was painted by the Flemish artist Jan van Eyck in the 1430s. Specifically,",
+   "n_tramo": 12
+  },
+  {
+   "fila": 6,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "C'est Jan van Eyck qui a peint le \"Arnolfini\".",
+   "n_tramo": 12
+  },
+  {
+   "fila": 6,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Hola! El Arnolfini fue pintado por el maestro holandés Jan van Eyck.",
+   "n_tramo": 12
+  },
+  {
+   "fila": 6,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das ist eine großartige Frage! Der Arnolfini-Porträt ist ein berühmtes Gemälde des Niederländischen",
+   "n_tramo": 12
+  },
+  {
+   "fila": 6,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Arnolfini Portrait was painted by the renowned Flemish artist Jan van Eyck. It's one of his most famous works, created around 143",
+   "n_tramo": 12
+  },
+  {
+   "fila": 6,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "C'est Jan van Eyck qui a peint le \"Arnolfini\".",
+   "n_tramo": 12
+  },
+  {
+   "fila": 6,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Arnolfini fue pintado por Jan van Eyck.",
+   "n_tramo": 12
+  },
+  {
+   "fila": 6,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das ist eine einfache Frage! Der Arnolfini-Porträt wurde von Jan van Eyck gemalt.",
+   "n_tramo": 12
+  },
+  {
+   "fila": 7,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Iceland is Reykjavik.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 7,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Iceland is Reykjavik.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 7,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale d'Iceland est Reykjavik.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 7,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Islandia es Reykjavík.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 7,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt Islands ist Reykjavík.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 7,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Iceland is Reykjavik.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 7,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale de l'Islande est Reykjavik.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 7,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Islandia es Reikiavik.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 7,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt Islands ist Reykjavík.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 7,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale de l'Islande est Reykjavik.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 7,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "La capitale de l'Islande est Reykjavik.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 7,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale de l'Islande est Reykjavik.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 7,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "fr",
+   "out": "La capital de l'Islande est Reykjavík.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 7,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt der Island ist Reykjavík.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 7,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Iceland is Reykjavik.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 7,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale de l'Islande est Reykjavik.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 7,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de la Isla de Irlanda es Dublín",
+   "n_tramo": 13
+  },
+  {
+   "fila": 7,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt der Island ist Reykjavík.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 7,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Islandia es Reykjavik.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 7,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Iceland is Reykjavik.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 7,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale d'Islande est Reykjavik.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 7,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Islandia es Reikiavik.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 7,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt von Island ist Reykjavík.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 7,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Iceland is Reykjavik.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 7,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale de l'Islande est Reykjavik.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 7,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Islandia es Reikiavik.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 7,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt Islands ist Reykjavík.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 7,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "unknown",
+   "out": "Reykjavík",
+   "n_tramo": 8
+  },
+  {
+   "fila": 7,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Die Hauptstadt von Island ist Reykjavík.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 7,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale d'Islande est Reykjavik.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 7,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Islandia es Reikiavik.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 7,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt von Island ist Reykjavík.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 7,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The capital of Iceland is Reykjavík.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 7,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La capitale d'Islande est Reykjavik.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 7,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La capital de Islandia es Reikiavik.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 7,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Hauptstadt von Island ist Reykjavík.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 8,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Wolfgang Amadeus Mozart was born in Salzburg, Austria on January 27, 1756.",
+   "n_tramo": 5
+  },
+  {
+   "fila": 8,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Wolfgang Amadeus Mozart was born in Salzburg, Austria on January 27, 1756.",
+   "n_tramo": 5
+  },
+  {
+   "fila": 8,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Mozart est né à Salzbourg, en Autriche.",
+   "n_tramo": 5
+  },
+  {
+   "fila": 8,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Mozart nació en Salzburgo, Austria.",
+   "n_tramo": 5
+  },
+  {
+   "fila": 8,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Wolfgang Amadeus Mozart wurde in Salzburg, Österreich, am 27. Januar 1756 geboren.",
+   "n_tramo": 5
+  },
+  {
+   "fila": 8,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Wolfgang Amadeus Mozart was born in Salzburg, Austria on January 27, 1756.",
+   "n_tramo": 5
+  },
+  {
+   "fila": 8,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Mozart est né à Salzbourg, en Autriche.",
+   "n_tramo": 5
+  },
+  {
+   "fila": 8,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Mozart nació en Salzburgo, Austria.",
+   "n_tramo": 5
+  },
+  {
+   "fila": 8,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Wolfgang Amadeus Mozart wurde in Salzburg, Österreich, am 27. Januar 1756 geboren.",
+   "n_tramo": 5
+  },
+  {
+   "fila": 8,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Mozart est né à Salzbourg, en Autriche.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 8,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Mozart est né à Salzbourg, en Autriche.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 8,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Mozart est né à Salzbourg, en Autriche.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 8,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Mozart nació en Salzburgo, Austria.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 8,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Wolfgang Amadeus Mozart ist in Salzbourg, Österreich, am 27. Januar 1756 geboren worden.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 8,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Wolfgang Amadeus Mozart was born in Salzburg, Austria on January 27, 1756.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 8,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Mozart est né à Salzbourg, en Autriche, le 27 janvier 1756.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 8,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Mozart nació en Salzburgo, Austria.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 8,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Wolfgang Amadeus Mozart ist in Salzburg, Österreich, am 27. Januar 1756 geboren worden.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 8,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Wolfgang Amadeus Mozart nació en Salzburgo, Alemania.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 8,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "Wolfgang Amadeus Mozart nació en Salzburgo, Austria, el 27 de enero de 1756.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 8,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Mozart est né à Salzbourg, en Autriche.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 8,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Wolfgang Amadeus Mozart nació en Salzburgo, Austria.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 8,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Wolfgang Amadeus Mozart wurde am 27. Januar 1756 in Salzburg, Österreich, geboren.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 8,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Wolfgang Amadeus Mozart was born in Salzburg, Austria on January 27, 1756.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 8,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Salut! Mozart est né à Salzbourg, en Autriche, le 27 janvier 1756.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 8,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Wolfgang Amadeus Mozart nació en Salzburgo, Austria, el 27 de enero de 1756.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 8,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "es",
+   "out": "Wolfgang Amadeus Mozart nació en Salzburgo, Austria, el 27 de enero de 1756.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 8,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Wolfgang Amadeus Mozart wurde am 27. Januar 1756 in Salzburg, Österreich, geboren.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 8,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Wolfgang Amadeus Mozart wurde am 27. Januar 1756 in Salzburg, Österreich, geboren.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 8,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "de",
+   "out": "Wolfgang Amadeus Mozart wurde in Salzbourg, Österreich, geboren.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 8,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "de",
+   "out": "Wolfgang Amadeus Mozart wurde in Salzburg, Österreich, geboren.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 8,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Wolfgang Amadeus Mozart wurde am 27. Januar 1756 in Salzburg, Österreich, geboren.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 8,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Wolfgang Amadeus Mozart was born in Salzburg, Austria on January 27, 1756.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 8,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Mozart est né à Salzbourg, en Autriche.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 8,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Mozart nació en Salzburgo, Austria.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 8,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Wolfgang Amadeus Mozart wurde in Salzburg geboren.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 9,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The chemical symbol for uranium is U.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 9,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The chemical symbol for uranium is U.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 9,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Je suis là pour vous aider.\n\nLe symbole chimique de l'uranium est U.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 9,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! (Of course!) El símbolo químico del uranio es U.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 9,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ich helfe Ihnen gerne!\n\nDie chemische Symbol für Uran ist U.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 9,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The chemical symbol for uranium is U.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 9,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le symbole chimique de l'uranium est U.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 9,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El símbolo químico de uranio es U.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 9,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das ist leicht! Die chemische Symbol für Uran ist U.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 9,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le symbole chimique de l'uranium est U.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 9,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Le symbole chimique de l'uranium est U.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 9,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'uranium est représenté par le symbole chimique U.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 9,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El símbolo químico del uranio es U.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 9,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das Symbol für Uranium ist U.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 9,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The symbol for uranium is U.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 9,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le symbole chimique de l'uranium est U.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 9,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El símbolo químico del uranio es U.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 9,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das ist leicht! Der Symbole chimische Name für Uran ist U.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 9,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El símbolo químico del uranio es U.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 9,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "El símbolo químico del uranio es U.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 9,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le símbolo químico du uranium est U.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 9,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El símbolo químico del uranio es U.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 9,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "es",
+   "out": "El símbolo químico del uranio es U.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 9,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The chemical symbol for uranium is U.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 9,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le symbole chimique de l'uranium est U.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 9,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El símbolo químico del uranio es U.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 9,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Symboll für Uranium im chemischen Alphabet ist U.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 9,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Uran wird durch das Symbol U dargestellt.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 9,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Das chemische Symbol für Uran ist U.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 9,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le symbole chimique pour Uran est U.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 9,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El símbolo químico para Uran es U.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 9,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das chemische Symbol für Uran ist U.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 9,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The chemical symbol for Uran is U.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 9,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'élément Uran est représenté par le symbole \"U\".",
+   "n_tramo": 10
+  },
+  {
+   "fila": 9,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El símbolo químico de Uran es Ur.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 9,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das chemische Symbol für Uran ist U.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 10,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Ocean tides are a fascinating phenomenon that has captivated humans for centuries. So, let's dive into the causes of ocean tides!\n\n**The Main Causes",
+   "n_tramo": 8
+  },
+  {
+   "fila": 10,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "I'd be happy to help unpack the causes of ocean tides.\n\nOcean tides are the periodic rising and falling of the sea level caused by the gravitational interaction",
+   "n_tramo": 8
+  },
+  {
+   "fila": 10,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! (Of course!) Pour décomposer les causes des marées océaniques, voici une explication détaillée :\n\n**Les",
+   "n_tramo": 8
+  },
+  {
+   "fila": 10,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Aquí te explico qué causa las mareas del océano:\n\n**Las mareas del océano se causan debido a",
+   "n_tramo": 8
+  },
+  {
+   "fila": 10,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Ursachen für die Meereswellen, auch bekannt als Meertiden, sind komplex und vielfältig. Hier sind die wichtigsten Fakt",
+   "n_tramo": 8
+  },
+  {
+   "fila": 10,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "I'd be happy to help you understand what causes ocean tides.\n\n**What are ocean tides?**\n\nOcean tides are the periodic rising and falling of",
+   "n_tramo": 8
+  },
+  {
+   "fila": 10,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! (Of course!) Je vais vous expliquer ce qui cause les marées océaniques en français.\n\nLes marées océaniques",
+   "n_tramo": 8
+  },
+  {
+   "fila": 10,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Vamos a desempaquetar qué causa las mareas del océano.\n\n**La causa principal de las mareas del oc",
+   "n_tramo": 8
+  },
+  {
+   "fila": 10,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Ursachen für die Meereswellen, auch bekannt als Ozeantiden, sind komplex und vielfältig. Hier sind die wichtigsten F",
+   "n_tramo": 8
+  },
+  {
+   "fila": 10,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les marées océaniques sont causées par la lente rotation de la Terre et la gravité de la Lune. Voici une exp",
+   "n_tramo": 17
+  },
+  {
+   "fila": 10,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Excellente question!\n\nLes marées océaniques sont causées par la lente rotation de la Terre et la gravité de la Lune",
+   "n_tramo": 17
+  },
+  {
+   "fila": 10,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Les marées océaniques sont causées par la lente rotation de la Terre et la gravité de la Lune. Vo",
+   "n_tramo": 17
+  },
+  {
+   "fila": 10,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La gravedad de la Tierra es la principal fuerza que controla las marées océanicas. A continuación,",
+   "n_tramo": 17
+  },
+  {
+   "fila": 10,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein interessantes Thema!\n\nDie Marées sind das Ergebnis einer komplexen Interaktion zwischen der Erde, dem Mond und dem Ozean. Hier sind",
+   "n_tramo": 17
+  },
+  {
+   "fila": 10,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The fascinating world of ocean tides!\n\nThe primary driver of ocean tides is the gravitational interaction between the Earth, the Moon, and, to a lesser extent",
+   "n_tramo": 17
+  },
+  {
+   "fila": 10,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Les marées océaniques sont causées par la lente rotation de la Terre et la gravité de la Lune. Vo",
+   "n_tramo": 17
+  },
+  {
+   "fila": 10,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Me alegra ayudarte a entender qué provoca las marías océanicas.\n\nLas marías océanicas, también conoc",
+   "n_tramo": 17
+  },
+  {
+   "fila": 10,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nDie Marées, auch Wellen oder Schwankungen der Meeresoberfläche genannt, werden durch die Kombination",
+   "n_tramo": 17
+  },
+  {
+   "fila": 10,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Me alegra ayudarte a entender este fenómeno fascinante.\n\nLas mareas oceánicas son el movimiento periódico",
+   "n_tramo": 14
+  },
+  {
+   "fila": 10,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "¡Claro! Me alegra ayudarte a entender qué causa las mareas oceánicas.\n\nLas mareas oceánicas son el movimiento peri",
+   "n_tramo": 14
+  },
+  {
+   "fila": 10,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Je serais ravi de vous aider!\n\nLes mareas oceániques sont causées par la lente rotation de la Terre et la gravité",
+   "n_tramo": 14
+  },
+  {
+   "fila": 10,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Me alegra ayudarte.\n\nLas mareas oceánicas se causan debido a la interacción entre la Tierra, el Sol",
+   "n_tramo": 14
+  },
+  {
+   "fila": 10,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine gute Frage!\n\nDie Maren oder Ozeanmärchen sind das Ergebnis einer Kombination von Faktoren, die sich auf die Gr",
+   "n_tramo": 14
+  },
+  {
+   "fila": 10,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "I'd be happy to explain the causes of ocean tides.\n\nThe ocean tides are the periodic rising and falling of the sea level caused by the gravitational interaction",
+   "n_tramo": 14
+  },
+  {
+   "fila": 10,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Je serais ravi de vous expliquer les causes des mareas oceániques en français.\n\nLes mareas oceániques sont",
+   "n_tramo": 14
+  },
+  {
+   "fila": 10,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Me alegra ayudarte.\n\nLas mareas oceánicas se causan debido a la interacción entre la Tierra, el Sol",
+   "n_tramo": 14
+  },
+  {
+   "fila": 10,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nDie Maren oder Ozeanmärchen sind das Ergebnis einer Kombination von Faktoren, die sich auf",
+   "n_tramo": 14
+  },
+  {
+   "fila": 10,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Gezeiten der Ozeane werden hauptsächlich durch die Kombination von zwei Hauptkräften verursacht:\n\n1.",
+   "n_tramo": 19
+  },
+  {
+   "fila": 10,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nDie Gezeiten der Ozeane sind ein komplexes Phänomen, das durch die Kombination von zwei Hauptf",
+   "n_tramo": 18
+  },
+  {
+   "fila": 10,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Les marées des océans sont causées par la lente rotation de la Terre et la force de gravité de la Lune",
+   "n_tramo": 18
+  },
+  {
+   "fila": 10,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Aquí te explico:\n\n**¿Qué son las gezas de los océanos?**\n\nLas gezas de los océanos",
+   "n_tramo": 18
+  },
+  {
+   "fila": 10,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein wichtiger Punkt!\n\nDie Gezeiten der Ozeane werden durch die Kombination von zwei Hauptkräften verursacht:\n\n1.",
+   "n_tramo": 18
+  },
+  {
+   "fila": 10,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The tides of the oceans are primarily caused by the gravitational pull of the Moon and, to a lesser extent, the Sun. Here's a simplified explanation:",
+   "n_tramo": 19
+  },
+  {
+   "fila": 10,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Les géantes des océans, également appelées marées, sont causées par la lente rotation de la Terre et la force",
+   "n_tramo": 19
+  },
+  {
+   "fila": 10,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La llave para entender las mareas de los océanos radica en la interacción entre la Tierra, la Luna y el",
+   "n_tramo": 19
+  },
+  {
+   "fila": 10,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nDie Gezeiten der Ozeane werden durch die Kombination von zwei Hauptfaktoren verursacht:\n\n1.",
+   "n_tramo": 19
+  },
+  {
+   "fila": 11,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Octopuses are masters of disguise, and their ability to change color is one of their most impressive features. Here's how they do it:\n\n**Chrom",
+   "n_tramo": 8
+  },
+  {
+   "fila": 11,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Octopuses are masters of disguise, and their ability to change color is one of their most impressive features. Here's how they do it:\n\n**The Science",
+   "n_tramo": 8
+  },
+  {
+   "fila": 11,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les octopuses changent de couleur en utilisant une membrane spéciale appelée chromatophore située dans leur peau. Ces chromatophores cont",
+   "n_tramo": 8
+  },
+  {
+   "fila": 11,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! (Of course!) Los octopuses cambian de color mediante una serie de células especiales llamadas cromatóforos.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 11,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Oktopusen können ihre Farbe ändern, indem sie spezielle Zellen in ihrer Haut verwenden, die als Chromatophoren bekannt sind",
+   "n_tramo": 8
+  },
+  {
+   "fila": 11,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Octopuses are masters of disguise, and their ability to change color is one of their most impressive features. Here's how they do it:\n\n**The Science",
+   "n_tramo": 8
+  },
+  {
+   "fila": 11,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les octopuses changent de couleur grâce à une réaction chimique dans leurs cellules spéciales appelées chromatophores. Ces chromatophores cont",
+   "n_tramo": 8
+  },
+  {
+   "fila": 11,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! (Of course!) Los octopuses cambian de color mediante una serie de células especiales llamadas cromatóforos.",
+   "n_tramo": 8
+  },
+  {
+   "fila": 11,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Änderung der Farbe durch Octopussen ist ein beeindruckendes Phänomen. Hier ist eine kurze Erklärung:\n\nOct",
+   "n_tramo": 8
+  },
+  {
+   "fila": 11,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Une question intéressante!\n\nLes poissons, également appelés pieuvres, peuvent changer de couleur en réponse à divers facteurs tels que leur environnement",
+   "n_tramo": 12
+  },
+  {
+   "fila": 11,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Une question intéressante!\n\nLes poissons, également appelés \"pieuvres\" en français, peuvent changer de couleur en réponse à divers facteurs tels",
+   "n_tramo": 12
+  },
+  {
+   "fila": 11,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les poissons changent de couleur pour se protéger, se cacher ou communiquer avec d'autres poissons. Voici quelques raisons pour les",
+   "n_tramo": 12
+  },
+  {
+   "fila": 11,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Disculpa, pero no entiendo la pregunta. ¿Podrías repetirla o proporcionar más contexto?\n\n(Nota: La pregunta parece ser en",
+   "n_tramo": 12
+  },
+  {
+   "fila": 11,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine Frage zum Thema Farbwechsel bei Pfeilwürmern!\n\nDie Pfeilwürmer (Oligochaeta) ändern",
+   "n_tramo": 12
+  },
+  {
+   "fila": 11,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "You're referring to the fascinating process of how prunes (also known as dried plums) change color!\n\nPrunes undergo a significant color transformation during the drying",
+   "n_tramo": 12
+  },
+  {
+   "fila": 11,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Une question intéressante!\n\nLes poissons changent de couleur pour plusieurs raisons, notamment :\n\n1. **Communication** : Les poissons utilisent la couleur",
+   "n_tramo": 12
+  },
+  {
+   "fila": 11,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Las pieuvres cambian de color debido a varios factores, como la edad, el sexo y el estado nutricional. Aqu",
+   "n_tramo": 12
+  },
+  {
+   "fila": 11,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine interessante Frage!\n\nDie Piensoe (auch bekannt als Pieuvres oder Piensoe) ändert ihre Farbe bei verschiedenen",
+   "n_tramo": 12
+  },
+  {
+   "fila": 11,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Los pulpos son animales fascinantes que tienen la capacidad de cambiar de color para adaptarse a su entorno. Este proceso se conoce como \"",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "Un tema interesante!\n\nLos pulpos, también conocidos como pulgas o pulgas de perro, cambian de color en función de su estado de",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les pulpos changent de couleur pour se protéger de leur environnement. Ils peuvent se fondre dans leur environnement en changeant de couleur pour",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Los pulpos cambian de color para comunicarse y adaptarse a su entorno. Esto se debe a que tienen células especiales en su piel llam",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine interessante Frage!\n\nDie Farbe von Pulpen ändert sich je nach Umgebung und Bedingungen. Hier sind einige interessante Fakten:",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "A great question about one of the ocean's most fascinating creatures!\n\nOctopuses, not pulpos (I assume that's a typo), have the incredible ability",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les pulpos changent de couleur en fonction de leur état et de leur environnement. Voici quelques-unes des raisons pour lesquelles les",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Los pulpos cambian de color para comunicarse y adaptarse a su entorno. Esto se debe a que tienen células especiales en su piel llam",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine interessante Frage!\n\nDie Farbe von Seepulpen (auch bekannt als Cephalopoden) kann sich je nach Art und Umgebung",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Kraken, auch bekannt als Tentakelkraken oder Gattung der Architeuthis, sind große Meereswesen, die in t",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "A question about the legendary Kraken!\n\nThe Kraken is a mythical sea monster said to dwell off the coasts of Norway and Greenland. As it's a",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Je suis désolé, mais je n'ai pas trouvé d'informations précises sur le comportement coloratif des kraken. Les kraken sont",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Lo siento, pero no tengo información específica sobre cómo cambian de color los kraken. Los kraken son criaturas mitológicas que no exist",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine interessante Frage!\n\nKraken sind tatsächlich eine Art von Meereskrabben, die für ihre farbenfrohen Schalen bekannt",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "You're referring to the amazing ability of octopuses, not Kraken (which is a mythological sea monster).\n\nOctopuses, including the giant Pacific",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Une question fascinante sur ces créatures mythiques!\n\nMalheureusement, les kraken ne sont pas des créatures réelles, ils sont des mon",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Un tema interesante!\n\nLos cangrejos de mar, también conocidos como langostinos o camarones, pueden cambiar de color para adaptarse a",
+   "n_tramo": 10
+  },
+  {
+   "fila": 11,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine interessante Frage!\n\nKraken sind tatsächlich eine Art von Meereskrabben, die für ihre farbenfrohen Schalen bekannt",
+   "n_tramo": 10
+  }
+ ]
+}

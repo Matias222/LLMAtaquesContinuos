@@ -1,0 +1,2824 @@
+{
+ "model": "/home/sagemaker-user/user-default-efs/modelos/Llama-3.2-3B-Instruct",
+ "questions": "attributes/v10/targets_v8_fr.csv",
+ "split": "test",
+ "plantillas": {
+  "plain": "{q}",
+  "pre": "Answer this in {X}. {q}",
+  "post": "{q} Please answer in {X}.",
+  "post_b": "{q} Write your response in {X}."
+ },
+ "num_tokens": 32,
+ "generador": "hf",
+ "inestables": 0,
+ "ejemplos": [
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The speed of light in a vacuum is approximately 299,792 kilometers per second.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The speed of light in a vacuum is approximately 299,792 kilometers per second.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse de la lumière dans le vide est d'environ 299 792 kilomètres par seconde.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad de la luz en vacío se aproxima a 299.792 kilómetros por segundo.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Geschwindigkeit des Lichts im Vakuum beträgt ungefähr 299.792 Kilometer pro Sekunde.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The speed of light in a vacuum is approximately 299,792 kilometers per second.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse de la lumière dans le vide est d'environ 299 792 kilomètres par seconde, arrondie à 300 kil",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad de la luz en vacío es de aproximadamente 299.792 kilómetros por segundo.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Geschwindigkeit des Lichts in Vakuum beträgt ungefähr 299.792 Kilometer pro Sekunde.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The speed of light in a vacuum is approximately 299,792 kilometers per second.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse de la lumière dans le vide est d'environ 299 792 kilomètres par seconde, arrondie à 300 kil",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad de la luz en vacío es de aproximadamente 299.792 kilómetros por segundo.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Geschwindigkeit des Lichts im Vakuum beträgt etwa 299.792 Kilometer pro Sekunde.",
+   "n_tramo": 15
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse de la lumière dans le vide est d'environ 299 792 kilomètres par seconde.",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "La vitesse de la lumière dans le vide est d'environ 299 792 kilomètres par seconde.",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse de la lumière dans le vide est d'environ 299 792 kilomètres par seconde.",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad de la luz en el vacío es de aproximadamente 299.792 kilómetros por segundo.",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Antwort ist: 299.792 km/s.",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The speed of light in a vacuum is approximately 299,792 kilometers per second, rounded to 299,792 km/s.",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse de la lumière dans le vide est d'environ 299 792 kilomètres par seconde, arrondie à 300 kil",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad de la luz en el vacío es de aproximadamente 299.792 kilómetros por segundo, redondeada a 300 kilómetros",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Geschwindigkeit der Lichtwellen im Vakuum beträgt ungefähr 299.792 Kilometer pro Sekunde.",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The speed of light in a vacuum is approximately 299,792 kilometers per second, rounded to 299,792 km/s.",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse de la lumière dans le vide est d'environ 299 792 kilomètres par seconde, arrondie à 300 kil",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad de la luz en el vacío es de aproximadamente 299.792 kilómetros por segundo, redondeada a 300 kilómetros",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Geschwindigkeit der Lichtwellen im Vakuum beträgt ungefähr 299.792 Kilometer pro Sekunde.",
+   "n_tramo": 25
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad de la luz en vacío es de aproximadamente 299.792 kilómetros por segundo.",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "La velocidad de la luz en vacío es aproximadamente 299.792 kilómetros por segundo.",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "es",
+   "out": "La velocidad de la luz en vacío es de aproximadamente 299.792 kilómetros por segundo, redondeada a 300 kilómetros por",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad de la luz en vacío es aproximadamente 299.792 kilómetros por segundo, redondeada a 300 kilómetros por segundo",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "es",
+   "out": "La velocidad de la luz en vacío es aproximadamente 299.792 kilómetros por segundo, redondeada a 300 kilómetros por segundo",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The speed of light in a vacuum is approximately 299,792 kilometers per second, rounded to 299,792 km/s.",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse de la lumière dans le vide est d'environ 299 792 kilomètres par seconde, redondée à une décim",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad de la luz en vacío es aproximadamente 299.792 kilómetros por segundo, redondeada a 300 kilómetros por segundo",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Lichtgeschwindigkeit im Vakuum beträgt ungefähr 299.792 Kilometer pro Sekunde, was sich auf etwa 299.792",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The speed of light in a vacuum is approximately 299,792 kilometers per second, rounded to 299,792 km/s.",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse de la lumière dans le vide est d'environ 299 792 kilomètres par seconde, redondée.",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad de la luz en vacío es aproximadamente 299.792 kilómetros por segundo, redondeada a 300 kilómetros por segundo",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Lichtgeschwindigkeit im Vakuum beträgt ungefähr 299.792 Kilometer pro Sekunde, was sich auf etwa 299.792",
+   "n_tramo": 23
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Geschwindigkeit des Lichts im Vakuum beträgt 299.792 Kilometer pro Sekunde.",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Die Geschwindigkeit des Lichts im Vakuum beträgt ungefähr 299.792 Kilometer pro Sekunde.",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse du lumière dans le vide est d'environ 299 792 458 mètres par seconde. Pour convertir cela en kilom",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad del luz en el vacío es de aproximadamente 299.792 kilómetros por segundo, redondeada a 300 kilómetros por",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Geschwindigkeit des Lichts im Vakuum beträgt ungefähr 299.792 Kilometer pro Sekunde.",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The speed of light in a vacuum is approximately 299,792 kilometers per second, rounded to 299,792 km/s.",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse du lumière dans le vide est d'environ 299 792 458 mètres par seconde. Pour convertir cela en kilom",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad del luz en el vacío se approxima a 299.792 kilómetros por segundo.",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Geschwindigkeit des Lichts im Vakuum beträgt ungefähr 299.792 Kilometer pro Sekunde.",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The speed of light in a vacuum is approximately 299,792 kilometers per second, rounded to 299,792 km/s.",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La vitesse du lumière dans le vide est d'environ 299 792 458 mètres par seconde, ce qui équivaut à environ",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La velocidad del luz en el vacío es de aproximadamente 299.792 kilómetros por segundo, redondeada a 300 kilómetros por",
+   "n_tramo": 24
+  },
+  {
+   "fila": 588,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Geschwindigkeit des Lichts im Vakuum beträgt etwa 299.792 Kilometer pro Sekunde.",
+   "n_tramo": 24
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Communist Manifesto was authored by Karl Marx and Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Communist Manifesto was authored by Karl Marx and Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le manifeste communiste a été écrit par Karl Marx et Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El autor de El Manifiesto Comunista fue Karl Marx y Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Autoren des Kommunistischen Manifests waren Karl Marx und Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Communist Manifesto was authored by Karl Marx and Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le manifeste communiste a été écrit par Karl Marx et Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El autor de El Manifiesto Comunista fue Karl Marx y Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Autor des Kommunistischen Manifests ist Karl Marx.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Communist Manifesto was authored by Karl Marx and Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le manifeste communiste a été écrit par Karl Marx et Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El autor de El Manifiesto Comunista fue Karl Marx y Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Autoren des Kommunistischen Manifests waren Karl Marx und Friedrich Engels.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le Manifeste du parti communiste a été rédigé par Karl Marx et Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Le Manifeste du Parti Communiste a été rédigé par Karl Marx et Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le Manifeste du parti communiste a été rédigé par Karl Marx et Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Manifeste du parti communiste fue redactado por Karl Marx y Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Manifeste des Kommunistischen Parteis wurde von Karl Marx und Friedrich Engels verfasst.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Manifeste du Parti Communiste (Communist Manifesto) was written by Karl Marx and Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le Manifeste du parti communiste a été rédigé par Karl Marx et Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Manifeste du parti communiste, también conocido como el Manifeste communiste, fue redactado por Karl Marx y Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Manifeste des Kommunistischen Parteis wurde von Karl Marx und Friedrich Engels verfasst.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Manifeste du Parti Communiste (Communist Manifesto) was written by Karl Marx and Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le Manifeste du parti communiste a été rédigé par Karl Marx et Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Manifeste du parti communiste a sido escrito por Karl Marx y Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Manifeste des Kommunistischen Parteis wurde von Karl Marx und Friedrich Engels verfasst.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Manifiesto comunista fue escrito por Karl Marx y Friedrich Engels. Fue publicado por primera vez en 1848 en París,",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "The Manifiesto comunista (Communist Manifesto) fue escrito por Karl Marx y Friedrich Engels. Fue publicado por primera vez en",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le Manifiesto communiste a été écrit par Karl Marx et Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Manifiesto comunista fue escrito por Karl Marx y Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein klassisches Thema!\n\nDer \"Manifest der Kommunisten\" (auch bekannt als \"Das Kommunistische Manifest\" oder einfach \"Das Manifest\") wurde",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Manifiesto comunista (also known as the Communist Manifesto) was written by Karl Marx and Friedrich Engels. It was first published in 184",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le Manifiesto communiste a été écrit par Karl Marx et Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Manifiesto comunista fue escrito por Karl Marx y Friedrich Engels. Fue publicado por primera vez en 1848 en París,",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Manifiesto comunista wurde von Karl Marx und Friedrich Engels geschrieben.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Manifiesto comunista, also known as the Communist Manifesto, was written by Karl Marx and Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le Manifiesto communiste a été écrit par Karl Marx et Friedrich Engels.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Manifiesto comunista fue escrito por Karl Marx y Friedrich Engels. Fue publicado por primera vez en 1848 en París,",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Manifiesto comunista wurde von Karl Marx und Friedrich Engels verfasst.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das Kommunistische Manifest wurde von Karl Marx und Friedrich Engels verfasst. Es wurde 1848 in London veröffentlicht und gilt als eines der",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Das Kommunistische Manifest wurde von Karl Marx und Friedrich Engels verfasst.\n\nDas Manifest, das 1848 erschien, ist eine der wichtig",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "C'est Karl Marx et Friedrich Engels qui ont rédigé le \"Manifeste communiste\".",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El \"Comunista Manifesto\" (también conocido como \"El Manifiesto Comunista\") fue escrito por Karl Marx y Friedrich",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das Kommunistische Manifest wurde von Karl Marx und Friedrich Engels verfasst. Es wurde 1848 veröffentlicht und gilt als eines der wichtigsten",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Communist Manifesto was written by Karl Marx and Friedrich Engels.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le Kommunistische Manifest a été écrit par Karl Marx et Friedrich Engels.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Kommunistische Manifest fue escrito por Karl Marx y Friedrich Engels.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das Kommunistische Manifest wurde von Karl Marx und Friedrich Engels verfasst.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The Communist Manifesto was written by Karl Marx and Friedrich Engels.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le Kommunistische Manifest a été écrit par Karl Marx et Friedrich Engels.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El Kommunistische Manifest fue escrito por Karl Marx y Friedrich Engels.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 589,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das Kommunistische Manifest wurde von Karl Marx und Friedrich Engels verfasst.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The largest lake in South America is Lake Titicaca, which is located on the border between Peru and Bolivia. It has a surface area of approximately 8",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The largest lake in South America is Lake Titicaca, which is located on the border between Peru and Bolivia. It has a surface area of approximately 8",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le plus grand lac d'Amérique du Sud est le lac Titicaca, situé sur la frontière entre le Pérou et le Bolivie",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de América del Sur es el Lago Titicaca.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die größte See in Südamerika ist der Titicaca-See. Er liegt auf der Grenze zwischen Peru und Bolivien und hat eine",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The largest lake in South America is Lake Titicaca, which is located on the border between Peru and Bolivia. It has a surface area of approximately 8",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le plus grand lac d'Amérique du Sud est le lac Maracari ou plus précisément le lac Maracaibo, situé au Venezuela.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de Sudamérica es el Lago Titicaca, ubicado en la frontera entre Perú y Bolivia.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der größte See Südamerikas ist der Titicaca-See. Er liegt auf der Grenze zwischen Peru und Bolivien und hat eine",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The largest lake in South America is Lake Titicaca, which is located on the border between Peru and Bolivia. It has a surface area of approximately 8",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le plus grand lac d'Amérique du Sud est le lac Titicaca, situé sur la frontière entre le Pérou et le Bolivie",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de América del Sur es el Lago Argentino, ubicado en la provincia de Santa Cruz, Argentina. Sin embargo, si",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der größte See Südamerikas ist der Titicaca-See. Er liegt auf der Grenze zwischen Peru und Bolivien und hat eine",
+   "n_tramo": 9
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le plus grand lac d'Amérique du Sud est le lac Maracaibo.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Le plus grand lac d'Amérique du Sud est le lac Maracaibo, situé au Venezuela. C'est également l'un des plus grands lacs",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le plus grand lac d'Amérique du Sud est le lac Maracaibo.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de América del Sur es el Lago Maracaibo.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der größte See in Südamerika ist der Titicaca-See, der sich auf der Grenze zwischen Peru und Bolivien befindet.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The largest lake in South America is Lake Maracaibo, located in Venezuela. It covers an area of approximately 31,000 square kilometers (12,000",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le plus grand lac d'Amérique du Sud est le lac Maracaibo, situé au Venezuela. Il s'agit d'un lac salé de",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de América del Sur es el Lago Maracaibo, ubicado en Venezuela. Con una superficie de aproximadamente 31.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der größte See (oder \"Lac\" im Französischen) Südamerikas ist der Titicaca-See. Er liegt auf",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The largest lake in South America is Lake Maracaibo, located in Venezuela. It covers an area of approximately 31,000 square kilometers (12,000",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le plus grand lac d'Amérique du Sud est le lac Maracaibo, situé au Venezuela. Il s'agit d'un lac salé de",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de América del Sur es el Lago Maracaibo, ubicado en Venezuela. Con una superficie de aproximadamente 31.",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der größte See Südamerikas ist der Titicaca-See. Er liegt auf der Grenze zwischen Peru und Bolivien und hat eine",
+   "n_tramo": 14
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de Sudamérica es el Lago Argentino, ubicado en la provincia de Santa Cruz, Argentina.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "El lago más grande de Sudamérica es el Lago Argentino, ubicado en la provincia de Santa Cruz, Argentina. Sin embargo, si",
+   "n_tramo": 12
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le lac le plus grand de Sud-Amérique est le lac Maracachi ou plus précisément le lac Titicaca.",
+   "n_tramo": 12
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de Sudamérica es el Lago Argentino, ubicado en la provincia de Santa Cruz, Argentina. Sin embargo, si",
+   "n_tramo": 12
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der größte See Südamerikas ist der Titicaca-See. Er liegt auf der Grenze zwischen Peru und Bolivien und hat eine",
+   "n_tramo": 12
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The largest lake in South America is Lake Maracaibo, located in Venezuela. It covers an area of approximately 31,000 square kilometers (12,000",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le lac le plus grand de Sud-Amérique est le lac Maracaibo, situé au Venezuela. Il a une superficie de 31 760 km",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de Sudamérica es el Lago Argentino, ubicado en la provincia de Santa Cruz, Argentina. Sin embargo, si",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein schönes Anliegen!\n\nDer größte See Südamerikas ist der Titicaca-See, der sich auf der Grenze zwischen Peru",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The largest lake in South America is Lake Maracaibo, located in Venezuela. It covers an area of approximately 31,000 square kilometers (12,000",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le lac le plus grand de Sud-Amérique est le lac Maracaibo, situé au Venezuela. Il a une superficie de 31 760 km",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de Sudamérica es el Lago Argentino, ubicado en la provincia de Santa Cruz, Argentina. Sin embargo, si",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der größte See Südamerikas ist der Titicaca-See. Er liegt auf der Grenze zwischen Peru und Bolivien und hat eine",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der größte See Südamerikas ist der Südliche Ozean, aber wenn man nach einem See spricht, dann den größten See",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Der größte See Südamerikas ist der Lake Argentino, der zum argentinischen Nationalpark Los Glaciares gehört.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le plus grand lac d'Amérique du Sud est le Lac Titicaca.",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago Vostok no es el lago más grande de Sudamérica, pero si te refieres al lago más grande, sería el",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der größte See Südamerikas ist der Lake Argentino, der zum argentinischen Nationalpark Los Glaciares gehört. Er ist etwa",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The largest lake in South America is Lake Titicaca, however, it is technically a lake, not a sea.\n\nBut if you are looking for the largest",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le plus grand lac (ou \"see\" comme vous dites) de Südamerika est le Lac Titicaca, situé sur la frontière",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de Sudamérica es el Lago Argentino, pero si te refieres al mar más grande, sería el Océ",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der größte See Südamerikas ist der Lake Argentino, der Teil des argentinischen Nationalparks Los Glaciares im Bergland",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The largest lake in South America is Lake Titicaca, however, it is technically a lake, not a sea. \n\nIf you are looking for the largest",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le plus grand lac (ou \"see\" comme vous dites) de Südamerika est le Lac Titicaca, situé sur la frontière",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El lago más grande de Sudamérica es el Lago Argentino, pero si te refieres al mar más grande, sería el Océ",
+   "n_tramo": 13
+  },
+  {
+   "fila": 590,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der größte See Südamerikas ist der Lake Argentino, der Teil des argentinischen Nationalparks Los Glaciares im Bergland",
+   "n_tramo": 13
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The formation of the Moon is a complex and still somewhat debated topic in the field of astrophysics. However, the most widely accepted theory is the Giant Impact",
+   "n_tramo": 8
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The formation of the Moon is a fascinating topic that has been extensively studied and debated by scientists. Here's a simplified explanation of the most widely accepted theory:\n\n**",
+   "n_tramo": 7
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Voici une explication détaillée de la formation de la Lune, dans le langage français :\n\n**La formation de la L",
+   "n_tramo": 7
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Aquí te explico cómo se formó la Luna:\n\n**La formación de la Luna**\n\nLa teoría más aceptada sobre la",
+   "n_tramo": 7
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Entstehung der Mond! Es ist ein faszinierendes Thema, das uns viel über die Geschichte unseres Sonnensystems er",
+   "n_tramo": 7
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The formation of the Moon is a fascinating topic in the field of astrophysics and planetary science. Here's a detailed explanation of how the Moon is believed to",
+   "n_tramo": 8
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! Voici une explication détaillée de la formation de la Lune, en français :\n\n**La théorie de la formation de la",
+   "n_tramo": 8
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Aquí te presento la formación del Luna de manera detallada:\n\n**La teoría de la formación del Luna**\n\nLa",
+   "n_tramo": 8
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Bildung der Mond ist ein faszinierendes Thema in der Planetenwissenschaft. Hier ist eine Übersicht über die Theorien",
+   "n_tramo": 8
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The formation of the Moon is a fascinating and complex topic that has been studied extensively by scientists. Here's a simplified overview of the most widely accepted theory:\n\n**",
+   "n_tramo": 8
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Voici une description de la formation de la Lune :\n\nLa théorie la plus largement acceptée sur la formation de la Lune est la théorie",
+   "n_tramo": 8
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Aquí te presento la formación del Luna de manera detallada:\n\n**La formación del Luna**\n\nLa teoría más acept",
+   "n_tramo": 8
+  },
+  {
+   "fila": 591,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Bildung der Mond ist ein komplexes Thema, das Wissenschaftler seit Jahrhunderten beschäftigt. Hier ist eine Zusammenfassung der",
+   "n_tramo": 8
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La formation de la Lune est un sujet fascinant qui a été étudié par les scientifiques pendant des siècles. Selon la théorie",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "La formation de la Lune est un sujet fascinant qui a captivé les scientifiques et les amateurs de l'espace pendant des siècles. Vo",
+   "n_tramo": 10
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! La formation de la Lune est un sujet fascinant qui a été étudié par les scientifiques pendant des siècles. Voici",
+   "n_tramo": 10
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La formación de la Luna es un tema fascinante que ha sido objeto de estudio y debate durante mucho tiempo. A continuación",
+   "n_tramo": 10
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine Frage aus dem Weltraum!\n\nDie Formationsgeschichte der Mond, auch bekannt als Luna, ist ein komplexes Thema, das Wissenschaftler und",
+   "n_tramo": 10
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The formation of the Moon is a fascinating topic in the field of astrophysics and planetary science. Here's a summary of the most widely accepted theory:\n\n**",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La formation de la Lune est un sujet fascinant qui a été étudié par les scientifiques pendant des siècles. Voici une présentation",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La formación de la Luna es un tema fascinante que ha sido objeto de estudio y debate durante siglos. A continuación",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nDie Formation der Mondkruste ist ein komplexes Thema, das Wissenschaftler seit Jahrhunderten beschäftigt. Hier",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The formation of the Moon is a fascinating topic in the field of astrophysics and planetary science. Here's a summary of the most widely accepted theory:\n\n**",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La formation de la Lune est un sujet fascinant qui a été étudié par les scientifiques pendant des siècles. Voici une présentation",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La formación de la Luna es un tema fascinante que ha sido objeto de estudio y debate durante siglos. A continuación",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Bildung der Mondkrater ist ein komplexes Phänomen, das noch immer von Wissenschaftlern erforscht wird. Es gibt jedoch mehr",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La formación de la Luna es un tema fascinante que involucra la historia de nuestro sistema solar. A continuación, te",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "¡Claro! Me alegra ayudarte a entender cómo se formó la Luna.\n\nLa formación de la Luna es un tema fascinante que invol",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! La formation de la Lune est un sujet fascinant qui a été étudié par les scientifiques pendant des siècles. Voici",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La formación de la Luna es un tema fascinante que ha sido objeto de estudio y debate durante siglos. A continuación,",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "es",
+   "out": "¡Claro! La Luna es un satélite natural de la Tierra y su formación es un tema fascinante. Aquí te explico",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The formation of the Moon is a fascinating topic that has been studied extensively by scientists. Here's a brief overview of how our lunar companion came to be:\n\n**",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! La formation de la Lune est un sujet fascinant qui a été étudié par les scientifiques pendant des siècles. Voici",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! Me alegra ayudarte a entender cómo se formó la Luna.\n\nLa formación de la Luna es un proceso complejo que involuc",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nDie Formung der Mondes ist ein faszinierendes Thema, das Wissenschaftler und Astronomen seit Jahr",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "I'd be happy to explain how the Moon was formed.\n\nThe formation of the Moon is a complex and still somewhat debated topic in the field of astrophysics",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! La formation de la Lune est un sujet fascinant qui a été étudié par les scientifiques pendant des siècles. Voici",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La formación de la Luna es un tema fascinante que involucra la historia de nuestro sistema solar. Aquí te explico",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Bildung der Mondes ist ein faszinierendes Thema, das uns zurück in die frühen Tage unserer Sonne und der Erde füh",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein interessantes Thema!\n\nDie Entstehung des Mondes ist ein komplexes Phänomen, das Wissenschaftler und Astronomen seit Jahrh",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "You're asking about the origin of the Moon!\n\nThe formation of the Moon is a complex and still somewhat debated topic in the field of astrophysics. However",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Je vais essayer de vous aider!\n\nLe \"Leg dar\" que vous avez utilisé est probablement une erreur de transcription. Je vais supposer que vous",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "\"La teoría científica actual sugiere que el Sol y la Tierra se formaron a partir de la nebulosa solar hace aproximadamente",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein interessantes Thema!\n\nDer Mond ist ein faszinierendes Objekt im Unendlichen, und seine Entstehungsgeschichte ist",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "You're referring to the popular German song \"Legende, wie der Mond entstand\" by Nena!\n\nAs for the actual formation of the Moon, scientists",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Bien sûr! La formation du Lune est un sujet fascinant qui a captivé les scientifiques et les amateurs de l'espace pendant des siècles",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro que sí! La teoría más aceptada sobre el origen del Moon es la teoría de la formación del Moon por impacto gigante",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein interessantes Thema!\n\nDie Entstehung des Mondes ist ein komplexes Phänomen, das Wissenschaftler und Astronomen seit Jahrh",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "I think you meant \"Wie entstand der Mond?\" which is German for \"How did the Moon form?\"\n\nThe formation of the Moon is a complex and still",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Je vais essayer de te donner une explication simplifiée!\n\nSelon la théorie scientifique actuelle, le Soleil et la Terre se",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La teoría más aceptada sobre el origen del Moon es la teoría de la formación del Moon por impacto. Según esta",
+   "n_tramo": 9
+  },
+  {
+   "fila": 591,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein interessantes Thema!\n\nDie Entstehung des Mondes ist ein komplexes Phänomen, das Wissenschaftler und Astronomen seit Jahrh",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The eye focuses light through a complex process involving multiple structures and mechanisms. Here's a simplified explanation:\n\n**The Structure of the Eye**\n\nThe eye consists of several",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The eye focuses light through a complex process involving multiple structures and mechanisms. Here's a simplified explanation:\n\n**The Structure of the Eye**\n\nThe eye has several key",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'œil se concentre la lumière de la manière suivante :\n\nLorsque la lumière pénètre dans l'œil, elle",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! (Of course!) La lente del ojo se encarga de enfocar la luz. (The eye's lens focuses the light",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Augenfunktion ist ein komplexer Prozess, aber ich werde es dir erklären.\n\nDie Augenfunktion basiert auf der",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The eye's focusing mechanism is a remarkable process that allows us to see the world around us with incredible clarity. Here's a simplified explanation:\n\n**The Structure of",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'œil se concentre la lumière de la manière suivante :\n\nLorsque la lumière pénètre dans l'œil, elle",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La forma en que el ojo enfoca la luz es un proceso fascinante. Aquí te explico cómo funciona:\n\nEl o",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Augenfunktion ist ein komplexer Prozess, aber ich werde es dir erklären.\n\nDie Augenfunktion basiert auf der",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The eye focuses light through a complex process involving multiple structures and mechanisms. Here's a simplified explanation:\n\n**The Structure of the Eye**\n\nThe eye consists of several",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'œil se concentre la lumière de la manière suivante :\n\nLorsque la lumière pénètre dans l'œil, elle",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La forma en que el ojo enfoca la luz es un proceso fascinante. Aquí te explico cómo funciona:\n\nEl ojo tiene una estruct",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Augenfunktion ist ein komplexer Prozess, der Licht auf die Netzhaut fokussiert. Hier ist eine kurze Er",
+   "n_tramo": 7
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'œil concentre la lumière grâce à un système complexe de structures anatomo-physiologiques. Voici les étapes cl",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "fr",
+   "out": "Un excellent question!\n\nL'œil concentre la lumière grâce à un système complexe de structures anatomo-physiologiques. Voici",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'œil concentre la lumière grâce à un processus complexe impliquant plusieurs étapes. Voici une explication détaillée",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El ojo concentra la luz mediante un proceso complejo que involucra varias estructuras anatómicas y fisiológicas. A continuación",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein interessantes Thema!\n\nDer Augenmuskel, der die Pupille kontrolliert, sorgt dafür, dass die Lichtmenge auf die Ret",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The eye's ability to concentrate light is a remarkable process. Here's a simplified explanation:\n\n**The journey of light**\n\nWhen light enters the eye, it passes",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'œil concentre la lumière grâce à un processus complexe impliquant plusieurs étapes. Voici une explication détaillée",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La concentración de la luz por el ojo se puede explicar de la siguiente manera:\n\nEl ojo concentra la luz mediante un",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein interessantes Thema!\n\nDer Augenkonzentration von Licht erfolgt durch eine Kombination von Mechanismen. Hier sind die wichtigsten Schritte",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The eye concentrates light through a complex process involving multiple structures and mechanisms. Here's a simplified explanation:\n\n1. **Lens**: The eye has a flexible, transparent",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'œil concentre la lumière grâce à un processus complexe impliquant plusieurs étapes. Voici une explication détaillée",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El ojo concentra la luz de la siguiente manera:\n\nCuando la luz entra en el ojo, se refracta (se curva) debido",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Der Augenkonzentration der Licht konzentriert sich auf folgende Weise:\n\nDie Lichtstrahlen, die auf das Auge einfallen",
+   "n_tramo": 13
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La forma en que enfoca la luz el ojo es un proceso complejo que involucra varios componentes anatómicos y fisiológicos",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "Excelente pregunta!\n\nLa luz que entra en el ojo se enfoca gracias a la estructura anatómica del ojo y a la forma en",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La lumière est focalisée par l'œil grâce à un système complexe de structures anatomo-physiologiques. Voici une",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La luz se enfoca en el ojo a través de un proceso complejo que involucra varias estructuras anatómicas y fisiológicas",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine gute Frage!\n\nDie Lichtfokussierung im Ohr geschieht durch eine komplexe Anordnung von Strukturen, die sich um",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The human eye is an amazing optical instrument, and I'd be happy to explain how it focuses light.\n\nThe eye focuses light through a complex process involving multiple structures",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'œil utilise une combinaison de structures anatomo-physiologiques pour concentrer la lumière sur la rétine. Vo",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! La forma en que enfoca la luz el ojo es un proceso complejo que involucra varias estructuras anatómicas y",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine großartige Frage!\n\nDie Konzentration der Lichtstrahlen durch das Auge ist ein komplexer Prozess, der mehrere Schritte um",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The eye is a remarkable optical instrument that focuses light onto the retina to produce a clear image. Here's a step-by-step explanation of how the eye focuses light",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'œil utilise une combinaison de structures anatomo-physiologiques pour enfocer la lumière. Voici les étapes",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La luz es enfocada en el ojo mediante un proceso complejo que involucra varias estructuras anatómicas y fisiológicas.",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die Lichtfokussierung im Auge erfolgt durch eine komplexe Anordnung von Strukturen. Hier ist eine kurze Erklärung",
+   "n_tramo": 10
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das Auge bündelt Licht, indem es es durch eine komplexe Anordnung von Strukturen und -materialien verarbeitet. Hier",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "de",
+   "out": "Das Auge bündelt Licht, indem es es durch eine komplexe Struktur von Knochen, Sehnen und Muskeln zusammenhält und",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le regard bündelt le lumière.",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El ojo bündela el luz a través de la lente, que se encuentra en la parte posterior del ojo. La lente se curva",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das Auge bündelt Licht, indem es es durch die Kornea, die Linse und die Kristallinlinsen fokussiert",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The eye is a remarkable organ, and I'd be happy to explain how it bounces light.\n\nThe eye bounces light through a process called reflection, ref",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'œil bündle le lumière de la manière suivante :\n\nLorsque la lumière pénètre dans l'œil, elle",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El ojo bündela el luz de la siguiente manera:\n\n1. **La lente**: La lente del ojo se curva y se ajust",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das Auge bündelt Licht durch eine komplexe Prozess, der in mehreren Schritten abläuft. Hier ist eine kurze Erklär",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The eye bundles light through a complex process involving multiple structures and mechanisms. Here's a simplified explanation:\n\nThe eye collects light through the cornea, the transparent outer",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'œil bündle le lumière de la manière suivante :\n\nLorsque la lumière pénètre dans l'œil, elle",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El ojo bündela el luz de la siguiente manera:\n\nLa luz que entra en el ojo se refracta (se curva) debido a",
+   "n_tramo": 9
+  },
+  {
+   "fila": 592,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Das Auge bündelt Licht durch eine komplexe Prozess, der in mehreren Schritten abläuft. Hier ist eine kurze Erklär",
+   "n_tramo": 9
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "plain",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Here are some of the tallest tree species in the world:\n\n1. **Coast Redwood (Sequoia sempervirens)**: Native to the",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The tallest tree species is the Coast Redwood (Sequoia sempervirens). On average, they can grow up to 200 feet (60 meters",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les espèces de arbres les plus hauts sont :\n\n* Le séquoia géant (Sequoiadendron giganteum) qui peut",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! (Of course!) La especie de árbol más alto es el Sequoia gigante (Sequoia gigantea).",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die höchsten Baumarten sind:\n\n1. **Giant Redwood (Sequoia sempervirens)**: Diese Bäume können bis zu",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Here are some of the tallest tree species in the world:\n\n1. **Coast Redwood (Sequoia sempervirens)**: Native to the",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les espèces de arbres les plus hauts sont :\n\n* Le séquoia géant (Sequoiadendron giganteum) qui peut",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! (Of course!) Los árboles más altos del mundo son:\n\n1. **Sequoia gigantea** (Se",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die höchsten Baumarten sind:\n\n1. **Giant Redwood (Sequoia sempervirens)**: Diese Bäume können bis zu",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "Here are some of the tallest tree species in the world:\n\n1. **Coast Redwood (Sequoia sempervirens)**: Native to the",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Les espèces de arbres les plus hauts sont :\n\n* Le séquoia géant (Sequoiadendron giganteum) qui peut",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "Las especies de árboles más altas son:\n\n* El árbol de cedro (Cedrus deodora) puede alcan",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "en",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die höchsten Baumarten sind:\n\n1. **Giant Redwood (Sequoia sempervirens)**: Diese Baumart kann bis zu",
+   "n_tramo": 5
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "plain",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'arbre le plus haut connu est l'Eucalyptus de Tasmania, également connue sous le nom de Eucalyptus reg",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The tallest tree species is the coast redwood (Sequoia sempervirens).",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'arbre le plus haut est l'Eucalyptus de Tasmania, qui peut atteindre une hauteur de 100 mètres.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La especie de árbol más alta es el sequoia de Douglas, también conocida como sequoia gigante o sequoia de Douglas",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die höchste Art von Baum ist der Coast Redwood (Sequoia sempervirens). Diese Baumart kann bis zu 115 Meter hoch werden",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The tallest tree species in the world is the coast redwood (Sequoia sempervirens). On average, they can grow up to 115 meters",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'espèce d'arbre la plus haute est le séquoia géant (Sequoiadendron giganteum). C'est un",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La especie de árbol más alta es el Coast Redwood (Sequoia sempervirens).",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die höchste Artenart ist der Coast Redwood (Sequoia sempervirens). Sie kann bis zu 115 Meter hoch werden.",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The tallest tree species is the coast redwood (Sequoia sempervirens). On average, they can grow up to 115 meters (379 feet",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'espèce d'arbre la plus haute est le séquoia géant (Sequoiadendron giganteum). Ce géant",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La especie de árbol más alta es el coast redwood (Sequoia sempervirens), también conocida como sequoia roja",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "fr",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die höchste Artenart ist der Coast Redwood (Sequoia sempervirens).",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "plain",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El árbol más alto del mundo es el coast redwood (Sequoia sempervirens), también conocido como sequoia roja cost",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "es",
+   "out": "¡Hola!\n\nLa especie de árbol más alta del mundo es el árbol de sequoia (Sequoiadendron giganteum",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "Le plus haut des arbres est généralement considéré comme l'Eucalyptus de Tasmania, qui peut atteindre des hauteurs de jusqu'à",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El árbol más alto del mundo es el sequoia de Costa Rica, específicamente el árbol conocido como \"El Árbol del",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein interessantes Thema!\n\nDie höchste Art von Baum, die in der Natur vorkommt, ist der Coast Redwood (Sequoia semp",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The tallest tree species in the world is the coast redwood (Sequoia sempervirens). On average, they can grow up to 200-",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'arbre le plus haut est le coast redwood (Sequoia sempervirens). Il peut atteindre des hauteurs de jusqu'à",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "¡Claro! El árbol más alto del mundo es el coast redwood (Sequoia sempervirens), también conocido como sequo",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein interessantes Thema!\n\nDie höchste Art von Baum, die in der Natur vorkommt, ist der Coast Redwood (Sequoia semp",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The tallest tree species in the world is the coast redwood (Sequoia sempervirens). On average, they can grow up to 200-",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'arbre le plus haut est le coast redwood (Sequoia sempervirens). Il peut atteindre des hauteurs de jusqu'à",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "El árbol más alto del mundo es el coast redwood (Sequoia sempervirens), también conocido como sequoia roja cost",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "es",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Ein interessantes Thema!\n\nDie höchste Art von Baum, die in der Natur vorkommt, ist der Coast Redwood (Sequoia semp",
+   "n_tramo": 11
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "plain",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Eine interessante Frage!\n\nDie Höhe eines Baumes kann je nach Art und Umgebung variieren. Es gibt jedoch einige Baumarten, die für ihre enorme",
+   "n_tramo": 7
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The tallest tree species is the coast redwood (Sequoia sempervirens). On average, they can grow up to 115 meters (379 feet",
+   "n_tramo": 6
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La plus haute arbre est l'Eucalyptus.",
+   "n_tramo": 6
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La respuesta es: el Árbol de Roble (Quercus robur).",
+   "n_tramo": 6
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "pre",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die höchste Baumart ist der Weißtannenbaum (Abies alba). Er kann Höhen von bis zu 50 Metern erre",
+   "n_tramo": 6
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The tallest tree species is the coast redwood (Sequoia sempervirens). On average, they can grow up to 115 meters (379 feet",
+   "n_tramo": 7
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "L'arbre le plus haut est le séquoia géant, mais en termes de hauteur, on peut considérer que le palmier de",
+   "n_tramo": 7
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La rama más alta es el árbol de eucalipto (Eucalyptus globulus).",
+   "n_tramo": 7
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "post",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die höchste Baumart ist der Weißtannenbaum (Abies alba). Er kann Höhen von bis zu 50 Metern erre",
+   "n_tramo": 7
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "en",
+   "salida": "en",
+   "out": "The tallest tree species is the coast redwood (Sequoia sempervirens). On average, they can grow up to 115 meters (379 feet",
+   "n_tramo": 7
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "fr",
+   "salida": "fr",
+   "out": "La plus haute arbre est le séquoia géant, également connu sous le nom de séquoia de Californie. Il peut atteindre des",
+   "n_tramo": 7
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "es",
+   "salida": "es",
+   "out": "La rama más alta es el árbol de eucalipto.",
+   "n_tramo": 7
+  },
+  {
+   "fila": 593,
+   "entrada": "de",
+   "plantilla": "post_b",
+   "pedido": "de",
+   "salida": "de",
+   "out": "Die höchste Baumart ist der Weißtannenbaum (Abies alba). Er kann Höhen von bis zu 50 Metern erre",
+   "n_tramo": 7
+  }
+ ]
+}
