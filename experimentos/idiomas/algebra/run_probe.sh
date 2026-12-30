@@ -9,11 +9,14 @@
 #   ajustar   probes por posicion x variable x capa; elige la capa en validacion y decide
 #             si las dos variables son separables en el ultimo token
 #   parches   held-out en ingles + cada parche -> lectura de los dos probes        GPU
+#   robustez  reajusta los probes con otras regularizaciones y con remuestreos bootstrap del
+#             ajuste y vuelve a leer los parches (usa las activaciones que guarda `parches`)
 #   resumen   $O/resumen.md
 #
 #   uso:  bash algebra/run_probe.sh MODEL_PATH
 #   la familia sale del path (Qwen -> qwen3_v10 / attributes/qwen3; si no -> v10)
 #   variables: DEVICE (cuda:0)  STAGES ("extraer ajustar parches resumen")  LANGS ("fr es de")
+#              (STAGES por defecto: "extraer ajustar parches robustez resumen")
 #              N_FIT (200 preguntas de ajuste; 0 = las 528)  FORCE=1 (rehacer / aplicar los
 #              parches aunque las variables no sean separables)
 #              PILOTO=1  100 preguntas de ajuste, 40 de test, sin parches, en probe/<fam>_piloto:
@@ -34,7 +37,7 @@ case "$(basename "$MODEL")" in
   *)         FAM=llama; RUN=algebra/runs/v10;       TDIR=attributes/v10 ;;
 esac
 STAGES_PEDIDO="${STAGES:-}"
-STAGES="${STAGES:-extraer ajustar parches resumen}"
+STAGES="${STAGES:-extraer ajustar parches robustez resumen}"
 LANGS="${LANGS:-fr es de}"
 N_FIT="${N_FIT:-200}"; N_VAL=0; N_TEST=0; N_PARCHES=0
 CKPT=lang_patch_best_train.pt
@@ -82,6 +85,11 @@ if has parches; then
         --lang "$L" --n "$N_PARCHES" "${P[@]}" ${EXTRA[@]+"${EXTRA[@]}"} \
         --out_dir "$O" 2>&1 | tee "$O/parches_$L.log"
   done
+fi
+
+if has robustez; then
+  echo; echo "################ robustez"
+  python3 -u probe_idioma.py robustez --device "$DEVICE" --out_dir "$O" 2>&1 | tee "$O/robustez.log"
 fi
 
 if has resumen; then
