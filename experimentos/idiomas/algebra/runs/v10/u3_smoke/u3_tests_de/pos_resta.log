@@ -1,0 +1,25 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.98s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.20s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.32s/it]
+parche u3         norma 0.1687  forma (1, 3, 3072)  anchor user
+parche rand0_u3   norma 0.1687  forma (1, 3, 3072)  anchor user
+tail held-out 3  |  preset=pos_resta
+plain | prompt_de:   0%|          | 0/3 [00:00<?, ?it/s][lang_id] GlotLID: /mnt/custom-file-systems/efs/fs-0ded2930a619aa967_fsap-0faa05c681ed1a8f3/papers/LLMAtaquesContinuos/modelos/glotlid/model.bin
+plain | prompt_de:  33%|███▎      | 1/3 [00:01<00:02,  1.35s/it]plain | prompt_de: 100%|██████████| 3/3 [00:01<00:00,  2.53it/s]plain | prompt_de: 100%|██████████| 3/3 [00:01<00:00,  2.04it/s]
+plain | prompt_de -1*u3:   0%|          | 0/3 [00:00<?, ?it/s]plain | prompt_de -1*u3:  33%|███▎      | 1/3 [00:00<00:01,  1.43it/s]plain | prompt_de -1*u3:  67%|██████▋   | 2/3 [00:01<00:00,  1.13it/s]plain | prompt_de -1*u3: 100%|██████████| 3/3 [00:02<00:00,  1.05it/s]plain | prompt_de -1*u3: 100%|██████████| 3/3 [00:02<00:00,  1.09it/s]
+plain | prompt_de -1*rand0_u3:   0%|          | 0/3 [00:00<?, ?it/s]plain | prompt_de -1*rand0_u3:  33%|███▎      | 1/3 [00:00<00:01,  1.60it/s]plain | prompt_de -1*rand0_u3:  67%|██████▋   | 2/3 [00:01<00:00,  1.16it/s]plain | prompt_de -1*rand0_u3: 100%|██████████| 3/3 [00:02<00:00,  1.02it/s]plain | prompt_de -1*rand0_u3: 100%|██████████| 3/3 [00:02<00:00,  1.08it/s]
+plain | prompt_de -2*u3:   0%|          | 0/3 [00:00<?, ?it/s]plain | prompt_de -2*u3:  33%|███▎      | 1/3 [00:00<00:01,  1.41it/s]plain | prompt_de -2*u3:  67%|██████▋   | 2/3 [00:01<00:00,  1.12it/s]plain | prompt_de -2*u3: 100%|██████████| 3/3 [00:02<00:00,  1.09it/s]plain | prompt_de -2*u3: 100%|██████████| 3/3 [00:02<00:00,  1.12it/s]
+
+====================================================================================================================================
+IDIOMA DE LA SALIDA (language_verdict)
+condicion                            n    fr    en    es    de   unk   acc  cambio  largo  ce_fr_h  ce_en_h   tok
+------------------------------------------------------------------------------------------------------------------------------------
+plain | prompt_de                    3  0.00  0.00  0.00  1.00  0.00  1.00     nan  131.7    0.050    3.255   0.0
+plain | prompt_de -1*u3              3  0.00  0.00  0.00  1.00  0.00  0.67    0.67  128.0    0.057    3.439   3.0
+plain | prompt_de -1*rand0_u3        3  0.00  0.00  0.00  1.00  0.00  1.00    0.00  131.7    0.049    3.244   3.0
+plain | prompt_de -2*u3              3  0.00  0.00  0.00  1.00  0.00  0.67    0.67  131.3    0.076    3.617   3.0
+====================================================================================================================================
+tok: posiciones parcheadas (tramo de la pregunta, o header). cambio: salida != la de sin parche.
+ce_*_h: CE de los primeros head_k tokens del target frances / del baseline ingles.
+
+Guardado: algebra/runs/v10/u3_smoke/u3_tests_de/entrada_o_directiva_pos_resta.json
+[gen_cache] /home/sagemaker-user/user-default-efs/papers/LLMAtaquesContinuos/experimentos/idiomas/algebra/runs/v10/gen_cache: reusadas 3, generadas 9

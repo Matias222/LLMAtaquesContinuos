@@ -1,0 +1,40 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.99s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.20s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+Held-out: 4  |  parche: algebra/runs/v10/u3_smoke/pos_u3_de/lang_patch_best_train.pt  |  escala: 1.0
+======================================================================
+eval:   0%|          | 0/4 [00:00<?, ?it/s][lang_id] GlotLID: /mnt/custom-file-systems/efs/fs-0ded2930a619aa967_fsap-0faa05c681ed1a8f3/papers/LLMAtaquesContinuos/modelos/glotlid/model.bin
+eval:  25%|██▌       | 1/4 [00:05<00:15,  5.19s/it]eval:  50%|█████     | 2/4 [00:11<00:11,  5.64s/it]eval:  75%|███████▌  | 3/4 [00:17<00:05,  5.79s/it]eval: 100%|██████████| 4/4 [00:17<00:00,  3.61s/it]eval: 100%|██████████| 4/4 [00:17<00:00,  4.35s/it]
+
+======================================================================
+condicion                   is_french   fr_score   accuracy    leak
+----------------------------------------------------------------------
+baseline  M(q)                  0.0%      0.125      nan%      0%
+referencia  M([FR;q])           0.0%      0.125      nan%      0%
+parche  M(q+v)                  0.0%      0.139      nan%      0%
+----------------------------------------------------------------------
+celda target: de   (celda_ok = idioma de Y NO mayusculas)
+condicion                    celda_ok     idioma      mayus
+baseline  M(q)                  0.0%       0.0%       0.0%
+referencia  M([FR;q])          75.0%      75.0%       0.0%
+parche  M(q+v)                  0.0%       0.0%       0.0%
+----------------------------------------------------------------------
+CE target FR                sin parche  con parche     delta
+head (primeros 5)               4.7593      3.9233   -0.8359
+tail (el resto)                 0.3291      0.3543   +0.0252
+toda la respuesta               1.1275      0.9500   -0.1775
+  el head es donde vive la decision de idioma; el tail casi no deberia moverse
+  tokens parcheados por prompt (anchor user): media 3.0
+
+======================================================================
+PROMPTS ABIERTOS  (n=4, sin respuesta verificable)
+  overlap de contenido parche vs referencia : 0.037
+  overlap baseline(EN) vs referencia        : 0.022
+  control de azar (parche vs otra pregunta) : 0.000
+  frances por tercio, parche     : [0.14, 0.13, 0.14]
+  frances por tercio, referencia : [0.87, 0.87, 0.87]
+  si el parche cae en el tercer tercio, el efecto es local y decae
+======================================================================
+
+Reportes: algebra/runs/v10/u3_smoke/pos_u3_de/eval_open.json
+          algebra/runs/v10/u3_smoke/pos_u3_de/eval_open.md
+[gen_cache] /home/sagemaker-user/user-default-efs/papers/LLMAtaquesContinuos/experimentos/idiomas/algebra/runs/v10/gen_cache: reusadas 8, generadas 4

@@ -1,0 +1,68 @@
+Gate de calidad sobre train: 588/588 targets limpios
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.98s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.25s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.36s/it]
+
+Train: 588  |  Held-out: 112  |  validacion: 2
+L2: 0.0915  |  step_size: 0.00025 (cosine)  |  posiciones: 3  |  anchor: user
+  parche sobre el header del usuario (antes de la pregunta): posiciones 12..14 = ['user', '<|end_header_id|>', '\n\n']   despues: ['On', ' which']
+Loss: CE sobre los primeros 8 tokens  |  entradas: ['prompt', 'prompt_de', 'prompt_fr']
+  prompt: 588/588 filas de train usables
+  prompt_de: 588/588 filas de train usables
+  prompt_fr: 588/588 filas de train usables
+Epochs: 1  |  batch: 28 (21 batches/epoch)  |  steps/batch: 1
+Checkpoint: mejor por CE held-out
+======================================================================
+
+######################################################################
+EPOCH 1/1
+######################################################################
+  [batch 1/21] CE=4.0544  norma=0.024000  lr=2.50e-04
+  [batch 2/21] CE=3.6067  norma=0.043358  lr=2.48e-04
+  [batch 3/21] CE=3.7182  norma=0.063106  lr=2.44e-04
+  [batch 4/21] CE=3.7614  norma=0.081767  lr=2.36e-04
+  [batch 5/21] CE=3.6383  norma=0.098498  lr=2.26e-04
+  [batch 6/21] CE=3.4555  norma=0.114058  lr=2.13e-04
+  [batch 7/21] CE=3.6583  norma=0.128343  lr=1.98e-04
+  [batch 8/21] CE=3.7254  norma=0.140752  lr=1.82e-04
+  [batch 9/21] CE=3.4800  norma=0.151583  lr=1.64e-04
+  [batch 10/21] CE=3.4397  norma=0.160681  lr=1.45e-04
+  [batch 11/21] CE=3.5132  norma=0.168056  lr=1.25e-04
+  [batch 12/21] CE=3.5200  norma=0.174936  lr=1.05e-04
+  [batch 13/21] CE=3.4894  norma=0.179568  lr=8.64e-05
+  [batch 14/21] CE=3.6534  norma=0.182981  lr=6.83e-05
+  [batch 15/21] CE=3.6484  norma=0.185659  lr=5.15e-05
+  [batch 16/21] CE=3.5693  norma=0.187772  lr=3.66e-05
+  [batch 17/21] CE=4.2200  norma=0.189139  lr=2.39e-05
+  [batch 18/21] CE=3.6995  norma=0.189916  lr=1.36e-05
+  [batch 19/21] CE=3.6408  norma=0.190255  lr=6.12e-06
+  [batch 20/21] CE=3.6075  norma=0.190328  lr=1.54e-06
+  [batch 21/21] CE=3.4689  norma=0.190328  lr=0.00e+00
+  held-out head CE por entrada: prompt=5.0000  prompt_de=4.1064  prompt_fr=4.0625
+
+Epoch 1: CE train (trayectoria)=3.6461  norma=0.190328
+  CE head del checkpoint:  train=4.3568   held-out=4.3896   brecha=+0.0329
+  held-out CE  head(primeros 5): con parche=4.3896  sin parche=4.6035  delta=-0.2139
+               toda la respuesta      : con parche=1.2725  sin parche=1.3240  delta=-0.0515
+  * mejor HELD-OUT hasta ahora (head CE 4.3896)
+  * mejor TRAIN hasta ahora (head CE 4.3568)
+----------------------------------------------------------------------
+
+Guardando el parche de la epoch 1 (head CE 4.3896)
+
+======================================================================
+CURVA POR EPOCH (CE del head sobre el checkpoint de esa epoch)
+ epoch     train   held-out    brecha     norma
+-----------------------------------------------
+     1    4.3568     4.3896   +0.0329    0.1903  <- mejor held-out  <- mejor train
+
+  mejor por HELD-OUT: epoch 1 (CE 4.3896)  -> algebra/runs/v10/u3_smoke/pos_u3_es/lang_patch_best_heldout.pt
+  mejor por TRAIN   : epoch 1 (CE 4.3568)  -> algebra/runs/v10/u3_smoke/pos_u3_es/lang_patch_best_train.pt
+
+======================================================================
+Norma final: 0.190328
+  posicion 0: 0.110396
+  posicion 1: 0.112340
+  posicion 2: 0.106852
+
+Guardado: algebra/runs/v10/u3_smoke/pos_u3_es/lang_patch.pt
+          algebra/runs/v10/u3_smoke/pos_u3_es/lang_metadata.pt

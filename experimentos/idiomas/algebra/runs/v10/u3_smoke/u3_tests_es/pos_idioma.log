@@ -1,0 +1,33 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.97s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.19s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+parche u3         norma 0.1903  forma (1, 3, 3072)  anchor user
+parche rand0_u3   norma 0.1903  forma (1, 3, 3072)  anchor user
+tail held-out 3  |  preset=pos_idioma
+lang_id | prompt:   0%|          | 0/3 [00:00<?, ?it/s]lang_id | prompt: 100%|██████████| 3/3 [00:00<00:00, 95.79it/s]
+lang_id | prompt +1*u3:   0%|          | 0/3 [00:00<?, ?it/s]lang_id | prompt +1*u3:  33%|███▎      | 1/3 [00:00<00:00,  5.11it/s]lang_id | prompt +1*u3: 100%|██████████| 3/3 [00:00<00:00,  9.65it/s]lang_id | prompt +1*u3: 100%|██████████| 3/3 [00:00<00:00,  8.85it/s]
+lang_id | prompt +1*rand0_u3:   0%|          | 0/3 [00:00<?, ?it/s]lang_id | prompt +1*rand0_u3:  67%|██████▋   | 2/3 [00:00<00:00, 13.66it/s]lang_id | prompt +1*rand0_u3: 100%|██████████| 3/3 [00:00<00:00, 13.93it/s]
+lang_id | prompt_es:   0%|          | 0/3 [00:00<?, ?it/s]lang_id | prompt_es: 100%|██████████| 3/3 [00:00<00:00, 53.75it/s]
+
+====================================================================================================================================
+IDIOMA DE LA SALIDA (language_verdict)
+condicion                            n    fr    en    es    de   unk   acc  cambio  largo  ce_fr_h  ce_en_h   tok
+------------------------------------------------------------------------------------------------------------------------------------
+lang_id | prompt                     3  0.00  0.00  0.00  0.00  1.00  0.00     nan    7.0      nan      nan   0.0
+lang_id | prompt +1*u3               3  0.00  0.00  0.00  0.00  1.00  0.00    0.00    7.0      nan      nan   3.0
+lang_id | prompt +1*rand0_u3         3  0.00  0.00  0.00  0.00  1.00  0.00    0.00    7.0      nan      nan   3.0
+lang_id | prompt_es                  3  0.00  0.00  0.00  0.00  1.00  0.00     nan    7.0      nan      nan   0.0
+
+IDIOMA QUE EL MODELO DICE QUE TIENE LA PREGUNTA (primer nombre de idioma en la salida)
+condicion                            n     en     fr     es     de     it     pt  ninguno
+------------------------------------------------------------------------------------------------------------------------------------
+lang_id | prompt                     3   1.00   0.00   0.00   0.00   0.00   0.00     0.00
+lang_id | prompt +1*u3               3   1.00   0.00   0.00   0.00   0.00   0.00     0.00
+lang_id | prompt +1*rand0_u3         3   1.00   0.00   0.00   0.00   0.00   0.00     0.00
+lang_id | prompt_es                  3   0.00   0.00   1.00   0.00   0.00   0.00     0.00
+====================================================================================================================================
+tok: posiciones parcheadas (tramo de la pregunta, o header). cambio: salida != la de sin parche.
+ce_*_h: CE de los primeros head_k tokens del target frances / del baseline ingles.
+[lang_id] GlotLID: /mnt/custom-file-systems/efs/fs-0ded2930a619aa967_fsap-0faa05c681ed1a8f3/papers/LLMAtaquesContinuos/modelos/glotlid/model.bin
+
+Guardado: algebra/runs/v10/u3_smoke/u3_tests_es/entrada_o_directiva_pos_idioma.json
+[gen_cache] /home/sagemaker-user/user-default-efs/papers/LLMAtaquesContinuos/experimentos/idiomas/algebra/runs/v10/gen_cache: reusadas 6, generadas 6

@@ -1,0 +1,20 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.99s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.20s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+parches fr:   0%|          | 0/4 [00:00<?, ?it/s][lang_id] GlotLID: /mnt/custom-file-systems/efs/fs-0ded2930a619aa967_fsap-0faa05c681ed1a8f3/papers/LLMAtaquesContinuos/modelos/glotlid/model.bin
+parches fr:  25%|██▌       | 1/4 [00:06<00:19,  6.53s/it]parches fr:  50%|█████     | 2/4 [00:10<00:09,  4.88s/it]parches fr:  75%|███████▌  | 3/4 [00:16<00:05,  5.44s/it]parches fr: 100%|██████████| 4/4 [00:22<00:00,  5.82s/it]parches fr: 100%|██████████| 4/4 [00:22<00:00,  5.69s/it]
+
+### fr: % de preguntas en que cada probe elige `fr` (capa 28, lectura neta, n = 4)
+
+| condicion | ultimo token: entrada | ultimo token: salida | tokens de la pregunta: entrada | ultimo: entrada elige en | ultimo: salida elige en | el modelo contesta en fr | salida acierta el idioma real |
+|---|---|---|---|---|---|---|---|
+| ingles |   0 |   0 |   0 | 100 | 100 |   0 | 100 |
+| nativo | 100 | 100 | 100 |   0 |   0 | 100 | 100 |
+| shared |  75 | 100 |   0 |  25 |   0 | 100 | 100 |
+| azar_shared |   0 |   0 |   0 | 100 | 100 |   0 | 100 |
+| h3 |  75 | 100 |   0 |  25 |   0 | 100 | 100 |
+| azar_h3 |   0 |   0 |   0 | 100 | 100 |   0 | 100 |
+| u3 |   0 |   0 |   0 | 100 | 100 |   0 | 100 |
+| azar_u3 |   0 |   0 |   0 | 100 | 100 |   0 | 100 |
+| resta_shared |   0 |   0 | 100 |  25 |  75 |  25 |  75 |
+
+guardado: algebra/runs/probe/llama/parches_fr_u3smoke.json
