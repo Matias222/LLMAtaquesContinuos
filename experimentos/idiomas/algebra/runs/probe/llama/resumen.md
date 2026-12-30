@@ -57,6 +57,65 @@ Coseno entre los pesos de los dos probes para el mismo idioma (capa elegida): pr
 
 Pregunta held-out en ingles + parche hacia L (`resta_*`: pregunta en L menos el parche). Header-3 no puede cambiar los tokens de la pregunta: su columna `tokens de la pregunta` queda en el valor de `ingles` por construccion.
 
+### fr: promedio por tercio de la profundidad, ultimo token, lectura neta (n = 112)
+
+Cada celda: probe de entrada elige `fr` / probe de salida elige `fr` / el probe de salida acierta el idioma en que el modelo contesto.
+
+| condicion | contesta en fr | capas 1-9 | capas 10-18 | capas 19-28 |
+|---|---|---|---|---|
+| ingles |   0 |   0 /   0 /  99 |   0 /   0 / 100 |   0 /   0 / 100 |
+| nativo |  99 | 100 /  98 /  98 | 100 /  99 /  99 |  99 / 100 / 100 |
+| shared | 100 |  70 /  15 /  15 |  87 /  46 /  46 |  54 /  98 /  98 |
+| azar_shared |   0 |   1 /   0 /  88 |   0 /   0 /  99 |   1 /   0 / 100 |
+| q3 |  99 |  62 /  37 /  37 |  79 /  72 /  72 |  49 /  96 /  96 |
+| azar_q3 |   0 |   0 /   0 /  98 |   0 /   0 / 100 |   1 /   0 / 100 |
+| h3 | 100 |   0 /  29 /  29 |  21 /  14 /  14 |  32 /  96 /  96 |
+| azar_h3 |   0 |   0 /   1 /  82 |   0 /   0 / 100 |   0 /   0 / 100 |
+| Den |  97 |  86 /  62 /  62 |  79 /  85 /  87 |  85 /  97 /  99 |
+| azar_Den |   0 |   0 /   0 /  94 |   0 /   0 / 100 |   1 /   0 / 100 |
+| resta_shared |   9 |  23 /  26 /  32 |  31 /  25 /  70 |  25 /   8 /  95 |
+| resta_Den |   1 |   4 /   9 /  62 |  23 /   4 /  88 |  15 /   0 /  98 |
+
+### es: promedio por tercio de la profundidad, ultimo token, lectura neta (n = 112)
+
+Cada celda: probe de entrada elige `es` / probe de salida elige `es` / el probe de salida acierta el idioma en que el modelo contesto.
+
+| condicion | contesta en es | capas 1-9 | capas 10-18 | capas 19-28 |
+|---|---|---|---|---|
+| ingles |   0 |   0 /   0 /  99 |   0 /   0 / 100 |   0 /   0 / 100 |
+| nativo |  96 | 100 /  99 /  99 | 100 / 100 /  99 | 100 / 100 / 100 |
+| shared |  99 |  99 /  63 /  64 |  90 /  96 /  96 |  93 / 100 / 100 |
+| azar_shared |   0 |   0 /   9 /  86 |   0 /   0 /  99 |   0 /   0 / 100 |
+| q3 |  98 |  90 /  52 /  52 |  76 /  89 /  89 |  82 /  98 /  98 |
+| azar_q3 |   0 |   0 /   1 /  98 |   0 /   0 / 100 |   0 /   0 / 100 |
+| h3 |  99 |  33 /  30 /  31 |   5 /  57 /  57 |  30 / 100 / 100 |
+| azar_h3 |   0 |   0 /   4 /  82 |   0 /   0 / 100 |   0 /   0 / 100 |
+| Den |  91 |  72 /  56 /  57 |  67 /  68 /  73 |  82 /  92 /  97 |
+| azar_Den |   0 |   0 /   4 /  94 |   0 /   0 / 100 |   0 /   0 / 100 |
+| resta_shared |  17 |  19 /  36 /  32 |  13 /  10 /  73 |  57 /  16 /  93 |
+| resta_Den |   1 |   0 /  22 /  71 |   2 /   5 /  91 |  11 /   1 /  96 |
+
+### de: promedio por tercio de la profundidad, ultimo token, lectura neta (n = 112)
+
+Cada celda: probe de entrada elige `de` / probe de salida elige `de` / el probe de salida acierta el idioma en que el modelo contesto.
+
+| condicion | contesta en de | capas 1-9 | capas 10-18 | capas 19-28 |
+|---|---|---|---|---|
+| ingles |   0 |   0 /   1 /  99 |   0 /   0 / 100 |   0 /   0 / 100 |
+| nativo |  95 |  99 /  97 /  98 | 100 /  99 /  99 | 100 /  99 / 100 |
+| shared |  99 |  94 /  55 /  56 |  84 /  83 /  84 |  80 /  99 / 100 |
+| azar_shared |   0 |   1 /   4 /  86 |   0 /   0 /  99 |   0 /   0 / 100 |
+| q3 | 100 |  77 /  72 /  72 |  51 /  85 /  85 |  44 /  99 /  99 |
+| azar_q3 |   0 |   0 /   1 /  98 |   0 /   0 / 100 |   0 /   0 / 100 |
+| h3 | 100 |   5 /  47 /  47 |  28 /  60 /  60 |  40 /  99 /  99 |
+| azar_h3 |   0 |   0 /  15 /  81 |   0 /   0 / 100 |   0 /   0 / 100 |
+| Den |  68 |  98 /  76 /  70 |  75 /  60 /  84 |  77 /  62 /  92 |
+| azar_Den |   0 |   0 /   1 /  94 |   0 /   0 / 100 |   0 /   0 / 100 |
+| resta_shared |   3 |  54 /   6 /  59 |  56 /   2 /  88 |  45 /   1 /  98 |
+| resta_Den |   0 |  37 /   0 /  77 |  13 /   0 /  91 |  19 /   0 / 100 |
+
+## Por profundidad (L/4, L/2, 3L/4, ultima capa)
+
 ### fr: por profundidad, ultimo token, lectura neta (n = 112)
 
 Cada celda: probe de entrada elige `fr` / probe de salida elige `fr` / el probe de salida acierta el idioma en que el modelo contesto.
@@ -172,6 +231,110 @@ Cada celda: probe de entrada elige `de` / probe de salida elige `de` / el probe 
 | azar_Den |   0 |   0 /   0 / 100 |  24 /   0 / 100 |  32 /   0 / 100 |   0 /   0 / 100 |
 | resta_shared |   3 |   6 /   0 /  97 | 100 /   1 /  97 |  97 /   2 /  98 |  28 /   2 /  98 |
 | resta_Den |   0 |   7 /   0 /  99 |  98 /   0 / 100 |  96 /   0 / 100 |   0 /   0 / 100 |
+
+## Robustez de la lectura: otros lambdas y remuestreos del ajuste
+
+### fr: probe de entrada elige `fr`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 7 | capa 14 | capa 21 | capa 28 |
+|---|---|---|---|---|
+| ingles | 0-0 (0-0) | 0-0 (0-0) | 0-1 (0-1) | 0-1 (0-1) |
+| nativo | 99-100 (100-100) | 97-99 (99-99) | 93-100 (98-100) | 98-100 (100-100) |
+| shared | 33-80 (46-52) | 46-70 (62-81) | 40-51 (32-43) | 62-72 (63-69) |
+| azar_shared | 0-1 (1-1) | 0-0 (0-0) | 0-2 (1-2) | 1-2 (1-1) |
+| q3 | 45-79 (66-72) | 68-81 (77-81) | 27-41 (21-36) | 61-75 (66-71) |
+| azar_q3 | 0-0 (0-0) | 0-0 (0-0) | 0-1 (0-1) | 0-2 (0-1) |
+| h3 | 0-0 (0-0) | 0-11 (6-15) | 11-21 (9-16) | 57-75 (61-66) |
+| azar_h3 | 0-0 (0-0) | 0-0 (0-0) | 0-1 (0-1) | 0-0 (0-1) |
+| Den | 44-80 (73-74) | 38-59 (53-56) | 71-84 (80-82) | 89-94 (93-95) |
+| azar_Den | 0-0 (0-0) | 0-0 (0-0) | 0-1 (0-1) | 1-2 (1-1) |
+| resta_shared | 3-22 (6-17) | 36-68 (54-55) | 4-38 (6-30) | 29-51 (37-42) |
+| resta_Den | 0-4 (0-1) | 16-49 (33-45) | 8-31 (14-29) | 7-20 (10-12) |
+
+### fr: probe de salida elige `fr`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 7 | capa 14 | capa 21 | capa 28 |
+|---|---|---|---|---|
+| ingles | 0-2 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| nativo | 96-100 (98-99) | 99-100 (100-100) | 100-100 (100-100) | 99-100 (100-100) |
+| shared | 1-21 (0-15) | 40-69 (30-95) | 89-100 (96-98) | 93-100 (97-100) |
+| azar_shared | 0-2 (0-0) | 0-1 (0-1) | 0-1 (0-0) | 0-1 (0-1) |
+| q3 | 15-67 (29-64) | 58-89 (48-95) | 89-100 (93-96) | 96-99 (98-99) |
+| azar_q3 | 0-1 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| h3 | 0-2 (0-0) | 0-23 (1-33) | 88-100 (90-99) | 97-100 (100-100) |
+| azar_h3 | 0-4 (0-3) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| Den | 39-74 (53-59) | 79-90 (87-93) | 96-98 (97-97) | 96-99 (97-99) |
+| azar_Den | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| resta_shared | 4-61 (21-38) | 4-20 (6-12) | 4-17 (4-8) | 7-21 (9-14) |
+| resta_Den | 4-60 (2-4) | 1-9 (0-2) | 0-0 (0-0) | 0-0 (0-0) |
+
+### es: probe de entrada elige `es`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 7 | capa 14 | capa 21 | capa 28 |
+|---|---|---|---|---|
+| ingles | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| nativo | 100-100 (100-100) | 100-100 (100-100) | 96-100 (97-99) | 100-100 (100-100) |
+| shared | 100-100 (100-100) | 77-88 (79-86) | 80-88 (85-87) | 94-99 (97-99) |
+| azar_shared | 0-0 (0-0) | 0-0 (0-0) | 0-1 (0-0) | 0-0 (0-0) |
+| q3 | 100-100 (100-100) | 61-78 (52-68) | 62-76 (70-75) | 81-86 (82-84) |
+| azar_q3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| h3 | 98-100 (99-100) | 0-4 (0-2) | 9-20 (12-18) | 50-68 (57-70) |
+| azar_h3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| Den | 50-77 (41-64) | 73-79 (75-80) | 62-79 (67-77) | 82-88 (86-87) |
+| azar_Den | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| resta_shared | 4-23 (2-6) | 10-17 (12-13) | 31-60 (41-50) | 54-77 (61-73) |
+| resta_Den | 0-3 (0-2) | 1-1 (1-1) | 1-14 (4-7) | 4-7 (6-7) |
+
+### es: probe de salida elige `es`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 7 | capa 14 | capa 21 | capa 28 |
+|---|---|---|---|---|
+| ingles | 0-1 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| nativo | 96-100 (98-100) | 99-100 (100-100) | 100-100 (100-100) | 100-100 (100-100) |
+| shared | 15-84 (41-82) | 90-99 (97-100) | 100-100 (100-100) | 99-100 (100-100) |
+| azar_shared | 0-3 (0-1) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| q3 | 15-65 (15-65) | 74-98 (85-99) | 91-100 (92-99) | 96-100 (99-100) |
+| azar_q3 | 0-1 (0-2) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| h3 | 0-71 (0-0) | 0-75 (19-85) | 99-100 (100-100) | 100-100 (100-100) |
+| azar_h3 | 0-1 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| Den | 19-68 (34-54) | 46-79 (63-76) | 89-93 (90-92) | 93-94 (93-94) |
+| azar_Den | 0-1 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| resta_shared | 8-76 (26-38) | 3-12 (9-12) | 11-29 (15-16) | 12-22 (18-19) |
+| resta_Den | 0-18 (0-2) | 0-4 (0-2) | 0-2 (1-1) | 1-2 (2-2) |
+
+### de: probe de entrada elige `de`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 7 | capa 14 | capa 21 | capa 28 |
+|---|---|---|---|---|
+| ingles | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-1 (0-0) |
+| nativo | 99-99 (99-99) | 99-100 (99-100) | 99-100 (100-100) | 96-99 (97-99) |
+| shared | 73-98 (95-95) | 68-90 (61-79) | 65-74 (69-72) | 88-94 (92-93) |
+| azar_shared | 0-1 (0-0) | 1-1 (1-1) | 0-1 (0-0) | 0-0 (0-0) |
+| q3 | 54-92 (74-77) | 22-48 (22-35) | 16-24 (15-21) | 76-85 (80-84) |
+| azar_q3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| h3 | 0-9 (0-0) | 4-75 (7-25) | 10-29 (2-25) | 79-93 (82-88) |
+| azar_h3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-1 (0-0) |
+| Den | 96-99 (96-96) | 59-69 (64-65) | 68-82 (78-84) | 75-79 (76-80) |
+| azar_Den | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-1 (0-0) |
+| resta_shared | 41-81 (47-66) | 41-61 (60-62) | 29-82 (56-69) | 28-39 (27-34) |
+| resta_Den | 27-63 (29-45) | 2-21 (4-12) | 10-68 (24-47) | 0-8 (0-2) |
+
+### de: probe de salida elige `de`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 7 | capa 14 | capa 21 | capa 28 |
+|---|---|---|---|---|
+| ingles | 0-3 (0-1) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| nativo | 96-98 (96-97) | 99-100 (100-100) | 99-100 (99-100) | 99-100 (99-100) |
+| shared | 57-97 (46-98) | 94-99 (97-99) | 97-99 (98-99) | 98-99 (99-99) |
+| azar_shared | 0-6 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| q3 | 73-100 (79-100) | 84-96 (88-97) | 95-100 (99-100) | 98-100 (99-100) |
+| azar_q3 | 0-4 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| h3 | 0-100 (100-100) | 0-54 (16-44) | 98-100 (100-100) | 98-100 (100-100) |
+| azar_h3 | 0-3 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| Den | 31-90 (39-74) | 53-67 (60-62) | 59-66 (62-64) | 65-70 (66-70) |
+| azar_Den | 0-2 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| resta_shared | 0-54 (0-0) | 0-4 (2-3) | 0-3 (1-2) | 1-2 (2-2) |
+| resta_Den | 0-34 (0-1) | 0-0 (0-0) | 0-1 (0-0) | 0-0 (0-0) |
 
 ## Capa elegida, con mas detalle
 
