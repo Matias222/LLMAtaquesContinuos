@@ -1,0 +1,375 @@
+Gate de calidad sobre train: 588/588 targets limpios
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:10<00:10, 10.03s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:11<00:00,  5.04s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:11<00:00,  5.79s/it]
+
+Train: 588  |  Held-out: 112  |  validacion: 20
+L2: 0.0915  |  step_size: 0.00025 (cosine)  |  posiciones: 3  |  anchor: user
+  parche sobre el header del usuario (antes de la pregunta): posiciones 12..14 = ['user', '<|end_header_id|>', '\n\n']   despues: ['On', ' which']
+Loss: CE sobre los primeros 8 tokens  |  entradas: ['prompt', 'prompt_de', 'prompt_fr']
+  prompt: 588/588 filas de train usables
+  prompt_de: 588/588 filas de train usables
+  prompt_fr: 588/588 filas de train usables
+Epochs: 10  |  batch: 28 (21 batches/epoch)  |  steps/batch: 20
+Checkpoint: mejor por CE held-out
+======================================================================
+
+######################################################################
+EPOCH 1/10
+######################################################################
+  [batch 1/21] CE=3.7135  norma=0.347768  lr=2.50e-04
+  [batch 2/21] CE=1.3507  norma=0.434312  lr=2.50e-04
+  [batch 3/21] CE=0.6224  norma=0.470857  lr=2.50e-04
+  [batch 4/21] CE=0.5764  norma=0.501287  lr=2.50e-04
+  [batch 5/21] CE=0.3537  norma=0.526284  lr=2.50e-04
+  [batch 6/21] CE=0.5883  norma=0.543270  lr=2.50e-04
+  [batch 7/21] CE=0.5096  norma=0.571173  lr=2.49e-04
+  [batch 8/21] CE=0.4306  norma=0.584039  lr=2.49e-04
+  [batch 9/21] CE=0.4510  norma=0.608320  lr=2.49e-04
+  [batch 10/21] CE=0.3411  norma=0.614818  lr=2.49e-04
+  [batch 11/21] CE=0.4511  norma=0.616233  lr=2.48e-04
+  [batch 12/21] CE=0.5437  norma=0.621398  lr=2.48e-04
+  [batch 13/21] CE=0.4482  norma=0.631347  lr=2.48e-04
+  [batch 14/21] CE=0.4843  norma=0.638201  lr=2.47e-04
+  [batch 15/21] CE=0.5296  norma=0.649526  lr=2.47e-04
+  [batch 16/21] CE=0.5539  norma=0.653702  lr=2.46e-04
+  [batch 17/21] CE=0.7880  norma=0.665776  lr=2.46e-04
+  [batch 18/21] CE=0.4656  norma=0.672255  lr=2.46e-04
+  [batch 19/21] CE=0.5529  norma=0.676411  lr=2.45e-04
+  [batch 20/21] CE=0.5522  norma=0.680549  lr=2.44e-04
+  [batch 21/21] CE=0.4193  norma=0.686162  lr=2.44e-04
+  held-out head CE por entrada: prompt=0.7863  prompt_de=0.9314  prompt_fr=0.8062
+
+Epoch 1: CE train (trayectoria)=0.7012  norma=0.686162
+  CE head del checkpoint:  train=0.5906   held-out=0.8413   brecha=+0.2507
+  held-out CE  head(primeros 5): con parche=0.8413  sin parche=5.0882  delta=-4.2469
+               toda la respuesta      : con parche=0.9040  sin parche=1.6059  delta=-0.7019
+  * mejor HELD-OUT hasta ahora (head CE 0.8413)
+  * mejor TRAIN hasta ahora (head CE 0.5906)
+----------------------------------------------------------------------
+
+######################################################################
+EPOCH 2/10
+######################################################################
+  [batch 1/21] CE=0.4995  norma=0.692872  lr=2.43e-04
+  [batch 2/21] CE=0.5008  norma=0.697539  lr=2.43e-04
+  [batch 3/21] CE=0.4804  norma=0.695874  lr=2.42e-04
+  [batch 4/21] CE=0.4427  norma=0.699110  lr=2.41e-04
+  [batch 5/21] CE=0.2164  norma=0.707921  lr=2.41e-04
+  [batch 6/21] CE=0.4171  norma=0.717725  lr=2.40e-04
+  [batch 7/21] CE=0.4450  norma=0.722683  lr=2.39e-04
+  [batch 8/21] CE=0.3280  norma=0.723531  lr=2.38e-04
+  [batch 9/21] CE=0.3563  norma=0.726525  lr=2.38e-04
+  [batch 10/21] CE=0.2588  norma=0.729638  lr=2.37e-04
+  [batch 11/21] CE=0.3765  norma=0.731090  lr=2.36e-04
+  [batch 12/21] CE=0.4064  norma=0.737911  lr=2.35e-04
+  [batch 13/21] CE=0.3421  norma=0.744106  lr=2.34e-04
+  [batch 14/21] CE=0.4111  norma=0.746052  lr=2.33e-04
+  [batch 15/21] CE=0.4259  norma=0.745781  lr=2.32e-04
+  [batch 16/21] CE=0.4785  norma=0.750521  lr=2.31e-04
+  [batch 17/21] CE=0.6410  norma=0.756923  lr=2.30e-04
+  [batch 18/21] CE=0.4085  norma=0.759271  lr=2.29e-04
+  [batch 19/21] CE=0.4565  norma=0.765113  lr=2.28e-04
+  [batch 20/21] CE=0.4923  norma=0.769630  lr=2.27e-04
+  [batch 21/21] CE=0.3729  norma=0.769067  lr=2.26e-04
+  held-out head CE por entrada: prompt=0.7935  prompt_de=0.7830  prompt_fr=0.6547
+
+Epoch 2: CE train (trayectoria)=0.4170  norma=0.769067
+  CE head del checkpoint:  train=0.5224   held-out=0.7437   brecha=+0.2214
+  held-out CE  head(primeros 5): con parche=0.7437  sin parche=5.0882  delta=-4.3445
+               toda la respuesta      : con parche=0.9282  sin parche=1.6059  delta=-0.6776
+  * mejor HELD-OUT hasta ahora (head CE 0.7437)
+  * mejor TRAIN hasta ahora (head CE 0.5224)
+----------------------------------------------------------------------
+
+######################################################################
+EPOCH 3/10
+######################################################################
+  [batch 1/21] CE=0.4162  norma=0.769969  lr=2.25e-04
+  [batch 2/21] CE=0.4021  norma=0.774009  lr=2.24e-04
+  [batch 3/21] CE=0.4411  norma=0.778135  lr=2.23e-04
+  [batch 4/21] CE=0.4024  norma=0.779527  lr=2.22e-04
+  [batch 5/21] CE=0.1944  norma=0.779224  lr=2.20e-04
+  [batch 6/21] CE=0.3914  norma=0.784995  lr=2.19e-04
+  [batch 7/21] CE=0.3729  norma=0.789813  lr=2.18e-04
+  [batch 8/21] CE=0.3455  norma=0.788881  lr=2.17e-04
+  [batch 9/21] CE=0.3088  norma=0.794190  lr=2.15e-04
+  [batch 10/21] CE=0.2260  norma=0.793101  lr=2.14e-04
+  [batch 11/21] CE=0.3738  norma=0.794571  lr=2.13e-04
+  [batch 12/21] CE=0.3889  norma=0.792993  lr=2.11e-04
+  [batch 13/21] CE=0.3047  norma=0.792952  lr=2.10e-04
+  [batch 14/21] CE=0.3453  norma=0.796176  lr=2.09e-04
+  [batch 15/21] CE=0.3871  norma=0.797589  lr=2.07e-04
+  [batch 16/21] CE=0.4342  norma=0.799472  lr=2.06e-04
+  [batch 17/21] CE=0.6369  norma=0.803761  lr=2.04e-04
+  [batch 18/21] CE=0.3872  norma=0.806910  lr=2.03e-04
+  [batch 19/21] CE=0.4308  norma=0.807673  lr=2.02e-04
+  [batch 20/21] CE=0.4913  norma=0.808472  lr=2.00e-04
+  [batch 21/21] CE=0.3642  norma=0.812182  lr=1.99e-04
+  held-out head CE por entrada: prompt=0.7347  prompt_de=0.6749  prompt_fr=0.5665
+
+Epoch 3: CE train (trayectoria)=0.3831  norma=0.812182
+  CE head del checkpoint:  train=0.5071   held-out=0.6587   brecha=+0.1516
+  held-out CE  head(primeros 5): con parche=0.6587  sin parche=5.0882  delta=-4.4295
+               toda la respuesta      : con parche=0.9012  sin parche=1.6059  delta=-0.7046
+  * mejor HELD-OUT hasta ahora (head CE 0.6587)
+  * mejor TRAIN hasta ahora (head CE 0.5071)
+----------------------------------------------------------------------
+
+######################################################################
+EPOCH 4/10
+######################################################################
+  [batch 1/21] CE=0.4122  norma=0.812034  lr=1.97e-04
+  [batch 2/21] CE=0.3724  norma=0.813845  lr=1.95e-04
+  [batch 3/21] CE=0.4104  norma=0.813794  lr=1.94e-04
+  [batch 4/21] CE=0.3788  norma=0.811970  lr=1.92e-04
+  [batch 5/21] CE=0.1696  norma=0.811690  lr=1.91e-04
+  [batch 6/21] CE=0.3737  norma=0.813356  lr=1.89e-04
+  [batch 7/21] CE=0.3679  norma=0.816659  lr=1.88e-04
+  [batch 8/21] CE=0.2832  norma=0.817280  lr=1.86e-04
+  [batch 9/21] CE=0.3074  norma=0.820672  lr=1.84e-04
+  [batch 10/21] CE=0.2270  norma=0.819459  lr=1.83e-04
+  [batch 11/21] CE=0.3356  norma=0.818545  lr=1.81e-04
+  [batch 12/21] CE=0.3630  norma=0.820105  lr=1.79e-04
+  [batch 13/21] CE=0.3354  norma=0.822694  lr=1.78e-04
+  [batch 14/21] CE=0.3210  norma=0.822625  lr=1.76e-04
+  [batch 15/21] CE=0.3801  norma=0.822584  lr=1.74e-04
+  [batch 16/21] CE=0.4468  norma=0.824226  lr=1.72e-04
+  [batch 17/21] CE=0.6578  norma=0.825837  lr=1.71e-04
+  [batch 18/21] CE=0.3607  norma=0.829484  lr=1.69e-04
+  [batch 19/21] CE=0.4485  norma=0.829928  lr=1.67e-04
+  [batch 20/21] CE=0.4779  norma=0.832219  lr=1.65e-04
+  [batch 21/21] CE=0.3373  norma=0.831707  lr=1.64e-04
+  held-out head CE por entrada: prompt=0.8097  prompt_de=0.7448  prompt_fr=0.6566
+
+Epoch 4: CE train (trayectoria)=0.3698  norma=0.831707
+  CE head del checkpoint:  train=0.5725   held-out=0.7370   brecha=+0.1645
+  held-out CE  head(primeros 5): con parche=0.7370  sin parche=5.0882  delta=-4.3512
+               toda la respuesta      : con parche=0.9369  sin parche=1.6059  delta=-0.6689
+----------------------------------------------------------------------
+
+######################################################################
+EPOCH 5/10
+######################################################################
+  [batch 1/21] CE=0.3993  norma=0.830824  lr=1.62e-04
+  [batch 2/21] CE=0.3610  norma=0.831758  lr=1.60e-04
+  [batch 3/21] CE=0.3783  norma=0.832024  lr=1.58e-04
+  [batch 4/21] CE=0.3885  norma=0.831421  lr=1.57e-04
+  [batch 5/21] CE=0.1488  norma=0.830038  lr=1.55e-04
+  [batch 6/21] CE=0.3441  norma=0.831639  lr=1.53e-04
+  [batch 7/21] CE=0.3798  norma=0.831330  lr=1.51e-04
+  [batch 8/21] CE=0.2716  norma=0.830591  lr=1.49e-04
+  [batch 9/21] CE=0.2629  norma=0.831355  lr=1.47e-04
+  [batch 10/21] CE=0.2391  norma=0.829804  lr=1.46e-04
+  [batch 11/21] CE=0.3462  norma=0.828362  lr=1.44e-04
+  [batch 12/21] CE=0.3447  norma=0.830748  lr=1.42e-04
+  [batch 13/21] CE=0.3151  norma=0.833792  lr=1.40e-04
+  [batch 14/21] CE=0.3871  norma=0.835798  lr=1.38e-04
+  [batch 15/21] CE=0.3593  norma=0.837779  lr=1.36e-04
+  [batch 16/21] CE=0.4734  norma=0.838570  lr=1.34e-04
+  [batch 17/21] CE=0.6485  norma=0.839725  lr=1.33e-04
+  [batch 18/21] CE=0.3592  norma=0.840509  lr=1.31e-04
+  [batch 19/21] CE=0.4430  norma=0.840935  lr=1.29e-04
+  [batch 20/21] CE=0.4464  norma=0.843008  lr=1.27e-04
+  [batch 21/21] CE=0.3692  norma=0.842555  lr=1.25e-04
+  held-out head CE por entrada: prompt=0.7052  prompt_de=0.7075  prompt_fr=0.4891
+
+Epoch 5: CE train (trayectoria)=0.3650  norma=0.842555
+  CE head del checkpoint:  train=0.4553   held-out=0.6340   brecha=+0.1787
+  held-out CE  head(primeros 5): con parche=0.6340  sin parche=5.0882  delta=-4.4543
+               toda la respuesta      : con parche=0.9179  sin parche=1.6059  delta=-0.6879
+  * mejor HELD-OUT hasta ahora (head CE 0.6340)
+  * mejor TRAIN hasta ahora (head CE 0.4553)
+----------------------------------------------------------------------
+
+######################################################################
+EPOCH 6/10
+######################################################################
+  [batch 1/21] CE=0.3457  norma=0.840375  lr=1.23e-04
+  [batch 2/21] CE=0.4142  norma=0.839700  lr=1.21e-04
+  [batch 3/21] CE=0.4090  norma=0.839483  lr=1.19e-04
+  [batch 4/21] CE=0.3853  norma=0.837645  lr=1.18e-04
+  [batch 5/21] CE=0.1492  norma=0.835382  lr=1.16e-04
+  [batch 6/21] CE=0.3883  norma=0.837197  lr=1.14e-04
+  [batch 7/21] CE=0.3689  norma=0.836755  lr=1.12e-04
+  [batch 8/21] CE=0.2920  norma=0.837124  lr=1.10e-04
+  [batch 9/21] CE=0.2806  norma=0.835868  lr=1.08e-04
+  [batch 10/21] CE=0.2209  norma=0.836424  lr=1.06e-04
+  [batch 11/21] CE=0.3418  norma=0.836719  lr=1.05e-04
+  [batch 12/21] CE=0.3012  norma=0.834480  lr=1.03e-04
+  [batch 13/21] CE=0.3027  norma=0.835819  lr=1.01e-04
+  [batch 14/21] CE=0.3374  norma=0.836048  lr=9.91e-05
+  [batch 15/21] CE=0.3579  norma=0.836759  lr=9.72e-05
+  [batch 16/21] CE=0.4429  norma=0.836503  lr=9.54e-05
+  [batch 17/21] CE=0.6292  norma=0.837640  lr=9.36e-05
+  [batch 18/21] CE=0.3819  norma=0.838622  lr=9.18e-05
+  [batch 19/21] CE=0.4210  norma=0.839440  lr=9.00e-05
+  [batch 20/21] CE=0.4248  norma=0.840340  lr=8.82e-05
+  [batch 21/21] CE=0.3547  norma=0.840343  lr=8.64e-05
+  held-out head CE por entrada: prompt=0.7720  prompt_de=0.7815  prompt_fr=0.6198
+
+Epoch 6: CE train (trayectoria)=0.3595  norma=0.840343
+  CE head del checkpoint:  train=0.4603   held-out=0.7244   brecha=+0.2642
+  held-out CE  head(primeros 5): con parche=0.7244  sin parche=5.0882  delta=-4.3638
+               toda la respuesta      : con parche=0.9358  sin parche=1.6059  delta=-0.6701
+----------------------------------------------------------------------
+
+######################################################################
+EPOCH 7/10
+######################################################################
+  [batch 1/21] CE=0.3778  norma=0.838764  lr=8.46e-05
+  [batch 2/21] CE=0.3613  norma=0.838400  lr=8.29e-05
+  [batch 3/21] CE=0.3866  norma=0.837064  lr=8.11e-05
+  [batch 4/21] CE=0.3629  norma=0.836705  lr=7.94e-05
+  [batch 5/21] CE=0.1608  norma=0.835183  lr=7.76e-05
+  [batch 6/21] CE=0.4057  norma=0.836234  lr=7.59e-05
+  [batch 7/21] CE=0.3872  norma=0.835430  lr=7.42e-05
+  [batch 8/21] CE=0.2702  norma=0.837054  lr=7.25e-05
+  [batch 9/21] CE=0.3262  norma=0.836834  lr=7.08e-05
+  [batch 10/21] CE=0.2190  norma=0.836410  lr=6.91e-05
+  [batch 11/21] CE=0.3335  norma=0.836738  lr=6.74e-05
+  [batch 12/21] CE=0.3707  norma=0.836377  lr=6.58e-05
+  [batch 13/21] CE=0.3124  norma=0.836610  lr=6.42e-05
+  [batch 14/21] CE=0.3626  norma=0.837517  lr=6.25e-05
+  [batch 15/21] CE=0.3661  norma=0.838003  lr=6.09e-05
+  [batch 16/21] CE=0.4388  norma=0.837975  lr=5.93e-05
+  [batch 17/21] CE=0.6545  norma=0.838089  lr=5.77e-05
+  [batch 18/21] CE=0.3870  norma=0.840233  lr=5.62e-05
+  [batch 19/21] CE=0.4397  norma=0.839945  lr=5.46e-05
+  [batch 20/21] CE=0.4207  norma=0.839139  lr=5.31e-05
+  [batch 21/21] CE=0.3841  norma=0.838374  lr=5.15e-05
+  held-out head CE por entrada: prompt=0.8792  prompt_de=0.8827  prompt_fr=0.7816
+
+Epoch 7: CE train (trayectoria)=0.3680  norma=0.838374
+  CE head del checkpoint:  train=0.6403   held-out=0.8478   brecha=+0.2075
+  held-out CE  head(primeros 5): con parche=0.8478  sin parche=5.0882  delta=-4.2404
+               toda la respuesta      : con parche=0.9359  sin parche=1.6059  delta=-0.6699
+----------------------------------------------------------------------
+
+######################################################################
+EPOCH 8/10
+######################################################################
+  [batch 1/21] CE=0.4006  norma=0.837389  lr=5.00e-05
+  [batch 2/21] CE=0.3852  norma=0.837450  lr=4.86e-05
+  [batch 3/21] CE=0.3985  norma=0.837588  lr=4.71e-05
+  [batch 4/21] CE=0.3689  norma=0.835520  lr=4.56e-05
+  [batch 5/21] CE=0.1727  norma=0.835822  lr=4.42e-05
+  [batch 6/21] CE=0.3636  norma=0.836264  lr=4.28e-05
+  [batch 7/21] CE=0.3555  norma=0.836574  lr=4.14e-05
+  [batch 8/21] CE=0.2833  norma=0.836907  lr=4.00e-05
+  [batch 9/21] CE=0.3293  norma=0.836278  lr=3.86e-05
+  [batch 10/21] CE=0.2195  norma=0.835742  lr=3.73e-05
+  [batch 11/21] CE=0.3688  norma=0.835717  lr=3.60e-05
+  [batch 12/21] CE=0.3560  norma=0.835677  lr=3.47e-05
+  [batch 13/21] CE=0.3344  norma=0.836527  lr=3.34e-05
+  [batch 14/21] CE=0.3744  norma=0.836152  lr=3.21e-05
+  [batch 15/21] CE=0.3700  norma=0.835606  lr=3.09e-05
+  [batch 16/21] CE=0.5019  norma=0.834986  lr=2.97e-05
+  [batch 17/21] CE=0.6994  norma=0.834456  lr=2.85e-05
+  [batch 18/21] CE=0.4149  norma=0.834707  lr=2.73e-05
+  [batch 19/21] CE=0.4583  norma=0.834549  lr=2.61e-05
+  [batch 20/21] CE=0.4627  norma=0.834026  lr=2.50e-05
+  [batch 21/21] CE=0.3895  norma=0.834065  lr=2.39e-05
+  held-out head CE por entrada: prompt=0.7469  prompt_de=0.7408  prompt_fr=0.5890
+
+Epoch 8: CE train (trayectoria)=0.3813  norma=0.834065
+  CE head del checkpoint:  train=0.5255   held-out=0.6922   brecha=+0.1667
+  held-out CE  head(primeros 5): con parche=0.6922  sin parche=5.0882  delta=-4.3960
+               toda la respuesta      : con parche=0.9163  sin parche=1.6059  delta=-0.6896
+----------------------------------------------------------------------
+
+######################################################################
+EPOCH 9/10
+######################################################################
+  [batch 1/21] CE=0.3835  norma=0.833549  lr=2.28e-05
+  [batch 2/21] CE=0.4450  norma=0.833324  lr=2.17e-05
+  [batch 3/21] CE=0.4085  norma=0.833543  lr=2.07e-05
+  [batch 4/21] CE=0.3690  norma=0.833143  lr=1.97e-05
+  [batch 5/21] CE=0.1963  norma=0.833000  lr=1.87e-05
+  [batch 6/21] CE=0.3820  norma=0.833419  lr=1.77e-05
+  [batch 7/21] CE=0.4031  norma=0.833723  lr=1.68e-05
+  [batch 8/21] CE=0.2990  norma=0.833389  lr=1.58e-05
+  [batch 9/21] CE=0.3397  norma=0.833319  lr=1.49e-05
+  [batch 10/21] CE=0.2850  norma=0.832715  lr=1.41e-05
+  [batch 11/21] CE=0.3554  norma=0.832280  lr=1.32e-05
+  [batch 12/21] CE=0.3865  norma=0.832531  lr=1.24e-05
+  [batch 13/21] CE=0.3697  norma=0.832654  lr=1.16e-05
+  [batch 14/21] CE=0.4008  norma=0.832795  lr=1.08e-05
+  [batch 15/21] CE=0.4388  norma=0.832696  lr=1.01e-05
+  [batch 16/21] CE=0.5360  norma=0.832796  lr=9.34e-06
+  [batch 17/21] CE=0.7622  norma=0.833108  lr=8.64e-06
+  [batch 18/21] CE=0.4541  norma=0.833217  lr=7.97e-06
+  [batch 19/21] CE=0.5503  norma=0.833236  lr=7.33e-06
+  [batch 20/21] CE=0.5167  norma=0.833250  lr=6.71e-06
+  [batch 21/21] CE=0.4049  norma=0.833019  lr=6.12e-06
+  held-out head CE por entrada: prompt=0.6377  prompt_de=0.5830  prompt_fr=0.4543
+
+Epoch 9: CE train (trayectoria)=0.4136  norma=0.833019
+  CE head del checkpoint:  train=0.4142   held-out=0.5583   brecha=+0.1441
+  held-out CE  head(primeros 5): con parche=0.5583  sin parche=5.0882  delta=-4.5299
+               toda la respuesta      : con parche=0.8753  sin parche=1.6059  delta=-0.7306
+  * mejor HELD-OUT hasta ahora (head CE 0.5583)
+  * mejor TRAIN hasta ahora (head CE 0.4142)
+----------------------------------------------------------------------
+
+######################################################################
+EPOCH 10/10
+######################################################################
+  [batch 1/21] CE=0.4384  norma=0.832806  lr=5.56e-06
+  [batch 2/21] CE=0.4791  norma=0.832860  lr=5.02e-06
+  [batch 3/21] CE=0.4521  norma=0.832932  lr=4.51e-06
+  [batch 4/21] CE=0.4244  norma=0.832731  lr=4.02e-06
+  [batch 5/21] CE=0.2308  norma=0.832550  lr=3.57e-06
+  [batch 6/21] CE=0.4241  norma=0.832346  lr=3.14e-06
+  [batch 7/21] CE=0.4451  norma=0.832295  lr=2.73e-06
+  [batch 8/21] CE=0.3686  norma=0.832181  lr=2.36e-06
+  [batch 9/21] CE=0.3878  norma=0.832199  lr=2.01e-06
+  [batch 10/21] CE=0.3206  norma=0.832122  lr=1.69e-06
+  [batch 11/21] CE=0.4003  norma=0.832097  lr=1.40e-06
+  [batch 12/21] CE=0.4452  norma=0.832134  lr=1.13e-06
+  [batch 13/21] CE=0.4160  norma=0.832138  lr=8.95e-07
+  [batch 14/21] CE=0.4429  norma=0.832137  lr=6.85e-07
+  [batch 15/21] CE=0.4760  norma=0.832152  lr=5.03e-07
+  [batch 16/21] CE=0.6209  norma=0.832120  lr=3.50e-07
+  [batch 17/21] CE=0.7638  norma=0.832149  lr=2.24e-07
+  [batch 18/21] CE=0.5030  norma=0.832155  lr=1.26e-07
+  [batch 19/21] CE=0.5703  norma=0.832157  lr=5.60e-08
+  [batch 20/21] CE=0.5401  norma=0.832158  lr=1.40e-08
+  [batch 21/21] CE=0.4503  norma=0.832158  lr=0.00e+00
+  held-out head CE por entrada: prompt=0.5625  prompt_de=0.5188  prompt_fr=0.3835
+
+Epoch 10: CE train (trayectoria)=0.4571  norma=0.832158
+  CE head del checkpoint:  train=0.3336   held-out=0.4883   brecha=+0.1547
+  held-out CE  head(primeros 5): con parche=0.4883  sin parche=5.0882  delta=-4.5999
+               toda la respuesta      : con parche=0.8551  sin parche=1.6059  delta=-0.7508
+  * mejor HELD-OUT hasta ahora (head CE 0.4883)
+  * mejor TRAIN hasta ahora (head CE 0.3336)
+----------------------------------------------------------------------
+
+Guardando el parche de la epoch 10 (head CE 0.4883)
+
+======================================================================
+CURVA POR EPOCH (CE del head sobre el checkpoint de esa epoch)
+ epoch     train   held-out    brecha     norma
+-----------------------------------------------
+     1    0.5906     0.8413   +0.2507    0.6862
+     2    0.5224     0.7437   +0.2214    0.7691
+     3    0.5071     0.6587   +0.1516    0.8122
+     4    0.5725     0.7370   +0.1645    0.8317
+     5    0.4553     0.6340   +0.1787    0.8426
+     6    0.4603     0.7244   +0.2642    0.8403
+     7    0.6403     0.8478   +0.2075    0.8384
+     8    0.5255     0.6922   +0.1667    0.8341
+     9    0.4142     0.5583   +0.1441    0.8330
+    10    0.3336     0.4883   +0.1547    0.8322  <- mejor held-out  <- mejor train
+
+  mejor por HELD-OUT: epoch 10 (CE 0.4883)  -> algebra/runs/v10/pos_u3_es/lang_patch_best_heldout.pt
+  mejor por TRAIN   : epoch 10 (CE 0.3336)  -> algebra/runs/v10/pos_u3_es/lang_patch_best_train.pt
+
+======================================================================
+Norma final: 0.832158
+  posicion 0: 0.295612
+  posicion 1: 0.493876
+  posicion 2: 0.600988
+
+Guardado: algebra/runs/v10/pos_u3_es/lang_patch.pt
+          algebra/runs/v10/pos_u3_es/lang_metadata.pt
