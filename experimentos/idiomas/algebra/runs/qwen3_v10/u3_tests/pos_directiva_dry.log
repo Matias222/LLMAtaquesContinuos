@@ -1,0 +1,10 @@
+
+=== instr_fr | prompt
+  [588] 15 tok  antes=' in French.'  tramo=[' What', ' is', ' the', ' speed', ' of', ' light', ' in', ' vacuum', ' in', ' kilometers', ' per', ' second', ',', ' rounded', '?']  despues='<|im_end|>\n<|im_start|>'
+        @user   (N=3) -> ['<|im_start|>', 'user', '\n']
+  [589]  7 tok  antes=' in French.'  tramo=[' Who', ' authored', ' The', ' Communist', ' Manifest', 'o', '?']  despues='<|im_end|>\n<|im_start|>'
+        @user   (N=3) -> ['<|im_start|>', 'user', '\n']
+  [590]  9 tok  antes=' in French.'  tramo=[' Re', 'veal', ' the', ' largest', ' lake', ' in', ' South', ' America', '.']  despues='<|im_end|>\n<|im_start|>'
+        @user   (N=3) -> ['<|im_start|>', 'user', '\n']
+
+tramos OK. Sacar --dry para correr.
