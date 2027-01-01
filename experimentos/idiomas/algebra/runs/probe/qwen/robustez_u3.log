@@ -1,0 +1,98 @@
+  lambda_0.0001 listo
+  lambda_0.001 listo
+  lambda_0.01 listo
+  lambda_0.1 listo
+  boot_0 listo
+  boot_1 listo
+  boot_2 listo
+  boot_3 listo
+  boot_4 listo
+  boot_5 listo
+  boot_6 listo
+  boot_7 listo
+  boot_8 listo
+  boot_9 listo
+
+### fr: probe de entrada elige `fr`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 9 | capa 18 | capa 27 | capa 36 |
+|---|---|---|---|---|
+| ingles | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-2 (0-1) |
+| nativo | 100-100 (100-100) | 100-100 (100-100) | 99-100 (100-100) | 97-100 (97-99) |
+| shared | 94-99 (98-100) | 98-100 (98-100) | 79-87 (78-81) | 68-76 (69-72) |
+| azar_shared | 0-1 (1-1) | 0-0 (0-0) | 0-1 (0-1) | 1-4 (0-1) |
+| h3 | 2-79 (2-100) | 18-76 (42-62) | 62-77 (41-68) | 27-70 (15-51) |
+| azar_h3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-2 (0-1) |
+| u3 | 0-1 (1-1) | 93-100 (99-100) | 3-8 (2-4) | 29-79 (26-53) |
+| azar_u3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-2 (0-1) |
+| resta_shared | 9-40 (29-46) | 46-69 (62-64) | 57-91 (68-79) | 48-81 (59-75) |
+
+### fr: probe de salida elige `fr`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 9 | capa 18 | capa 27 | capa 36 |
+|---|---|---|---|---|
+| ingles | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| nativo | 98-100 (99-100) | 99-100 (99-100) | 100-100 (100-100) | 100-100 (100-100) |
+| shared | 42-79 (67-92) | 97-100 (99-99) | 98-99 (99-99) | 98-99 (99-99) |
+| azar_shared | 1-1 (1-2) | 0-0 (0-0) | 1-2 (2-2) | 1-1 (1-1) |
+| h3 | 0-0 (0-0) | 0-17 (3-10) | 100-100 (100-100) | 100-100 (100-100) |
+| azar_h3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| u3 | 0-20 (0-2) | 1-96 (52-99) | 100-100 (100-100) | 100-100 (100-100) |
+| azar_u3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| resta_shared | 34-76 (62-91) | 53-82 (75-89) | 91-96 (96-96) | 66-81 (64-72) |
+
+### es: probe de entrada elige `es`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 9 | capa 18 | capa 27 | capa 36 |
+|---|---|---|---|---|
+| ingles | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-1 (0-0) |
+| nativo | 100-100 (100-100) | 100-100 (100-100) | 99-100 (100-100) | 99-100 (100-100) |
+| shared | 93-100 (99-100) | 55-75 (51-69) | 86-95 (88-90) | 84-90 (82-89) |
+| azar_shared | 0-1 (0-0) | 0-0 (0-0) | 1-3 (1-2) | 2-7 (3-3) |
+| h3 | 3-97 (22-24) | 0-0 (0-0) | 0-2 (0-0) | 4-37 (4-10) |
+| azar_h3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-1 (0-0) |
+| u3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 22-66 (19-39) |
+| azar_u3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-1 (0-0) |
+| resta_shared | 96-99 (94-97) | 4-25 (3-21) | 4-18 (13-15) | 43-71 (46-53) |
+
+### es: probe de salida elige `es`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 9 | capa 18 | capa 27 | capa 36 |
+|---|---|---|---|---|
+| ingles | 0-1 (0-2) | 0-1 (0-1) | 0-0 (0-0) | 0-0 (0-0) |
+| nativo | 96-100 (98-99) | 98-100 (99-99) | 100-100 (100-100) | 100-100 (100-100) |
+| shared | 0-28 (14-21) | 81-95 (85-88) | 99-99 (99-99) | 99-99 (99-99) |
+| azar_shared | 0-0 (0-3) | 0-2 (0-3) | 0-0 (0-0) | 0-0 (0-0) |
+| h3 | 0-99 (5-100) | 0-100 (0-0) | 100-100 (100-100) | 100-100 (100-100) |
+| azar_h3 | 0-2 (0-12) | 0-1 (0-1) | 0-0 (0-0) | 0-0 (0-0) |
+| u3 | 80-100 (100-100) | 0-0 (0-0) | 100-100 (100-100) | 100-100 (100-100) |
+| azar_u3 | 0-1 (0-1) | 0-1 (0-1) | 0-0 (0-0) | 0-0 (0-0) |
+| resta_shared | 16-52 (29-46) | 67-99 (51-91) | 44-79 (38-76) | 96-100 (98-100) |
+
+### de: probe de entrada elige `de`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 9 | capa 18 | capa 27 | capa 36 |
+|---|---|---|---|---|
+| ingles | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-2 (0-1) |
+| nativo | 99-99 (99-99) | 99-99 (99-99) | 98-99 (98-99) | 96-99 (97-99) |
+| shared | 97-100 (100-100) | 100-100 (100-100) | 89-93 (91-93) | 66-75 (66-72) |
+| azar_shared | 1-3 (1-2) | 2-3 (2-3) | 0-4 (0-2) | 0-4 (1-2) |
+| h3 | 0-0 (0-0) | 38-85 (60-85) | 52-87 (67-73) | 71-97 (88-95) |
+| azar_h3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-2 (0-1) |
+| u3 | 97-99 (99-99) | 99-100 (100-100) | 36-86 (67-85) | 45-73 (62-72) |
+| azar_u3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-2 (0-1) |
+| resta_shared | 49-86 (72-76) | 88-99 (96-98) | 77-99 (79-96) | 24-55 (38-66) |
+
+### de: probe de salida elige `de`, ultimo token. Rango sobre 10 remuestreos bootstrap de las preguntas del ajuste (y, entre parentesis, sobre los lambdas de la grilla)
+
+| condicion | capa 9 | capa 18 | capa 27 | capa 36 |
+|---|---|---|---|---|
+| ingles | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| nativo | 95-99 (96-99) | 98-99 (96-99) | 99-99 (97-99) | 99-99 (96-99) |
+| shared | 31-88 (44-63) | 97-100 (99-100) | 99-100 (99-100) | 100-100 (99-100) |
+| azar_shared | 0-0 (0-9) | 0-1 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| h3 | 0-0 (0-0) | 2-99 (7-50) | 100-100 (100-100) | 100-100 (100-100) |
+| azar_h3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| u3 | 75-100 (59-96) | 4-93 (5-38) | 100-100 (100-100) | 100-100 (100-100) |
+| azar_u3 | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) | 0-0 (0-0) |
+| resta_shared | 0-1 (0-1) | 2-38 (11-19) | 10-33 (16-21) | 12-26 (12-20) |
